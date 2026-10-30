@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midterm Master Deck · SE 441 Study Hub</title>
+<meta name="description" content="Comprehensive interactive slides for SE 441 Midterm: Week 1–5 direct questions, scenario-based dilemmas, 8 ACM/IEEE principles, liability types, conflict resolution and model exam answers.">
+<meta name="theme-color" content="#1d1c18">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#b5391f">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="msapplication-config" content="../../browserconfig.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SE 441 · Midterm Master Deck">
+<meta property="og:description" content="Week 1–5 Comprehensive Midterm Preparation: Direct questions & scenario-based solutions.">
+<meta property="og:image" content="../../og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f1ebdd;--paper2:#e6dec9;--bg:#f1ebdd;--card:#f8f4ea;--ink:#1d1c18;--tx:#1d1c18;--mu:#6a6455;--ln:rgba(29,28,24,.8);--lnl:rgba(29,28,24,.16);--p:#f8f4ea;--p2:#e8e0cb;
+  --a:#8f5f00;--ah:rgba(232,184,48,.40);--t:#1b6560;--r:#b5391f;--g:#3b6b2a;--b:#204a87}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2a2822;overflow:hidden;font-family:'Hind Siliguri','Noto Sans Bengali','Segoe UI',system-ui,sans-serif;color:var(--tx)}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;border-radius:8px;background:var(--paper)}
+#stage:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,rgba(29,28,24,.08) 35px,rgba(29,28,24,.08) 36px)}
+#stage:after{content:'';position:absolute;left:44px;top:0;bottom:0;width:2px;background:rgba(181,57,31,.42);pointer-events:none}
+#grain{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .11  0 0 0 0 .11  0 0 0 0 .09  0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+.slide{position:absolute;inset:0;padding:36px 64px 48px;display:flex;flex-direction:column;gap:13px;opacity:0;visibility:hidden;transform:translateX(70px);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s;z-index:1}
+.slide.prev{transform:translateX(-70px)}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s}
+
+.r{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.r.l{transform:translateX(-45px)}.r.rt{transform:translateX(45px)}.r.z{transform:scale(.75)}.r.d{transform:translateY(-26px)}
+.slide.active .r{opacity:1;transform:none;transition-delay:calc(var(--i,0)*95ms + 180ms)}
+.slide:not(.active) .r{transition-delay:0s}
+
+.chip{align-self:flex-start;font:700 13px 'JetBrains Mono','Hind Siliguri',monospace;letter-spacing:.05em;color:var(--r);border:1.5px solid var(--r);padding:2px 10px;border-radius:3px;background:var(--paper);transform:rotate(-1deg)}
+.slide.active .chip.r{transform:rotate(-1deg)}
+h2.t{font-size:38px;font-weight:700;line-height:1.2}
+h2.t::after{content:'';display:block;height:4px;width:0;margin-top:6px;background:var(--r);transition:width .85s .3s ease}
+.slide.active h2.t::after{width:105px}
+h3{font-size:22px;font-weight:700}
+p,li{font-size:20px;line-height:1.5}
+b,.hl{color:var(--tx);font-weight:700;box-shadow:inset 0 -.42em 0 var(--ah)}
+.mu{color:var(--mu)}
+.en{font-family:'Hind Siliguri','Segoe UI',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{background:var(--card);border:1.5px solid var(--ln);border-radius:6px;padding:15px 18px;position:relative;box-shadow:3px 3px 0 var(--lnl)}
+.card:hover{border-color:var(--r)}
+.card h3{margin-bottom:5px}
+.card p,.card li{font-size:18px;line-height:1.45}
+.card.a{border-left:7px solid var(--a)}.card.t{border-left:7px solid var(--t)}.card.r2{border-left:7px solid var(--r)}.card.g{border-left:7px solid var(--g)}.card.b{border-left:7px solid var(--b)}
+.call{border-left:5px solid var(--a);background:var(--ah);padding:10px 18px;border-radius:0 6px 6px 0;font-size:20px;line-height:1.5}
+.call b{box-shadow:inset 0 -.42em 0 rgba(29,28,24,.12)}
+.call.t{border-color:var(--t);background:rgba(27,101,96,.12)}
+.call.r2{border-color:var(--r);background:rgba(181,57,31,.10)}
+.call.g{border-color:var(--g);background:rgba(59,107,42,.12)}
+.pill{display:inline-block;padding:3px 12px;border-radius:4px;background:var(--paper2);border:1px solid var(--lnl);font-size:17px;margin:2px 4px 2px 0}
+.tbl{width:100%;border-collapse:collapse;margin-top:4px;font-size:18px}
+.tbl th,.tbl td{border:1px solid var(--ln);padding:7px 11px;text-align:left}
+.tbl th{background:var(--ink);color:var(--paper);font-weight:700}
+.tbl tr:nth-child(even){background:rgba(29,28,24,.03)}
+.tbl tr:hover{background:rgba(232,184,48,.15)}
+
+.title{justify-content:center;align-items:center;text-align:center;gap:16px}
+.title h1{font-family:'Fraunces','Georgia','Hind Siliguri',serif;font-size:62px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.title h1 span{color:var(--r)}
+.kicker{font:700 17px 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--r);text-transform:uppercase}
+.logo-hero{width:130px;height:130px}.logo-hero svg{width:100%;height:100%;display:block}
+.hint{color:var(--mu);font-size:17px;margin-top:6px}
+
+.flip{perspective:900px;height:175px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .65s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;padding:14px;border:1.5px solid var(--ln);background:var(--card);display:flex;flex-direction:column;justify-content:center;gap:5px;font-size:17px;line-height:1.4;box-shadow:3px 3px 0 var(--lnl)}
+.face.bk{transform:rotateY(180deg);border-color:var(--g);background:#e3ebd6}
+.face h3{font-size:19px}
+
+.opt{display:block;width:100%;text-align:left;cursor:pointer;margin:6px 0;padding:10px 16px;border-radius:5px;border:1.5px solid var(--lnl);background:var(--card);color:var(--tx);font:500 18px 'Hind Siliguri',sans-serif;transition:.15s}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{background:rgba(59,107,42,.2);border-color:var(--g)}
+.opt.no{background:rgba(181,57,31,.16);border-color:var(--r)}
+.qbar{height:8px;border-radius:2px;background:var(--paper2);overflow:hidden;border:1px solid var(--lnl)}
+.qbar i{display:block;height:100%;width:0;background:var(--r);transition:width .45s}
+
+.btn{cursor:pointer;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);font:700 17px 'Hind Siliguri',sans-serif;padding:7px 18px;border-radius:5px;transition:.15s;box-shadow:2px 2px 0 var(--lnl)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+
+.pb{height:14px;border-radius:2px;background:var(--paper2);overflow:hidden;border:1px solid var(--lnl)}
+.pb i{display:block;height:100%;width:0;background:var(--t);transition:width 1.2s cubic-bezier(.2,.8,.2,1) .5s}
+.slide.active .pb i{width:var(--w)}
+
+.code{font-family:'JetBrains Mono',monospace;font-size:20px;background:var(--ink);color:var(--paper);border-radius:6px;padding:16px 20px;box-shadow:3px 3px 0 var(--lnl);line-height:1.5}
+.badge{display:inline-block;padding:2px 8px;border-radius:3px;font:700 13px 'JetBrains Mono',monospace;color:#fff;background:var(--r)}
+.badge.g{background:var(--g)}.badge.t{background:var(--t)}.badge.a{background:var(--a)}.badge.b{background:var(--b)}
+
+#bar{position:fixed;left:0;top:0;height:4px;width:0;background:var(--r);z-index:20;transition:width .4s}
+#ui{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:20;font:700 15px 'JetBrains Mono',monospace;color:#b9b19c}
+#ui button{cursor:pointer;width:38px;height:38px;border-radius:50%;border:1.5px solid #b9b19c;background:#2a2822;color:var(--paper);font-size:18px}
+#ui button:hover{border-color:#f0b43a;color:#f0b43a}
+#hub{color:#b9b19c;text-decoration:none;margin-right:6px;padding:7px 12px;border:1.5px solid #b9b19c;border-radius:99px;font:700 14px 'JetBrains Mono',monospace}#hub:hover{color:#f0b43a;border-color:#f0b43a}
+#toc{position:fixed;left:16px;bottom:14px;z-index:20;font:700 14px 'JetBrains Mono','Hind Siliguri',monospace;color:#b9b19c;max-width:55vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide title" data-t="মিডটার্ম মাস্টার ডেক শুরু">
+  <div class="logo-hero r z">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Ethics Balance Logo">
+      <rect width="120" height="120" rx="26" fill="#1d1c18"/>
+      <rect x="57" y="32" width="6" height="58" fill="#f1ebdd"/>
+      <rect x="34" y="88" width="52" height="7" rx="3.5" fill="#f1ebdd"/>
+      <rect x="18" y="34" width="84" height="6" rx="3" fill="#f1ebdd"/>
+      <circle cx="60" cy="37" r="4.5" fill="#e0a526"/>
+      <path d="M26 40 L16 66 M26 40 L36 66" stroke="#f1ebdd" stroke-width="2" fill="none"/>
+      <path d="M14 66 H38 A12 9 0 0 1 14 66 Z" fill="#e8603f"/>
+      <path d="M94 40 L84 66 M94 40 L104 66" stroke="#f1ebdd" stroke-width="2" fill="none"/>
+      <path d="M82 66 H106 A12 9 0 0 1 82 66 Z" fill="#4cb5aa"/>
+    </svg>
+  </div>
+  <div class="kicker r">SE 441 · Midterm Complete Guide</div>
+  <h1 class="r">Professional Ethics<br><span>Midterm Master Deck</span></h1>
+  <p class="r mu" style="font-size:24px">Week 1 থেকে Week 5: সম্পূর্ণ সিলেবাস · Direct Questions &amp; Scenario Solutions</p>
+  <div class="hint r">→ / Space চাপো বা swipe করো · F = fullscreen · ⌂ Hub = ড্যাশবোর্ড</div>
+</section>
+
+<!-- 2 SYLLABUS BLUEPRINT -->
+<section class="slide" data-t="পরীক্ষার কাঠামো ও সিলেবাস">
+  <div class="chip r">Mid Review Class সারসংক্ষেপ</div>
+  <h2 class="t r">মিডটার্ম প্রশ্নের ব্লু-প্রিন্ট ও নিয়ম</h2>
+  <div class="grid2" style="flex:1;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card a r l">
+        <h3><span class="badge a">Part A</span> Week 1 &amp; Week 2 · Direct Questions</h3>
+        <p><b>সরাসরি তত্ত্বমূলক প্রশ্ন:</b> Ethics ও Professional Ethics-এর সংজ্ঞা, ৩ প্রকার ethics-এর পার্থক্য ও সাদৃশ্য, ৪টি Ethical Framework, এবং ICT Ethics-এর মূল ৪টি ইস্যু।</p>
+      </div>
+      <div class="card r2 r l">
+        <h3><span class="badge">Part B</span> Week 3, 4 &amp; 5 · Scenario-Based Questions</h3>
+        <p><b>বাস্তব কেস-স্টাডি বিশ্লেষণ:</b> Privacy লঙ্ঘন, AI Bias, অফিস কলিগদের সাথে আচরণ, Responsibility vs Liability, এবং ACM/IEEE Code-এর ৮টি মূলনীতি প্রয়োগ।</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="call t r rt">
+        <b>Golden Rule for Midterm:</b><br>
+        সরাসরি প্রশ্নে একদম টু-দ্য-পয়েন্ট সংজ্ঞা ও উদাহরণ লিখতে হবে। আর Scenario-তে কখনোই "আমার মনে হয়" নয় — <b>সরাসরি Framework ও ACM/IEEE Code cite করতে হবে।</b>
+      </div>
+      <div class="card g r rt">
+        <h3>মার্কস তোলার ৩টি চাবিকাঠি</h3>
+        <p>১. <b>Framework-এর নাম উল্লেখ:</b> Deontology, Utilitarianism, ইত্যাদি।<br>
+        ২. <b>Code Principle নম্বর:</b> Principle 1 (Public), Principle 7 (Colleagues)।<br>
+        ৩. <b>স্পষ্ট সিদ্ধান্ত:</b> কেন এই পদক্ষেপ নৈতিক ও আইনগতভাবে সঠিক।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 WEEK 1 DIRECT: DEFINITION OF ETHICS -->
+<section class="slide" data-t="Week 1: Ethics ও Professional Ethics">
+  <div class="chip r">Week 1 · Direct Question</div>
+  <h2 class="t r">Ethics ও Professional Ethics কী?</h2>
+  <div class="grid2" style="flex:1;align-items:center">
+    <div class="card t r">
+      <h3>১. Ethics (সাধারণ নীতিশাস্ত্র)</h3>
+      <p><b>সংজ্ঞা:</b> Ethics হলো দর্শনের সেই শাখা যা মানুষের আচরণ এবং ভালো-মন্দ, ন্যায়-অন্যায় নির্ধারণের নৈতিক মানদণ্ড নিয়ে আলোচনা করে।</p>
+      <p style="margin-top:6px"><b>উদ্দেশ্য:</b> সমাজে মানুষের দৈনন্দিন সিদ্ধান্ত ও আচার-আচরণকে পরিচালিত করা যাতে কেউ কারো ক্ষতি না করে।</p>
+      <div class="pill" style="margin-top:8px">Moral Principles</div><div class="pill">Right vs Wrong</div>
+    </div>
+    <div class="card a r">
+      <h3>২. Professional Ethics (পেশাগত নীতিশাস্ত্র)</h3>
+      <p><b>সংজ্ঞা:</b> কোনো নির্দিষ্ট পেশার (যেমন Software Engineering) সদস্যদের কাজের দায়িত্ব, মান ও সততা বজায় রাখতে পেশাগত সংস্থা দ্বারা নির্ধারিত বিধিমালার সমষ্টি।</p>
+      <p style="margin-top:6px"><b>উদ্দেশ্য:</b> ক্লায়েন্ট, প্রতিষ্ঠান, সহকর্মী ও সামগ্রিক সমাজের প্রতি দায়িত্ব পালন এবং পেশার মর্যাদা রক্ষা করা।</p>
+      <div class="pill" style="margin-top:8px">Workplace Conduct</div><div class="pill">Code of Ethics</div>
+    </div>
+  </div>
+  <div class="call r">
+    <b>Exam Tip:</b> যদি জানতে চায় সফটওয়্যার ইঞ্জিনিয়ারিংয়ে ethics কেন বিশেষ দরকার? লিখবে: <b>Asymmetric Power</b> (ইঞ্জিনিয়ার কোড বোঝে, সাধারণ ইউজার বোঝে না) এবং <b>Scale &amp; Permanence</b> (একটি বাগ বা লিক নিমেষে লাখ লাখ মানুষের স্থায়ী ক্ষতি করতে পারে)।
+  </div>
+</section>
+
+<!-- 4 THREE LEVELS OF ETHICS -->
+<section class="slide" data-t="Week 1: তিন স্তরের Ethics">
+  <div class="chip r">Week 1 · Direct Question</div>
+  <h2 class="t r">Ethics কত প্রকার? (Three Levels)</h2>
+  <div class="grid3" style="flex:1">
+    <div class="card g r d">
+      <h3>১. Personal Ethics</h3>
+      <p class="mu">ব্যক্তিগত নৈতিকতা</p>
+      <p style="margin-top:8px">মানুষের অন্তরের বিবেক ও পারিবারিক/সামাজিক মূল্যবোধ। সত্যবাদিতা, সততা, সহমর্মিতা।</p>
+      <div class="call g" style="margin-top:10px;font-size:16px"><b>উদাহরণ:</b> কেউ না দেখলেও অন্যের কোড চুরি বা কপি-পেস্ট না করা।</div>
+    </div>
+    <div class="card a r d" style="--i:1">
+      <h3>২. Professional Ethics</h3>
+      <p class="mu">পেশাগত নৈতিকতা</p>
+      <p style="margin-top:8px">কর্মক্ষেত্রে বা অফিসে কোম্পানির পলিসি, গোপনীয়তা এবং ক্লায়েন্টের সাথে সৎ আচরণ রক্ষা।</p>
+      <div class="call a" style="margin-top:10px;font-size:16px"><b>উদাহরণ:</b> কোম্পানির ডাটাবেজ পাসওয়ার্ড কারো কাছে প্রকাশ না করা।</div>
+    </div>
+    <div class="card t r d" style="--i:2">
+      <h3>৩. Societal / ICT Ethics</h3>
+      <p class="mu">সামাজিক ও প্রযুক্তিগত নীতি</p>
+      <p style="margin-top:8px">প্রযুক্তির কারণে বৃহত্তর সমাজ, মানবিক অধিকার, ডিজিটাল বৈষম্য ও আইনের ওপর প্রভাব।</p>
+      <div class="call t" style="margin-top:10px;font-size:16px"><b>উদাহরণ:</b> এমন AI না বানানো যা নির্দিষ্ট কোনো গোষ্ঠীকে বৈষম্য করে।</div>
+    </div>
+  </div>
+  <div class="call r2 r"><b>মনে রাখার সূত্র:</b> ব্যক্তি (Personal) → অফিস (Workplace) → বিশ্ব সমাজ (Society/ICT)।</div>
+</section>
+
+<!-- 5 SIMILARITIES AND DIFFERENCES -->
+<section class="slide" data-t="Week 2: সাদৃশ্য ও বৈসাদৃশ্য">
+  <div class="chip r">Week 2 · Direct Question</div>
+  <h2 class="t r">General, Professional ও Computer Ethics-এর তুলনা</h2>
+  <div class="call g r"><b>মূল সাদৃশ্য (Core Similarity):</b> তিনটি শাখারই পরম লক্ষ্য এক — <b>"Avoiding harm to others"</b> (অন্যের ক্ষতি রোধ করা) এবং ন্যায় ও সততা প্রতিষ্ঠা করা।</div>
+  <table class="tbl r">
+    <thead>
+      <tr><th>দিক (Aspect)</th><th>General Ethics</th><th>Professional Ethics</th><th>Computer / ICT Ethics</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>প্রয়োগের ক্ষেত্র</b></td><td>দৈনন্দিন ব্যক্তিগত ও সামাজিক জীবনে</td><td>কর্মক্ষেত্র, অফিস ও পেশাগত দায়িত্বে</td><td>প্রযুক্তি, সফটওয়্যার, ডাটা ও নেটওয়ার্কে</td></tr>
+      <tr><td><b>দায়িত্বের পরিধি</b></td><td>আত্মীয়, প্রতিবেশী ও নাগরিক সমাজ</td><td>ক্লায়েন্ট, মালিক, সহকর্মী ও ইউজার</td><td>গ্লোবাল ইন্টারনেট ইউজার ও ভবিষ্যৎ প্রজন্ম</td></tr>
+      <tr><td><b>নিয়ন্ত্রণ মাধ্যম</b></td><td>ব্যক্তিগত বিবেক, ধর্ম ও সমাজব্যবস্থা</td><td>ACM, IEEE, HR পলিসি ও কোড অব কন্ডাক্ট</td><td>সাইবার আইন, লাইসেন্সিং, ডেটা প্রটেকশন অ্যাক্ট</td></tr>
+      <tr><td><b>বাস্তব উদাহরণ</b></td><td>মিথ্যা না বলা, চুরি না করা</td><td>ত্রুটিযুক্ত কোড গোপন না রেখে রিপোর্ট করা</td><td>ইউজারের সম্মতি ছাড়া ডাটা বিক্রি না করা</td></tr>
+    </tbody>
+  </table>
+  <div class="call r"><b>বাংলা নোটের সারকথা:</b> সবগুলো ethics মূলত একই হলেও, <b>application-এর জায়গাতে ভিন্ন</b> (General → সমাজে, Professional → অফিসে, ICT → ডিজিটাল জগতে)।</div>
+</section>
+
+<!-- 6 FOUR ETHICAL FRAMEWORKS OVERVIEW -->
+<section class="slide" data-t="Week 1: ৪টি Ethical Frameworks">
+  <div class="chip r">Week 1 · Direct Question</div>
+  <h2 class="t r">৪টি মূল Ethical Frameworks (তাত্ত্বিক কাঠামো)</h2>
+  <div class="grid4" style="flex:1">
+    <div class="card r2 r">
+      <h3>১. Deontology</h3>
+      <p class="mu">ইমানুয়েল কান্ট (Kant)</p>
+      <p style="margin-top:6px"><b>মূল প্রশ্ন:</b> আমার নীতি ও কর্তব্য কী? নিয়ম ভাঙা যাবে না।</p>
+      <div class="pill" style="margin-top:8px">Duty-Based</div><div class="pill">Rules First</div>
+    </div>
+    <div class="card a r" style="--i:1">
+      <h3>২. Utilitarianism</h3>
+      <p class="mu">বেন্থাম ও মিল (Mill)</p>
+      <p style="margin-top:6px"><b>মূল প্রশ্ন:</b> সবচেয়ে বেশি মানুষের সবচেয়ে বড় উপকার কীসে?</p>
+      <div class="pill" style="margin-top:8px">Consequences</div><div class="pill">Net Good</div>
+    </div>
+    <div class="card g r" style="--i:2">
+      <h3>৩. Virtue Ethics</h3>
+      <p class="mu">অ্যারিস্টটল (Aristotle)</p>
+      <p style="margin-top:6px"><b>মূল প্রশ্ন:</b> একজন সৎ ও আদর্শ ইঞ্জিনিয়ার এখানে কী করতেন?</p>
+      <div class="pill" style="margin-top:8px">Character</div><div class="pill">Integrity</div>
+    </div>
+    <div class="card t r" style="--i:3">
+      <h3>৪. Rights-Based</h3>
+      <p class="mu">জন লক (John Locke)</p>
+      <p style="margin-top:6px"><b>মূল প্রশ্ন:</b> ইউজারের মৌলিক মানবিক অধিকার ক্ষুণ্ণ হচ্ছে কি না?</p>
+      <div class="pill" style="margin-top:8px">Human Rights</div><div class="pill">Privacy</div>
+    </div>
+  </div>
+  <div class="call r">
+    <b>পরীক্ষার টিপ:</b> সিলেবাসের নোটে স্পষ্ট বলা আছে: বিশেষ করে <b>Deontological</b> এবং <b>Utilitarianism/Consequentialism</b>-এর সংজ্ঞা ও পার্থক্য সবচেয়ে বেশি আসে!
+  </div>
+</section>
+
+<!-- 7 DEONTOLOGY IN DEPTH -->
+<section class="slide" data-t="Framework ১: Deontology">
+  <div class="chip r">Frameworks গভীর বিশ্লেষণ</div>
+  <h2 class="t r">১. Deontology (কর্তব্যভিত্তিক নীতিশাস্ত্র)</h2>
+  <div class="grid2" style="flex:1;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card r2 r l">
+        <h3>মূল দর্শন: Categorical Imperative</h3>
+        <p>কাজটি তার নিজের গুণেই ঠিক বা ভুল — ফলাফল দিয়ে অন্যায় কাজকে জায়েজ করা যায় না।<br>
+        <b>নিয়ম:</b> "মানুষকে কখনো কেবল নিজের স্বার্থ অর্জনের উপায় (means to an end) বানিও না; মানুষকে উদ্দেশ্য হিসেবে সম্মান করো।"</p>
+      </div>
+      <div class="call r l">
+        <b>সফটওয়্যারের গোল্ডেন টেস্ট:</b> যদি দুনিয়ার সব ইঞ্জিনিয়ার একই কাজ করত (যেমন গোপন বাগ চেপে যাওয়া), তবে কি সিস্টেম টিকত? যদি না টেকে, তবে তা করা হারাম।
+      </div>
+    </div>
+    <div class="card r rt">
+      <h3>কেস স্টাডিতে Deontology-র যুক্তি</h3>
+      <p>ম্যানেজার যদি বলে: <i>"আমরা ইউজারের অজান্তে ডাটা একটু নিয়ে নেই, কিন্তু এতে অ্যাপ অনেক ভালো চলবে এবং কোটি ইউজার লাভবান হবে।"</i></p>
+      <div class="call t" style="margin-top:8px">
+        <b>Deontology-র জবাব:</b> ফলাফল যত ভালোই হোক, ইউজারের অনুমতি ছাড়া ডাটা চুরি করা মিথ্যাচার ও নীতিবিরুদ্ধ। কোনো ভালো উদ্দেশ্য অনৈতিক কাজকে সঠিক বানাতে পারে না।
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 UTILITARIANISM IN DEPTH -->
+<section class="slide" data-t="Framework ২: Utilitarianism">
+  <div class="chip r">Frameworks গভীর বিশ্লেষণ</div>
+  <h2 class="t r">২. Utilitarianism / Consequentialism (ফলাফলভিত্তিক)</h2>
+  <div class="grid2" style="flex:1;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card a r l">
+        <h3>মূল দর্শন: The Greatest Happiness Principle</h3>
+        <p>যেকোনো সিদ্ধান্তের নৈতিকতা নির্ভর করে তার <b>ফলাফলের (consequences)</b> ওপর।<br>
+        <b>সূত্র:</b> $\text{Net Utility} = (\text{মোট উপকার}) - (\text{মোট ক্ষতি})$।<br>
+        যে পদক্ষেপে সার্বিক ক্ষতি সবচেয়ে কম এবং সর্বাধিক মানুষের স্থায়ী কল্যাণ হয়, সেটাই নৈতিক।</p>
+      </div>
+      <div class="call a r l">
+        <b>Short-term vs Long-term:</b> ক্ষণস্থায়ী লাভ (কোম্পানির রিলিজ বোনাস) কখনোই বৃহত্তর জনগোষ্ঠীর স্থায়ী ক্ষতির (ডাটা লিক, আর্থিক ধ্বংস) চেয়ে বড় হতে পারে না।
+      </div>
+    </div>
+    <div class="card r rt">
+      <h3>কেস স্টাডিতে Utilitarianism-এর যুক্তি</h3>
+      <p>ম্যানেজার বলে: <i>"রিলিজ পিছিয়ে দিলে ২ কোটি টাকা লোকসান হবে।"</i></p>
+      <div class="call g" style="margin-top:8px">
+        <b>Utilitarian-এর ব্যালান্স শিট:</b><br>
+        • বাগ সহ রিলিজ: ১০ লাখ ইউজারের প্রাইভেসি ফাঁস, কোটি টাকার আইনি জরিমানা, কোম্পানির স্থায়ী দেউলিয়া হওয়া = <b>বিশাল ক্ষতি</b>।<br>
+        • রিলিজ ২ সপ্তাহ পেছানো: সাময়িক আর্থিক চাপ, কিন্তু ১০ লাখ মানুষ নিরাপদ = <b>সর্বোচ্চ সার্বিক কল্যাণ</b>। সিদ্ধান্ত: রিলিজ স্থগিত করো!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 VIRTUE & RIGHTS IN DEPTH -->
+<section class="slide" data-t="Framework ৩ ও ৪: Virtue & Rights">
+  <div class="chip r">Frameworks গভীর বিশ্লেষণ</div>
+  <h2 class="t r">৩. Virtue Ethics ও ৪. Rights-Based Ethics</h2>
+  <div class="grid2" style="flex:1;align-items:center">
+    <div class="card g r l">
+      <h3>৩. Virtue Ethics (চরিত্রভিত্তিক)</h3>
+      <p><b>দর্শন:</b> নিয়ম বা ফলাফল নয়, ব্যক্তির চারিত্রিক গুণাবলী (virtues) ও অভ্যাস মুখ্য।</p>
+      <p style="margin-top:6px"><b>সফটওয়্যার ইঞ্জিনিয়ারের গুণাবলী:</b><br>
+      • <b>Integrity (সততা):</b> চাপের মুখেও সত্যি বলা।<br>
+      • <b>Courage (সাহস):</b> ম্যানেজমেন্টের ভুল সিদ্ধান্তে রুখে দাঁড়ানো।<br>
+      • <b>Prudence (দূরদর্শিতা):</b> কোডের দীর্ঘমেয়াদী নিরাপত্তা ঝুঁকি উপলব্ধি করা।</p>
+      <div class="call g" style="margin-top:8px">প্রশ্ন: "একজন আদর্শ ও নির্ভরযোগ্য ইঞ্জিনিয়ার এমন পরিস্থিতিতে কী করতেন?"</div>
+    </div>
+    <div class="card t r rt">
+      <h3>৪. Rights-Based Ethics (অধিকারভিত্তিক)</h3>
+      <p><b>দর্শন:</b> প্রত্যেকটি মানুষের কিছু অবিচ্ছেদ্য মৌলিক অধিকার রয়েছে যা কেউ কেড়ে নিতে পারে না।</p>
+      <p style="margin-top:6px"><b>ডিজিটাল অধিকারসমূহ:</b><br>
+      • Right to Privacy (ব্যক্তিগত তথ্যের গোপনীয়তা)<br>
+      • Informed Consent (তথ্য ব্যবহারের পূর্বে পূর্ণ সম্মতি)<br>
+      • Right to Security (প্রতারণা বা ত্রুটি থেকে সুরক্ষা)</p>
+      <div class="call t" style="margin-top:8px">নীতি: কোটি মানুষের উপকার হলেও একজন নিরীহ ইউজারের অধিকার পদদলিত করা অপরাধ।</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 THE ANCHOR OF JUSTIFICATION -->
+<section class="slide" data-t="পরীক্ষায় উত্তর লেখার ফ্রেমওয়ার্ক">
+  <div class="chip r">পরীক্ষার স্ট্র্যাটেজি</div>
+  <h2 class="t r">The Anchor of Justification (নম্বর পাওয়ার ফর্মুলা)</h2>
+  <div class="call r2 r">
+    <b>সতর্কবাণী:</b> পরীক্ষায় কখনো লিখবে না <i>"I think it is wrong"</i> বা <i>"আমার ভালো মনে হয় না"</i>। এতে সরাসরি নম্বর কাটা যাবে। উত্তর লেখার ৪-ধাপের কাঠামো:
+  </div>
+  <div class="grid4" style="margin-top:10px">
+    <div class="card a r d">
+      <h3>১. Issue চিহ্নিত করো</h3>
+      <p>যেমন: Privacy violation, Algorithmic bias, Intellectual property theft, Negligence।</p>
+    </div>
+    <div class="card r2 r d" style="--i:1">
+      <h3>২. Framework প্রয়োগ</h3>
+      <p>"Under Deontology, the engineer has a strict duty..." অথবা "Under Utilitarianism, the net harm..."</p>
+    </div>
+    <div class="card t r d" style="--i:2">
+      <h3>৩. Code Cite করো</h3>
+      <p>"Violates ACM/IEEE Principle 1 (Public Interest) and Principle 3 (Product Standards)।"</p>
+    </div>
+    <div class="card g r d" style="--i:3">
+      <h3>৪. Actionable Conclusion</h3>
+      <p>স্পষ্ট সমাধান: বাগ ফিক্স না হওয়া পর্যন্ত রিলিজ স্থগিত রাখা এবং ম্যানেজমেন্টকে লিখিত জানানো।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 WEEK 2 DIRECT: CORE ETHICAL ISSUES -->
+<section class="slide" data-t="Week 2: ICT Ethics-এর মূল ৪টি ইস্যু">
+  <div class="chip r">Week 2 · Direct Question</div>
+  <h2 class="t r">Computer Ethics-এর মূল ৪টি স্তম্ভ (The Big Four)</h2>
+  <div class="grid4" style="flex:1">
+    <div class="card t r">
+      <h3>১. Privacy (গোপনীয়তা)</h3>
+      <p>অনুমতি ছাড়া ইউজারের আচরণ, লোকেশন বা পার্সোনাল ডাটা সংগ্রহ, নজরদারি ও বিক্রি করা।</p>
+      <div class="call t" style="margin-top:8px;font-size:15px"><b>সমস্যা:</b> Surveillance capitalism, cookies ও তথ্য পাচার।</div>
+    </div>
+    <div class="card a r" style="--i:1">
+      <h3>২. Intellectual Property</h3>
+      <p>কপিরাইট, পেটেন্ট, ওপেন-সোর্স লাইসেন্স না মেনে অন্যের কোড বা কন্টেন্ট হুবহু কপি করা।</p>
+      <div class="call a" style="margin-top:8px;font-size:15px"><b>নোটের লাইন:</b> অন্যের বানানো কনটেন্ট তার সম্পদ, অনুমতি ছাড়া ব্যবহার নিষিদ্ধ।</div>
+    </div>
+    <div class="card r2 r" style="--i:2">
+      <h3>৩. Digital Divide</h3>
+      <p>ধনী-দরিদ্র ও শহর-গ্রামের মধ্যে তথ্যপ্রযুক্তি ব্যবহারের সামর্থ্য ও ইন্টারনেটের বিশাল বৈষম্য।</p>
+      <div class="call r2" style="margin-top:8px;font-size:15px"><b>সমস্যা:</b> প্রান্তিক জনগোষ্ঠী শিক্ষা ও সেবা থেকে ছিটকে পড়ে।</div>
+    </div>
+    <div class="card g r" style="--i:3">
+      <h3>৪. Automation &amp; AI</h3>
+      <p>চাকরিচ্যুতি, অ্যালগরিদমের পক্ষপাতিত্ব (Bias) এবং স্বায়ত্তশাসিত সিস্টেমের দায়িত্বহীনতা।</p>
+      <div class="call g" style="margin-top:8px;font-size:15px"><b>সমস্যা:</b> ভুলের জন্য মেশিনকে দায়ী করা যায় না; দায় মানুষেরই।</div>
+    </div>
+  </div>
+  <div class="call r"><b>Direct Question Pattern:</b> "What are the core ethical issues in ICT? Discuss any two with software examples."</div>
+</section>
+
+<!-- 12 TRANSITION TO SCENARIOS -->
+<section class="slide title" data-t="পর্ব ২: Scenario-Based প্রশ্নাবলি">
+  <div class="chip r">Week 3, 4, 5 স্পেশাল</div>
+  <h1 class="r" style="font-size:52px">Week 3, 4 &amp; 5:<br><span>Scenario-Based Mastery</span></h1>
+  <p class="r mu" style="font-size:24px;max-width:850px">সিলেবাসে স্পষ্ট বলা হয়েছে: মিডটার্মে এই সপ্তাহগুলো থেকে বাস্তবধর্মী দৃশ্যকল্প (scenarios) আসবে। আসুন প্রতিটি কেস স্টাডি ও তার নিখুঁত মডেল উত্তর দেখে নিই।</p>
+  <div class="call a r" style="font-size:22px"><b>১০টি বাস্তব দৃশ্যকল্প · বিস্তারিত সমাধান · ফুল মার্কস ফরম্যাট</b></div>
+</section>
+
+<!-- 13 SCENARIO 1: HEALTHCARE APP PRIVACY -->
+<section class="slide" data-t="Scenario ১: Healthcare App Privacy">
+  <div class="chip r">Week 3 · Scenario 1</div>
+  <h2 class="t r">কেস স্টাডি ১: হেলথকেয়ার অ্যাপের সিকিউরিটি বাগ</h2>
+  <div class="card a r">
+    <h3>দৃশ্যকল্প (The Scenario):</h3>
+    <p>একজন ডেভেলপার একটি মেডিকেল অ্যাপে কাজ করার সময় আবিষ্কার করল এমন একটি নিরাপত্তা ত্রুটি যাতে রোগীদের সংবেদনশীল রোগের রেকর্ড যে কেউ দেখতে পারে। বাগটি ঠিক করতে গেলে অ্যাপের রিলিজ কয়েক সপ্তাহ পিছিয়ে যাবে এবং কোম্পানির লাখ লাখ টাকা ক্ষতি হবে। ম্যানেজমেন্ট নির্দেশ দিল: <i>"প্রেস রিলিজ হয়ে গেছে, এখন কিছু জানানো যাবে না, যথাসময়ে রিলিজ করো।"</i></p>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card r2 r l">
+      <h3>নৈতিক সংকট ও বিশ্লেষণ</h3>
+      <p>• <b>মূল ইস্যু:</b> Patient Confidentiality &amp; Public Safety বনাম Financial Loss।<br>
+      • <b>Deontology:</b> রোগীর গোপনীয়তা রক্ষা করা ডাক্তারের মতোই ইঞ্জিনিয়ারের অলঙ্ঘনীয় দায়িত্ব। লাভ বা ক্ষতির দোহাই দিয়ে মিথ্যা বলা বা ঝুঁকি গোপন রাখা যায় না।<br>
+      • <b>Utilitarianism:</b> সাময়িক রিলিজ দেরির তুলনায় ডাটা লিকের ক্ষতি (রোগীর মানসিক ট্রমা, আইনি মামলা, কোম্পানির লাইসেন্স বাতিল) বহুগুণ বেশি।</p>
+    </div>
+    <div class="card g r rt">
+      <h3>মডেল উত্তর ও পদক্ষেপ (Model Answer)</h3>
+      <p>• <b>সরাসরি ACM/IEEE কোড:</b> Principle 1.01 (Software engineers shall hold paramount the health, safety, and welfare of the public)।<br>
+      • <b>করণীয়:</b> ডেভেলপারকে লিখিতভাবে ম্যানেজমেন্টকে ঝুঁকি জানাতে হবে এবং রিলিজ স্থগিত রেখে প্যাচ প্রয়োগ করতে হবে। ম্যানেজমেন্ট না শুনলে প্রতিষ্ঠানের উচ্চতর কমিটিকে অবহিত করতে হবে।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 SCENARIO 2: BIASED AI RECRUITMENT -->
+<section class="slide" data-t="Scenario ২: Biased AI Algorithm">
+  <div class="chip r">Week 3 · Scenario 2</div>
+  <h2 class="t r">কেস স্টাডি ২: AI রিক্রুটমেন্টে পক্ষপাতিত্ব (Bias)</h2>
+  <div class="card a r">
+    <h3>দৃশ্যকল্প (The Scenario):</h3>
+    <p>কোম্পানির রিক্রুটিং খরচা কমানোর জন্য একজন ডেটা সায়েন্টিস্ট একটি AI সিভি-ফিল্টারিং টুল বানাল। কিন্তু ঐতিহাসিক ট্রেনিং ডাটার কারণে দেখা গেল সিস্টেমটি নারী প্রার্থীদের সমান যোগ্যতা থাকা সত্ত্বেও পুরুষদের বেশি প্রেফারেন্স দিচ্ছে। কোম্পানি বলল: <i>"খরচ বাঁচানোই আসল কথা, এটা দিয়েই নিয়োগ চালু করো।"</i></p>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card r2 r l">
+      <h3>বিশ্লেষণ (Ethical Analysis)</h3>
+      <p>• <b>মূল ইস্যু:</b> Algorithmic Discrimination &amp; Lack of Fairness।<br>
+      • <b>Deontology:</b> সমমর্যাদা সম্পন্ন মানুষকে জেন্ডারের ভিত্তিতে বৈষম্য করা মৌলিক মানবিক ন্যায়ের বরখেলাপ। কোনো আর্থিক সাশ্রয় এটিকে বৈধ করে না।<br>
+      • <b>Rights-Based:</b> প্রত্যেক প্রার্থীর মেধার ভিত্তিতে মূল্যায়নের সমঅধিকার রয়েছে। বায়াসড এলগরিদম মানবাধিকার লঙ্ঘন করে।</p>
+    </div>
+    <div class="card t r rt">
+      <h3>সমাধান (Actionable Solution)</h3>
+      <p>• <b>ACM Code 1.4:</b> "Be fair and take action not to discriminate."<br>
+      • <b>করণীয়:</b> মডেলটি প্রোডাকশনে নেওয়া যাবে না। ডেটাসেটকে অডিট করে জেন্ডার-নিউট্রাল করতে হবে, বায়াস মিটিগেশন টেকনিক অ্যাপ্লাই করতে হবে এবং স্বাধীন টেস্টিং ছাড়া ডিপ্লয় করা যাবে না।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 SCENARIO 3: COMPETITOR CODE COPYING -->
+<section class="slide" data-t="Scenario ৩: অন্যের কোড চুরি ও IP">
+  <div class="chip r">Week 3 · Scenario 3</div>
+  <h2 class="t r">কেস স্টাডি ৩: অন্যের কোড হুবহু কপি ও কপিরাইট</h2>
+  <div class="card a r">
+    <h3>দৃশ্যকল্প (The Scenario):</h3>
+    <p>প্রজেক্টের ডেডলাইন মাত্র দুই দিন বাকি। একজন জুনিয়র ডেভেলপারকে তার টিম লিড নির্দেশ দিল প্রতিযোগী কোম্পানির তৈরি সফটওয়্যার রিভার্স ইঞ্জিনিয়ারিং করে বা গিটহাব থেকে প্রোপাইটরি কোড হুবহু কপি করে নিজেদের প্রজেক্টে বসিয়ে কাজ শেষ করতে।</p>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card r2 r l">
+      <h3>বিশ্লেষণ (Ethical &amp; Legal Issues)</h3>
+      <p>• <b>ইস্যু:</b> Intellectual Property (IP) Theft, Plagiarism &amp; Copyright Infringement।<br>
+      • <b>আইনি দায়:</b> Copyright Act এবং ICT Act 2006 লঙ্ঘন। প্রতিষ্ঠান আইনি মামলার শিকার হবে এবং কোটি টাকা জরিমানা হতে পারে।<br>
+      • <b>Professional Conduct:</b> চুরি করা কোড দিয়ে ডেডলাইন রক্ষা করা পেশাগত সততার পরিপন্থী।</p>
+    </div>
+    <div class="card g r rt">
+      <h3>সঠিক আচরণ (Professional Response)</h3>
+      <p>• <b>উত্তরে লিখবে:</b> জুনিয়র ইঞ্জিনিয়ারের উচিত বসের অবৈধ আদেশ বিনয়ের সাথে কিন্তু দৃঢ়ভাবে প্রত্যাখ্যান করা (Whistleblower Protection)।<br>
+      • <b>বিকল্প:</b> বৈধ ওপেন-সোর্স লাইব্রেরি (MIT/Apache লাইসেন্স মেনে) ব্যবহার করা অথবা ডেডলাইন বৃদ্ধির আবেদন করা।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 SCENARIO 4: VOICE ASSISTANT SURVEILLANCE -->
+<section class="slide" data-t="Scenario ৪: স্মার্ট ডিভাইসে আড়িপাতা">
+  <div class="chip r">Week 3 · Scenario 4</div>
+  <h2 class="t r">কেস স্টাডি ৪: স্মার্ট স্পিকারের গোপন নজরদারি</h2>
+  <div class="card t r">
+    <h3>দৃশ্যকল্প (Smart Home Surveillance):</h3>
+    <p>একটি স্মার্ট ভয়েস অ্যাসিস্ট্যান্ট ডিভাইস (যেমন Alexa বা Google Home-এর মতো) ইউজার যখন "Wake Word" নাও বলে, তখনও ঘরের ভেতরের সাধারণ কথোপকথন রেকর্ড করে কোম্পানির সার্ভারে পাঠায় এবং বিজ্ঞাপনী সংস্থার কাছে ইউজারের আগ্রহের তথ্য বিক্রি করে। কোম্পানি প্রাইভেসি পলিসির ২০ পাতার সূক্ষ্ম লেখার ভেতর এটি লুকিয়ে রেখেছিল।</p>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card a r l">
+      <h3>সামাজিক প্রভাব (Social Implications)</h3>
+      <p>• <b>Informed Consent-এর অভাব:</b> ইউজার আসলেই জানে না তার ব্যক্তিগত ঘরের কথা শুনছে কারা। একে "Deceptive Design Pattern" বা "Dark Pattern" বলে।<br>
+      • <b>Right to Privacy ও Right to be Forgotten:</b> নাগরিক সমাজে সার্বক্ষণিক নজরদারির ভীতি তৈরি হয়, যা মুক্ত চিন্তাকে বাধাগ্রস্ত করে।</p>
+    </div>
+    <div class="card r2 r rt">
+      <h3>পরীক্ষার উত্তর পয়েন্টস</h3>
+      <p>• এটি <b>GDPR</b> ও <b>Digital Security Act</b> লঙ্ঘন করে।<br>
+      • সফটওয়্যার নির্মাতার দায়িত্ব: ডিফল্টভাবে রেকর্ডিং বন্ধ রাখা (Privacy by Design), মাইক্রোফোন চালু থাকলে ফিজিক্যাল লাইট জ্বালানো এবং ডাটা বিক্রির পূর্বে দ্ব্যর্থহীন অনুমতি (Explicit Opt-in Consent) নেওয়া।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 17 SCENARIO 5: DIGITAL FOOTPRINT & CANCEL CULTURE -->
+<section class="slide" data-t="Scenario ৫: ডিজিটাল পদচিহ্ন ও অতীত পোস্ট">
+  <div class="chip r">Week 3 · Scenario 5</div>
+  <h2 class="t r">কেস স্টাডি ৫: Digital Reputation ও চাকরি বাতিল</h2>
+  <div class="card a r">
+    <h3>দৃশ্যকল্প (The Digital Trail):</h3>
+    <p>একজন সিনিয়র সফটওয়্যার আর্কিটেক্ট শীর্ষ পদে নির্বাচিত হলেন। কিন্তু ঠিক নিয়োগের প্রাক্কালে এইচআর বিভাগ খুঁজে পেল ৭ বছর আগে বিশ্ববিদ্যালয়ে পড়াকালীন তিনি কোনো ফোরামে একটি কটূক্তিমূলক বা বিতর্কিত মন্তব্য করেছিলেন। কোম্পানি কোনো কারণ না দর্শিয়ে তার নিয়োগ প্রস্তাব প্রত্যাহার করল।</p>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card g r l">
+      <h3>নৈতিক বিতর্ক (The Ethical Debate)</h3>
+      <p>• <b>Permanence of Networked Communications:</b> ইন্টারনেটে একবার যা পোস্ট হয় তা মুছে ফেলা প্রায় অসম্ভব।<br>
+      • <b>Right to Redemption (সংশোধনের অধিকার):</b> একজন মানুষের অতীত ভুলে কি সারা জীবন তাকে কর্মজীবনে সাজা পেতে হবে?<br>
+      • কোম্পানির অবস্থান: ব্র্যান্ড ইমেজ রক্ষা ও পাবলিক রিলেশন।</p>
+    </div>
+    <div class="card t r rt">
+      <h3>সুষম মূল্যায়ন (Balanced Judgment)</h3>
+      <p>• প্রতিষ্ঠানের উচিত ছিল প্রার্থীর বর্তমান পেশাগত চারিত্রিক সততা ও বিগত বছরগুলোর আচরণকে মূল্যায়ন করা এবং তাকে ব্যাখ্যা দেওয়ার সুযোগ দেওয়া (Due Process)।<br>
+      • ইঞ্জিনিয়ারদের শিক্ষণীয়: সোশ্যাল মিডিয়ায় দায়িত্বশীল ডিজিটাল পদচিহ্ন রক্ষা করা অত্যন্ত জরুরি।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 SCENARIO 6: FAKE NEWS & PLATFORM RESPONSIBILITY -->
+<section class="slide" data-t="Scenario ৬: ভুয়া খবর ও সামাজিক দায়বদ্ধতা">
+  <div class="chip r">Week 3 · Scenario 6</div>
+  <h2 class="t r">কেস স্টাডি ৬: এনগেজমেন্ট অ্যালগরিদম ও ভুয়া খবর</h2>
+  <div class="card r2 r">
+    <h3>দৃশ্যকল্প (Misinformation vs Disinformation):</h3>
+    <p>একটি সোশ্যাল মিডিয়া প্ল্যাটফর্ম এমন এক সুপারিশ অ্যালগরিদম চালায় যা মানুষের রাগ, উত্তেজনা ও বিতর্ক সৃষ্টি করে এমন কনটেন্ট বেশি ভাইরাল করে—কারণ এতে ইউজারের স্ক্রিন-টাইম ও বিজ্ঞাপন আয় বাড়ে। মহামারীর সময় একটি মারাত্মক অবৈজ্ঞানিক ভুয়া চিকিৎসা ভাইরাল হয়ে শত শত মানুষ অসুস্থ হয়ে হাসপাতালে ভর্তি হলো।</p>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card a r l">
+      <h3>সংজ্ঞা পার্থক্য (Must know for direct marks)</h3>
+      <p>• <b>Misinformation:</b> ভুল বা অসত্য তথ্য, কিন্তু কোনো অসৎ উদ্দেশ্য ছাড়া অজ্ঞতাবশত শেয়ার করা।<br>
+      • <b>Disinformation:</b> জেনে-বুঝে পরিকল্পিতভাবে মানুষকে বিভ্রান্ত বা প্রতারিত করার উদ্দেশ্যে ছড়ানো মিথ্যা তথ্য।</p>
+    </div>
+    <div class="card g r rt">
+      <h3>প্ল্যাটফর্ম ইঞ্জিনিয়ারের নৈতিক দায়িত্ব</h3>
+      <p>কোম্পানির লাভ বাড়ানোর চেয়ে <b>Public Welfare</b> রক্ষা করা অগ্রাধিকার।<br>
+      ইঞ্জিনিয়ারদের অ্যালগরিদম অপটিমাইজেশন মেট্রিক্সে কেবল "Clicks" নয়, বরং "Accuracy &amp; Harm Prevention" ফ্যাক্টর বাধ্যতামূলক করা নৈতিক কর্তব্য।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 SCENARIO 7: DIGITAL DIVIDE IN REMOTE LEARNING -->
+<section class="slide" data-t="Scenario ৭: ডিজিটাল ডিভাইড ও শিক্ষা">
+  <div class="chip r">Week 3 · Scenario 7</div>
+  <h2 class="t r">কেস স্টাডি ৭: ডিজিটাল বৈষম্য (Digital Divide)</h2>
+  <div class="card t r">
+    <h3>দৃশ্যকল্প (Unequal Access):</h3>
+    <p>একটি শিক্ষাপ্রতিষ্ঠান অনলাইনে পরীক্ষা গ্রহণের জন্য ভারী হাই-ডেফিনিশন ভিডিও প্রক্টরিং সফটওয়্যার বাধ্যতামূলক করল যা চালাতে ৪জি ব্রডব্যান্ড এবং দামি ল্যাপটপ প্রয়োজন। এর ফলে প্রত্যন্ত গ্রামাঞ্চলের শত শত দরিদ্র শিক্ষার্থী ইন্টারনেট বিচ্ছিন্নতা ও ধীরগতির কারণে পরীক্ষায় অংশ নিতে ব্যর্থ হয়ে ড্রপআউট হলো।</p>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card r2 r l">
+      <h3>সামাজিক সংকট (Social Inequality)</h3>
+      <p>প্রযুক্তি সমাধান মানুষের জন্য স্বস্তি এনে দেওয়ার কথা ছিল, কিন্তু এখানে তা অর্থনৈতিক ও ভৌগোলিক বৈষম্যকে আরও চরম আকার দিয়েছে। প্রযুক্তি যখন সার্বজনীন এক্সেসযোগ্য হয় না, তখন তা পরোক্ষভাবে বৈষম্যমূলক ডিভাইডার হিসেবে কাজ করে।</p>
+    </div>
+    <div class="card g r rt">
+      <h3>ইঞ্জিনিয়ারিং সমাধানের নৈতিকতা</h3>
+      <p>• <b>Inclusive Design:</b> সফটওয়্যার ডিজাইন এমন হতে হবে যেন তা লো-ব্যান্ডউইথ এবং লো-এন্ড ডিভাইসেও নির্ভরযোগ্যভাবে কাজ করে।<br>
+      • বিকল্প অফলাইন সমাধান বা টেক্সট-বেজড ব্যাকআপ রাখা প্রতিষ্ঠানের নৈতিক বাধ্যবাধকতা।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 20 WEEK 4 DIRECT: RESPONSIBILITY VS LIABILITY -->
+<section class="slide" data-t="Week 4: Responsibility vs Liability">
+  <div class="chip r">Week 4 · Direct Question</div>
+  <h2 class="t r">Responsibility বনাম Liability (মৌলিক পার্থক্য)</h2>
+  <div class="grid2" style="flex:1">
+    <div class="card a r l">
+      <h3>১. Responsibility (দায়িত্ববোধ)</h3>
+      <p><b>সংজ্ঞা:</b> যা একজন পেশাজীবীর করা <b>উচিত (Ought to do)</b>—তার নৈতিক ও পেশাগত বাধ্যবাধকতার সমষ্টি।</p>
+      <p style="margin-top:8px">• <b>প্রকৃতি:</b> নৈতিক ও পেশাগত (Moral/Ethical)।<br>
+      • <b>এনফোর্সমেন্ট:</b> অভ্যন্তরীণ বিবেক, প্রাতিষ্ঠানিক সংস্কৃতি ও পেশাগত কোড (ACM/IEEE)।<br>
+      • <b>পরিধি:</b> অত্যন্ত ব্যাপক (সমাজ, ইউজার, ভবিষ্যতের নিরাপত্তা)।</p>
+    </div>
+    <div class="card r2 r rt">
+      <h3>২. Liability (আইনি দায়বদ্ধতা)</h3>
+      <p><b>সংজ্ঞা:</b> কাজের ব্যর্থতা, অবহেলা বা ক্ষতির জন্য আইনের দৃষ্টিতে কাঠগড়ায় দাঁড়ানো ও ক্ষতিপূরণ দেওয়ার দায় <b>(Legal accountability)</b>।</p>
+      <p style="margin-top:8px">• <b>প্রকৃতি:</b> আইনি বাধ্যবাধকতা (Legal)।<br>
+      • <b>এনফোর্সমেন্ট:</b> দেশের আদালত, সাইবার ক্রাইম আইন, জরিমানা বা কারাদণ্ড।<br>
+      • <b>পরিধি:</b> সুনির্দিষ্ট ক্ষতির চুক্তি বা আইনের ধারা।</p>
+    </div>
+  </div>
+  <div class="call g r"><b>চমৎকার সামারি:</b> "An engineer who fulfills professional <b>responsibility</b> automatically avoids legal <b>liability</b>." দায়িত্বশীল কাজ করলে আইনি দায় থেকে মুক্ত থাকা যায়।</div>
+</section>
+
+<!-- 21 WEEK 4 DIRECT: 5 DIMENSIONS OF RESPONSIBILITY -->
+<section class="slide" data-t="Week 4: দায়িত্বের ৫টি মাত্রা">
+  <div class="chip r">Week 4 · Direct Question</div>
+  <h2 class="t r">Professional Responsibility-র ৫টি মাত্রা (Dimensions)</h2>
+  <div class="grid5" style="flex:1">
+    <div class="card r2 r d">
+      <h3>১. Ethical</h3>
+      <p>সততা রক্ষা, প্রতারণা এড়িয়ে চলা এবং ইউজারের প্রাইভেসি সম্মান করা।</p>
+    </div>
+    <div class="card a r d" style="--i:1">
+      <h3>২. Legal</h3>
+      <p>কপিরাইট আইন, ট্রেড সিক্রেট এবং ডাটা সুরক্ষা রেগুলেশন মেনে চলা।</p>
+    </div>
+    <div class="card g r d" style="--i:2">
+      <h3>৩. Social</h3>
+      <p>সফটওয়্যার যেন সমাজে বৈষম্য তৈরি না করে এবং প্রবেশাধিকার নিশ্চিত করে।</p>
+    </div>
+    <div class="card t r d" style="--i:3">
+      <h3>৪. Organizational</h3>
+      <p>অফিসের চুক্তি ও নিরাপত্তা পলিসি রক্ষা করা এবং অনিয়ম অভ্যন্তরীণভাবে জানানো।</p>
+    </div>
+    <div class="card b r d" style="--i:4">
+      <h3>৫. Professional Dev</h3>
+      <p>নিয়মিত জ্ঞান আপডেট করা এবং জুনিয়রদের সঠিক নীতি শেখানো।</p>
+    </div>
+  </div>
+  <div class="call r"><b>Element Table:</b> Competence, Integrity, Confidentiality, Public Interest, Respect for IP — এই ৫টি উপাদান পরীক্ষায় সরাসরি উল্লেখ করতে হবে।</div>
+</section>
+
+<!-- 22 WEEK 4 DIRECT: 4 TYPES OF LIABILITY -->
+<section class="slide" data-t="Week 4: চার প্রকার Liability">
+  <div class="chip r">Week 4 · Direct Question</div>
+  <h2 class="t r">সফটওয়্যার ইঞ্জিনিয়ারিংয়ে ৪ প্রকার Liability</h2>
+  <div class="grid4" style="flex:1">
+    <div class="card t r">
+      <h3>১. Contractual Liability</h3>
+      <p class="mu">চুক্তিমূলক দায়</p>
+      <p style="margin-top:6px">ক্লায়েন্টের সাথে স্বাক্ষরিত SLA বা স্পেসিফিকেশন ভঙ্গ করা বা অচল সফটওয়্যার প্রদান করা।</p>
+      <div class="call t" style="margin-top:8px;font-size:15px">শাস্তি: ক্ষতিপূরণ ও চুক্তি বাতিল।</div>
+    </div>
+    <div class="card a r" style="--i:1">
+      <h3>২. Tort / Negligence</h3>
+      <p class="mu">অবহেলাজনিত দায়</p>
+      <p style="margin-top:6px">যথাযথ টেস্টিং না করে অবহেলাপূর্ণ কোড ছেড়ে ব্যবহারকারীর অপূরণীয় ক্ষতিসাধন করা।</p>
+      <div class="call a" style="margin-top:8px;font-size:15px">উদাহরণ: সেলফ-ড্রাইভিং কারের ক্র্যাশ।</div>
+    </div>
+    <div class="card r2 r" style="--i:2">
+      <h3>৩. Product Liability</h3>
+      <p class="mu">পণ্য ত্রুটির দায়</p>
+      <p style="margin-top:6px">হার্ডওয়্যারের সাথে এমবেডেড ত্রুটিযুক্ত সফটওয়্যারের কারণে শারীরিক ক্ষতি বা দুর্ঘটনা।</p>
+      <div class="call r2" style="margin-top:8px;font-size:15px">উদাহরণ: বিমানের সেন্সর নিয়ন্ত্রণ ত্রুটি।</div>
+    </div>
+    <div class="card g r" style="--i:3">
+      <h3>৪. Criminal Liability</h3>
+      <p class="mu">ফৌজদারি বা অপরাধমূলক দায়</p>
+      <p style="margin-top:6px">ইচ্ছাকৃতভাবে ম্যালওয়্যার প্রবেশ করানো, ডাটা চুরি বা ব্যাকডোর রেখে দেওয়া।</p>
+      <div class="call g" style="margin-top:8px;font-size:15px">শাস্তি: জেল ও ফৌজদারি শাস্তি।</div>
+    </div>
+  </div>
+  <div class="call r"><b>মনে রাখবে:</b> সাধারণ বাগ হলো Tort (Negligence), কিন্তু ইচ্ছাকৃত ব্যাকডোর হলো Criminal Liability!</div>
+</section>
+
+<!-- 23 SCENARIO 8: UNENCRYPTED CREDENTIALS LEAK -->
+<section class="slide" data-t="Scenario ৮: ডাটাবেজ পাসওয়ার্ড লিক">
+  <div class="chip r">Week 4 · Scenario 8</div>
+  <h2 class="t r">কেস স্টাডি ৮: অবহেলাজনিত ক্রেডেনশিয়াল লিক</h2>
+  <div class="card a r">
+    <h3>দৃশ্যকল্প (The Shared Drive Leak):</h3>
+    <p>একজন ইঞ্জিনিয়ার কাজের সুবিধার জন্য প্রোডাকশন ডাটাবেজের ইউজারনেম ও পাসওয়ার্ড প্লেইন-টেক্সট আকারে একটি পাবলিক শেয়ার্ড ফোল্ডারে রেখে দিল। হ্যাকাররা তা খুঁজে পেয়ে কোম্পানির ৫০ লাখ ইউজারের ব্যক্তিগত ডাটা ডাউনলোড করে ডার্ক ওয়েবে বিক্রি করে দিল।</p>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card r2 r l">
+      <h3>Liability নির্ধারণ (Exam Analysis)</h3>
+      <p>• এটি পরিষ্কার <b>Tort of Negligence (চরম অবহেলা)</b> — কারণ একজন দক্ষ ইঞ্জিনিয়ারের কাছ থেকে প্রত্যাশিত যুক্তিসঙ্গত সতর্কতা (Standard of Care) পালন করা হয়নি।<br>
+      • কোম্পানি <b>Data Protection Laws</b> ও চুক্তির শর্ত ভঙ্গের কারণে ভারী আর্থিক জরিমানা ও মামলার মুখোমুখি হবে।</p>
+    </div>
+    <div class="card g r rt">
+      <h3>দায়িত্বের কোন উপাদান ভঙ্গ হয়েছে?</h3>
+      <p>১. <b>Competence:</b> এনক্রিপশন ও পাসওয়ার্ড নিরাপত্তার প্রাথমিক নীতি না মানা।<br>
+      ২. <b>Confidentiality:</b> গ্রাহকের তথ্য নিরাপদ রাখতে ব্যর্থ হওয়া।<br>
+      ৩. শাস্তি: চাকরিচ্যুতি এবং সিভিল কোর্টে ক্ষতিপূরণের দায়।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 24 SCENARIO 9: HIGH-STAKES FAILURES (THERAC-25 & BOEING) -->
+<section class="slide" data-t="Scenario ৯: প্রাণঘাতী সফটওয়্যার ব্যর্থতা">
+  <div class="chip r">Week 4 · Scenario 9</div>
+  <h2 class="t r">কেস স্টাডি ৯: Therac-25 এবং Boeing 737 MAX</h2>
+  <div class="grid2" style="flex:1">
+    <div class="card r2 r l">
+      <h3>Therac-25 রেডিয়েশন দুর্ঘটনা</h3>
+      <p><b>ঘটনা:</b> ক্যান্সার থেরাপি মেশিনে সফটওয়্যার রেস কন্ডিশন (Race Condition) ও হার্ডওয়্যার ইন্টারলক তুলে নেওয়ার কারণে রোগীদের অতিরিক্ত রেডিয়েশন দিয়ে হত্যা করা হয়।<br>
+      <b>নৈতিক ব্যর্থতা:</b> ইঞ্জিনিয়াররা বাগ রিপোর্ট গ্রাহ্য করেনি এবং অতিরিক্ত আত্মবিশ্বাসে টেস্টিং অবহেলা করেছিল।</p>
+      <div class="call r2" style="margin-top:8px">দায়: Manufacturer-এর বিরুদ্ধে Negligence-এর আইনি মামলা।</div>
+    </div>
+    <div class="card a r rt">
+      <h3>Boeing 737 MAX সফটওয়্যার ক্র্যাশ</h3>
+      <p><b>ঘটনা:</b> MCAS নামের ফ্লাইট কন্ট্রোল সফটওয়্যারে মাত্র একটি সেন্সরের ওপর নির্ভর করা হয়েছিল। সেন্সর ভুল তথ্য দিতেই বিমান মুখ থুবড়ে পড়ে শত শত যাত্রী মারা যায়।<br>
+      <b>নৈতিক ব্যর্থতা:</b> ককপিট ম্যানুয়াল থেকে এই সফটওয়্যারের কথা পাইলটদের কাছে গোপন রাখা হয়েছিল আর্থিক লাভের আশায়।</p>
+      <div class="call a" style="margin-top:8px">দায়: বিলিয়ন ডলার ক্ষতিপূরণ ও ক্রিমিনাল তদন্ত।</div>
+    </div>
+  </div>
+  <div class="call g r"><b>শিক্ষা:</b> সেফটি-ক্রিটিক্যাল সিস্টেমে সফটওয়্যার কেবল কোড নয়—মানুষের জীবনের প্রশ্ন।</div>
+</section>
+
+<!-- 25 WEEK 4 DIRECT: CONFLICT RESOLUTION IN WORKPLACE -->
+<section class="slide" data-t="Week 4: অফিসে আচরণ ও বিরোধ নিষ্পত্তি">
+  <div class="chip r">Week 4 · Direct Question</div>
+  <h2 class="t r">অফিসে বিরোধ নিষ্পত্তি (Conflict Resolution Protocol)</h2>
+  <div class="call t r">
+    <b>সোনালী মূলনীতি:</b> <i>"Disagreement should never compromise respect."</i> (মতপার্থক্য কখনোই সম্মানবোধ ক্ষুণ্ণ করতে পারে না।)
+  </div>
+  <div class="grid4" style="margin-top:10px">
+    <div class="card g r d">
+      <h3>১. শান্ত ও বস্তুনিষ্ঠ থাকা</h3>
+      <p>কখনোই রেগে বা আবেগতাড়িত হয়ে অফিশিয়াল ইমেইল বা মেসেজ লিখবে না।</p>
+    </div>
+    <div class="card a r d" style="--i:1">
+      <h3>২. ব্যক্তিতে নয়, সমস্যায় ফোকাস</h3>
+      <p>সহকর্মীর ব্যক্তিগত যোগ্যতা নিয়ে কথা না বলে টেকনিক্যাল যুক্তি ও ফ্যাক্ট নিয়ে আলোচনা করো।</p>
+    </div>
+    <div class="card t r d" style="--i:2">
+      <h3>৩. প্রাইভেট আলোচনা</h3>
+      <p>টিম মিটিং বা সবার সামনে কাউকে ছোট না করে একান্তে (1-on-1) বসে বিরোধ মেটাও।</p>
+    </div>
+    <div class="card r2 r d" style="--i:3">
+      <h3>৪. যথাযথ এসকেলেশন</h3>
+      <p>যদি অভ্যন্তরীণভাবে সমাধান না হয়, তখনই কেবল টিম লিড বা এইচআর-এর কাছে প্রমাণসহ উত্থাপন করো।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 26 SCENARIO 10: CREDIT STEALING & WORKPLACE HARASSMENT -->
+<section class="slide" data-t="Scenario ১০: ক্রেডিট চুরি ও হেনস্তা">
+  <div class="chip r">Week 4 · Scenario 10</div>
+  <h2 class="t r">কেস স্টাডি ১০: সহকর্মীর ক্রেডিট চুরি ও অপমান</h2>
+  <div class="card a r">
+    <h3>দৃশ্যকল্প (Workplace Misconduct):</h3>
+    <p>একটি স্প্রিন্ট রিভিউ মিটিংয়ে একজন সিনিয়র ডেভেলপার সবার সামনে একজন নতুন জুনিয়রকে কটূক্তি ও অপমান করল এবং জুনিয়রের তৈরি করা পুরো ডাটাবেজ আর্কিটেকচারের একক ক্রেডিট নিজের নামে ম্যানেজমেন্টের কাছে উপস্থাপন করল।</p>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card r2 r l">
+      <h3>ভঙ্গ হওয়া নীতিসমূহ (Code Violations)</h3>
+      <p>• <b>ACM/IEEE Principle 7 (Colleagues):</b> "Be fair to and supportive of their colleagues." অন্যের অবদানের যথাযথ ক্রেডিট দেওয়া বাধ্যতামূলক।<br>
+      • এটি একটি টক্সিক ওয়ার্কপ্লেস তৈরি করে এবং প্রফেশনাল রেপুটেশন ধ্বংস করে।</p>
+    </div>
+    <div class="card g r rt">
+      <h3>জুনিয়রের সঠিক পদক্ষেপ (Exam Answer)</h3>
+      <p>১. মিটিংয়ে উত্তেজিত না হয়ে শান্ত থাকা।<br>
+      ২. <b>প্রমাণ সংগ্রহ:</b> গিটহ্যাব কমিট হিস্ট্রি, পিআর (PR) লগ এবং ড্রয়িং ডকুমেন্ট সংরক্ষণ করা।<br>
+      ৩. সিনিয়রের সাথে একান্তে কথা বলে ক্রেডিট সংশোধনের সুযোগ দেওয়া।<br>
+      ৪. ব্যর্থ হলে প্রমাণসহ ইঞ্জিনিয়ারিং ম্যানেজার বা এইচআর-এর কাছে অফিশিয়াল রিপোর্ট দাখিল করা।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 27 WEEK 5 DIRECT: COMPONENTS OF PROFESSIONAL ETHICS -->
+<section class="slide" data-t="Week 5: প্রফেশনাল এথিক্সের উপাদান">
+  <div class="chip r">Week 5 · Direct Question</div>
+  <h2 class="t r">Components of Professional Ethics (মূল উপাদানসমূহ)</h2>
+  <div class="grid3" style="flex:1">
+    <div class="card t r">
+      <h3>১. Honesty &amp; Integrity</h3>
+      <p>কোডের ত্রুটি বা সীমাবদ্ধতা সম্পর্কে ক্লায়েন্ট ও টিমকে স্পষ্ট সত্য বলা। কোনো তথ্য গোপন না করা।</p>
+    </div>
+    <div class="card a r" style="--i:1">
+      <h3>২. Confidentiality</h3>
+      <p>কোম্পানি ও ইউজারের সংবেদনশীল তথ্য ও ট্রেড সিক্রেট কঠোরভাবে সুরক্ষিত রাখা।</p>
+    </div>
+    <div class="card g r" style="--i:2">
+      <h3>৩. Accountability</h3>
+      <p>নিজের তৈরি কোডের ব্যর্থতা বা ভুলের দায় স্বেচ্ছায় কাঁধে নেওয়া ও সমাধান করা।</p>
+    </div>
+    <div class="card r2 r" style="--i:3">
+      <h3>৪. Competence</h3>
+      <p>যে বিষয়ে দক্ষতা নেই সেই প্রজেক্ট গ্রহণ না করা এবং প্রতিনিয়ত দক্ষতা হালনাগাদ করা।</p>
+    </div>
+    <div class="card b r" style="--i:4">
+      <h3>৫. Fairness &amp; Respect</h3>
+      <p>সহকর্মী ও গ্রাহকের সাথে ন্যায়সঙ্গত ও বৈষম্যহীন আচরণ করা।</p>
+    </div>
+    <div class="card a r" style="--i:5">
+      <h3>৬. Conflict of Interest</h3>
+      <p>ব্যক্তিগত লাভের জন্য ক্লায়েন্ট বা প্রতিষ্ঠানের ক্ষতি হয় এমন কোনো সিদ্ধান্ত না নেওয়া।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 28 WEEK 5 DIRECT: ACM/IEEE 8 PRINCIPLES -->
+<section class="slide" data-t="Week 5: ACM/IEEE ৮টি মূলনীতি">
+  <div class="chip r">Week 5 · Direct Question (Must Learn!)</div>
+  <h2 class="t r">ACM/IEEE-CS Joint Code: ৮টি মূলনীতি (Principles)</h2>
+  <div class="call g r"><b>সহজে মনে রাখার ছন্দ (Mnemonic):</b> <b>P-C-P-J-M-P-C-S</b> ("People Can Produce Joyful Magic, Practicing Caring Software")</div>
+  <div class="grid4" style="margin-top:8px">
+    <div class="card r2 r d"><h3>১. PUBLIC</h3><p>জনগণের নিরাপত্তা, স্বাস্থ্য ও সার্বিক কল্যাণ সর্বাগ্রে অগ্রাধিকার পাবে।</p></div>
+    <div class="card a r d" style="--i:1"><h3>২. CLIENT / EMPLOYER</h3><p>ক্লায়েন্টের সর্বোচ্চ স্বার্থ রক্ষা করা, তবে তা যেন পাবলিক ইন্টারেস্টের বিরোধী না হয়।</p></div>
+    <div class="card t r d" style="--i:2"><h3>৩. PRODUCT</h3><p>সফটওয়্যার যেন সর্বোচ্চ প্রফেশনাল মান ও নিরাপত্তা নিশ্চিত করে।</p></div>
+    <div class="card g r d" style="--i:3"><h3>৪. JUDGMENT</h3><p>পেশাগত মূল্যায়নে নিরপেক্ষতা ও পেশাগত স্বাধীনতা অক্ষুণ্ণ রাখা।</p></div>
+    <div class="card b r d" style="--i:4"><h3>৫. MANAGEMENT</h3><p>ম্যানেজাররা নৈতিকভাবে কাজ পরিচালনা করবে ও সাপোর্ট দেবে।</p></div>
+    <div class="card r2 r d" style="--i:5"><h3>৬. PROFESSION</h3><p>পেশার ভাবমূর্তি ও সম্মান ক্ষুণ্ণ হয় এমন কাজ না করা।</p></div>
+    <div class="card a r d" style="--i:6"><h3>৭. COLLEAGUES</h3><p>সহকর্মীদের প্রতি শ্রদ্ধাশীল ও সহযোগী হওয়া এবং ক্রেডিট না চুরি করা।</p></div>
+    <div class="card t r d" style="--i:7"><h3>৮. SELF</h3><p>আজীবন নতুন জ্ঞান অর্জন করা এবং নৈতিক চর্চায় যুক্ত থাকা।</p></div>
+  </div>
+</section>
+
+<!-- 29 PRINCIPLE PRIORITY HIERARCHY -->
+<section class="slide" data-t="ACM/IEEE প্রিন্সিপালের অগ্রাধিকার ক্রম">
+  <div class="chip r">সিলবাসের বক্স নোট: 1. Public ... 8. Self</div>
+  <h2 class="t r">প্রিন্সিপালদের অগ্রাধিকার: পাবলিক ইন্টারেস্ট সবার উপরে</h2>
+  <div class="grid2" style="flex:1;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card r2 r l">
+        <h3>Principle 1 (PUBLIC) কেন সর্বোচ্চ?</h3>
+        <p>সফটওয়্যার ইঞ্জিনিয়ারিং কোডের প্রস্তাবনায় স্পষ্ট বলা হয়েছে:<br>
+        <i>"In accordance with their commitment to the health, safety and welfare of the public, software engineers shall adhere to the following Eight Principles."</i></p>
+      </div>
+      <div class="call a r l">
+        <b>সংঘাতের ক্ষেত্রে নিয়ম:</b> যদি বসের আদেশ (Principle 2: Client &amp; Employer) এবং জনগণের নিরাপত্তা (Principle 1: Public) মুখোমুখি হয়, <b>Principle 1 সর্বদা জিতবে!</b> বসের কথা শুনে পাবলিকের ক্ষতি করা যাবে না।
+      </div>
+    </div>
+    <div class="card g r rt">
+      <h3>পরীক্ষার ট্রিকি প্রশ্ন:</h3>
+      <p><i>"ম্যানেজার হুমকি দিল কোডের সিকিউরিটি হোল ঠিক করার দাবি জানালে বরখাস্ত করা হবে। ইঞ্জিনিয়ার কী করবে?"</i></p>
+      <div class="call t" style="margin-top:10px">
+        <b>সঠিক উত্তর:</b> কোড অব এথিক্স অনুযায়ী পাবলিকের কল্যাণ প্রথম। বরখাস্তের ভয়ে ক্ষতিকারক সফটওয়্যার রিলিজ মেনে নেওয়া প্রফেশনাল অসদাচরণ। ইঞ্জিনিয়ারকে আপস না করে আপত্তি দালিলিক করতে হবে।
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 30 SCENARIO 11: VOLKSWAGEN SCANDAL -->
+<section class="slide" data-t="Scenario ১১: ভক্সওয়াগন এমিশন কেলেঙ্কারি">
+  <div class="chip r">Week 5 · Scenario 11</div>
+  <h2 class="t r">কেস স্টাডি ১১: The Volkswagen Emissions Scandal</h2>
+  <div class="card a r">
+    <h3>দৃশ্যকল্প (The Defeat Device):</h3>
+    <p>ভক্সওয়াগন গাড়ির সফটওয়্যার ইঞ্জিনিয়াররা ইঞ্জিনের কোডে এমন একটি গোপন অ্যালগরিদম লিখেছিল যা গাড়িটি যখন ল্যাবরেটরিতে পরিবেশ পরীক্ষার মেশিনে থাকে তা স্বয়ংক্রিয়ভাবে শনাক্ত করত এবং সাময়িকভাবে ধোঁয়া নির্গমন কমিয়ে দিত। কিন্তু রাস্তায় নামার সাথে সাথে গাড়িটি আইনের নির্ধারিত সীমার ৪০ গুণ বেশি বিষাক্ত গ্যাস ছাড়ত।</p>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card r2 r l">
+      <h3>নৈতিক বিশ্লেষণ (Ethical Analysis)</h3>
+      <p>• <b>Principle 1 (Public):</b> পরিবেশ ও জনস্বাস্থ্যের মারাত্মক ক্ষতিসাধন।<br>
+      • <b>Principle 4 (Judgment):</b> পেশাগত মূল্যায়নে অসততা ও জালিয়াতি।<br>
+      • <b>Deontology:</b> নিয়ন্ত্রক সংস্থাকে প্রতারণা করতে ইচ্ছাকৃত মিথ্যাচার।</p>
+    </div>
+    <div class="card g r rt">
+      <h3>ফলাফল ও শিক্ষা (Takeaway)</h3>
+      <p>• বিলিয়ন ডলার জরিমানা, সিইও-র পদত্যাগ এবং সংশ্লিষ্ট ইঞ্জিনিয়ারদের কারাদণ্ড।<br>
+      • <b>শিক্ষা:</b> "বসের নির্দেশে কোড লিখেছি" এই অজুহাত আদালতে টেকে না। অপরাধমূলক কোড লেখার ব্যক্তিগত ফৌজদারি দায় ইঞ্জিনিয়ার এড়াতে পারে না।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 31 SCENARIO 12: WHISTLEBLOWING IN HEALTHCARE -->
+<section class="slide" data-t="Scenario ১২: মেডিকেল সফটওয়্যারে হুইসেলব্লোয়িং">
+  <div class="chip r">Week 5 · Scenario 12</div>
+  <h2 class="t r">কেস স্টাডি ১২: ওষুধের ডোজ বাগ ও হুইসেলব্লোয়িং</h2>
+  <div class="card r2 r">
+    <h3>দৃশ্যকল্প (Life-Critical Dosage Flaw):</h3>
+    <p>হাসপাতালের আইসিইউ সফটওয়্যারে একজন সিনিয়র টেস্ট ইঞ্জিনিয়ার পেলেন যে কিছু নির্দিষ্ট ওষুধে সিস্টেম ভুল ক্যালকুলেশন করে ১০ গুণ ওভারডোজ প্রেসক্রাইব করে, যাতে রোগীর মৃত্যু নিশ্চিত। তিনি ম্যানেজমেন্টকে জানালেন, কিন্তু সিইও বললেন: <i>"প্রেস রিলিজ ও ইনভেস্টর মিটিং সামনে, এটা চাপা রাখো; নয়তো কোম্পানি বন্ধ হয়ে যাবে।"</i></p>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card a r l">
+      <h3>হুইসেলব্লোয়িং-এর সঠিক প্রটোকল (Protocol)</h3>
+      <p>১. সমস্ত বাগ লগ, ইমেইল ও ম্যানেজমেন্টের উত্তরের <b>প্রামাণ্য কপি</b> ব্যক্তিগতভাবে সংরক্ষণ করা।<br>
+      ২. কোম্পানির অভ্যন্তরীণ সর্বোচ্চ স্তর (Board of Directors / Audit Committee)-কে অবিলম্বে জানানো।<br>
+      ৩. অভ্যন্তরীণ ব্যবস্থা না নিলে সরকারি স্বাস্থ্য অধিদপ্তর ও নিয়ন্ত্রক সংস্থায় রিপোর্ট করা।</p>
+    </div>
+    <div class="card g r rt">
+      <h3>নৈতিক জাস্টিফিকেশন (ACM Justification)</h3>
+      <p>রোগীর জীবন রক্ষা করা কোম্পানির ব্যবসার চেয়ে বড়।<br>
+      <b>ACM Code 2.5:</b> "Extraordinary care should be taken to avoid exposing users to catastrophic software errors." হুইসেলব্লোয়িং এখানে কেবল অধিকার নয়—আইনি ও নৈতিক বাধ্যবাধকতা।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 32 DO'S AND DON'TS OF ETHICAL COMPUTING -->
+<section class="slide" data-t="Week 5: Do's and Don'ts তালিকা">
+  <div class="chip r">Week 5 · Quick Reference</div>
+  <h2 class="t r">Ethical Computing: Do's and Don'ts (করণীয় ও বর্জনীয়)</h2>
+  <div class="grid2" style="flex:1">
+    <div class="card g r l">
+      <h3>Do's (অবশ্যই যা করতে হবে)</h3>
+      <ul style="padding-left:18px;margin-top:6px;display:flex;flex-direction:column;gap:5px">
+        <li>ইউজারের তথ্যের কঠোর গোপনীয়তা রক্ষা করা।</li>
+        <li>নিরাপদ, নির্ভরযোগ্য ও মেইনটেইনেবল কোড লেখা।</li>
+        <li>অন্যের কোড বা আইডিয়ার সঠিক ক্রেডিট ও লাইসেন্স উল্লেখ করা।</li>
+        <li>সিস্টেমের ত্রুটি ও দুর্বলতা ম্যানেজমেন্টকে লিখিত জানানো।</li>
+        <li>ওপেন সোর্স লাইসেন্স (MIT, GPL) হুবহু মেনে চলা।</li>
+        <li>নিজের জ্ঞান প্রতিনিয়ত আপডেট করা (Lifelong learning)।</li>
+      </ul>
+    </div>
+    <div class="card r2 r rt">
+      <h3>Don'ts (যা কখনোই করা যাবে না)</h3>
+      <ul style="padding-left:18px;margin-top:6px;display:flex;flex-direction:column;gap:5px">
+        <li>প্লেজিয়ারিজম বা কোড চুরি করা।</li>
+        <li>অনুমতি ছাড়া ইউজারের ব্যক্তিগত তথ্য সংগ্রহ বা মনিটর করা।</li>
+        <li>অ্যালগরিদমে পক্ষপাতমূলক বায়াস রেখে দেওয়া।</li>
+        <li>কোডের নিরাপত্তা ঝুঁকি জেনেও লুকিয়ে রাখা।</li>
+        <li>কোনো ধরনের ঘুষ বা স্বার্থের সংঘাত (Conflict of interest) গ্রহণ করা।</li>
+        <li>সহকর্মীকে হেনস্তা করা বা তার অবদানের ক্রেডিট হাইজ্যাক করা।</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 33 INTERACTIVE SCENARIO FLIP CARDS 1 & 2 -->
+<section class="slide" data-t="ইন্টারেক্টিভ দৃশ্যকল্প ফ্লিপ-কার্ড">
+  <div class="chip r">ক্লিক করে উত্তর দেখো</div>
+  <h2 class="t r">বাস্তব পরিস্থিতির দ্রুত সমাধান (Flip to Reveal)</h2>
+  <div class="grid2" style="margin-top:10px">
+    <div class="flip r l" onclick="this.classList.toggle('on')">
+      <div class="in">
+        <div class="face">
+          <span class="badge a">কেস ১ · ক্লিক করো</span>
+          <h3>বস বললেন: "বাগ রেখে রিলিজ করো, ইউজার বুঝবে না।"</h3>
+          <p class="mu">তোমার পদক্ষেপ কী হওয়া উচিত?</p>
+        </div>
+        <div class="face bk">
+          <span class="badge g">সমাধান</span>
+          <p>ঝুঁকি লিখিতভাবে (email) ম্যানেজারকে জানাও। যদি তা পাবলিক সেফটি বা প্রাইভেসি বিনষ্ট করে, রিলিজ প্রত্যাখ্যান করো (ACM Principle 1: Public)।</p>
+        </div>
+      </div>
+    </div>
+    <div class="flip r rt" onclick="this.classList.toggle('on')">
+      <div class="in">
+        <div class="face">
+          <span class="badge a">কেস ২ · ক্লিক করো</span>
+          <h3>অনলাইনে প্রতিযোগীর API কী লিক হয়েছে।</h3>
+          <p class="mu">টিম লিড বললেন ওটা দিয়ে ডাটা স্ক্র্যাপ করতে।</p>
+        </div>
+        <div class="face bk">
+          <span class="badge g">সমাধান</span>
+          <p>সরাসরি নিষেধ করো। এটি আনঅথোরাইজড এক্সেস (Computer Fraud &amp; ICT Act লঙ্ঘন)। প্রতিযোগী কোম্পানিকে সিকিউরিটি নোটিফিকেশন পাঠাও।</p>
+        </div>
+      </div>
+    </div>
+    <div class="flip r l" onclick="this.classList.toggle('on')">
+      <div class="in">
+        <div class="face">
+          <span class="badge a">কেস ৩ · ক্লিক করো</span>
+          <h3>AI ক্রেডিট স্কোরিং অ্যালগরিদম গরিব এলাকাকে বাদ দিচ্ছে।</h3>
+          <p class="mu">ব্যাংক বলছে: "অ্যালগরিদম সঠিক করেছে।"</p>
+        </div>
+        <div class="face bk">
+          <span class="badge g">সমাধান</span>
+          <p>এটি Historical Data Bias। ইঞ্জিনিয়ারকে অ্যালগরিদম ডি-বায়াস করতে হবে এবং অর্থনৈতিক প্রক্সি ভ্যারিয়েবল বাদ দিয়ে পুনরায় ট্রেন করতে হবে।</p>
+        </div>
+      </div>
+    </div>
+    <div class="flip r rt" onclick="this.classList.toggle('on')">
+      <div class="in">
+        <div class="face">
+          <span class="badge a">কেস ৪ · ক্লিক করো</span>
+          <h3>সহকর্মী অসুস্থ হয়ে কাজ শেষ করতে পারেনি।</h3>
+          <p class="mu">ম্যানেজার রাগারাগি করতে যাচ্ছেন।</p>
+        </div>
+        <div class="face bk">
+          <span class="badge g">সমাধান</span>
+          <p>সহমর্মিতা দেখাও (Principle 7: Colleagues)। টিমের সাথে মিলে কাজ ভাগ করে নাও এবং ম্যানেজারকে পরিস্থিতি শান্তভাবে ব্যাখ্যা করো।</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="call r" style="text-align:center">কার্ডগুলোর ওপর মাউস বা আঙুল দিয়ে ট্যাপ করে উত্তর উল্টে দেখো!</div>
+</section>
+
+<!-- 34 EXAM WRITING STRATEGY & TIME MANAGEMENT -->
+<section class="slide" data-t="মিডটার্ম খাতা লেখার কৌশল">
+  <div class="chip r">মিডটার্ম স্পেশাল গাইড</div>
+  <h2 class="t r">মিডটার্মের সময় ও নম্বর বণ্টনের কৌশল</h2>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="r">
+      <div style="display:flex;justify-content:space-between;font-size:19px">
+        <span>Part A: Direct Questions (Week 1 &amp; 2)</span>
+        <span class="hl">টু-দ্য-পয়েন্ট সংজ্ঞা ও পার্থক্য ছক · ~১০ মিনিট</span>
+      </div>
+      <div class="pb"><i style="--w:28%"></i></div>
+    </div>
+    <div class="r">
+      <div style="display:flex;justify-content:space-between;font-size:19px">
+        <span>Part B: Scenario-Based Questions (Week 3, 4 &amp; 5)</span>
+        <span class="hl">ইস্যু + Framework + ACM Code + সিদ্ধান্ত · ~২৫ মিনিট</span>
+      </div>
+      <div class="pb"><i style="--w:70%"></i></div>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:6px">
+    <div class="card a r">
+      <h3>১. হেডলাইন দিয়ে উত্তর</h3>
+      <p>প্যারা না লিখে বুলেট পয়েন্ট ও বোল্ড টেক্সট ব্যবহার করবে। যেমন: <b>Ethical Issues:</b>, <b>Applicable Law:</b>।</p>
+    </div>
+    <div class="card t r">
+      <h3>২. কোডের নাম হাইলাইট</h3>
+      <p><i>"According to ACM/IEEE Joint Code Principle 1 (Public)..."</i> নীল বা আন্ডারলাইন করে লিখবে।</p>
+    </div>
+    <div class="card g r">
+      <h3>৩. স্পষ্ট কনক্লুশন</h3>
+      <p>শেষে অবশ্যই ২ লাইনের সিদ্ধান্ত দেবে: <i>"Therefore, the developer must refuse release until..."</i>।</p>
+    </div>
+  </div>
+  <div class="call r"><b>মনে রাখবে:</b> ফুল মার্কস পেতে সংজ্ঞার সাথে একটি করে বাস্তব সফটওয়্যার উদাহরণ (যেমন Therac-25 বা AI Bias) লিখবে।</div>
+</section>
+
+<!-- 35 QUIZ 1: DIRECT QUESTIONS -->
+<section class="slide" data-t="মিডটার্ম কুইজ ১: ডিরেক্ট প্রশ্ন" data-hook="quiz1">
+  <div class="chip r">স্ব-মূল্যায়ন পর্ব ১</div>
+  <h2 class="t r">Midterm Direct Questions Quiz</h2>
+  <div class="qbar r"><i id="qb1"></i></div>
+  <div id="qbox1" class="r" style="flex:1"></div>
+</section>
+
+<!-- 36 QUIZ 2: SCENARIO QUESTIONS -->
+<section class="slide" data-t="মিডটার্ম কুইজ ২: দৃশ্যকল্প প্রশ্ন" data-hook="quiz2">
+  <div class="chip r">স্ব-মূল্যায়ন পর্ব ২</div>
+  <h2 class="t r">Midterm Scenario Dilemmas Quiz</h2>
+  <div class="qbar r"><i id="qb2"></i></div>
+  <div id="qbox2" class="r" style="flex:1"></div>
+</section>
+
+<!-- 37 FINAL CHECKLIST & CONCLUSION -->
+<section class="slide title" data-t="চূড়ান্ত রিভিশন চেকলিস্ট">
+  <div class="chip r">পরীক্ষার শুভকামনা</div>
+  <h1 class="r" style="font-size:52px">মিডটার্মের জন্য তুমি<br><span>শতভাগ প্রস্তুত!</span></h1>
+  <div class="grid3 r" style="max-width:980px;text-align:left;margin-top:6px">
+    <div class="card g"><h3>Week 1 &amp; 2</h3><p>Ethics সংজ্ঞা, ৩টি স্তর, ৪টি ফ্রেমওয়ার্ক, এবং সাদৃশ্য-পার্থক্য ছক তৈরি।</p></div>
+    <div class="card a"><h3>Week 3 &amp; 4</h3><p>প্রাইভেসি, AI বায়াস, Responsibility vs Liability, এবং অফিস প্রটোকল নখদর্পণে।</p></div>
+    <div class="card r2"><h3>Week 5</h3><p>ACM/IEEE ৮টি মূলনীতি এবং হুইসেলব্লোয়িং কেস স্টাডি মুখস্থ।</p></div>
+  </div>
+  <p class="r mu" style="font-size:22px">প্রশ্নপত্র যেমনই হোক, ফ্রেমওয়ার্ক ও কোডের শক্ত যুক্তিতে সর্বোচ্চ নম্বর তোমারই হবে।</p>
+  <div class="r" style="margin-top:6px"><a class="btn" href="../../" style="font-size:20px;padding:9px 24px">⌂ মূল ড্যাশবোর্ডে ফিরে যাও</a></div>
+</section>
+
+<div id="grain"></div>
+</div>
+
+<div id="toc"></div>
+<div id="ui">
+  <a id="hub" href="../../" title="Back to the hub">⌂ Hub</a>
+  <button id="pv" title="Previous">‹</button>
+  <span id="ct">1 / 37</span>
+  <button id="nx" title="Next">›</button>
+  <button id="fs" title="Fullscreen">⛶</button>
+</div>
+
+<script>
+(function(){
+var stage=document.getElementById('stage'),slides=[].slice.call(document.querySelectorAll('.slide')),cur=-1;
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='translate('+((innerWidth-1280*s)/2)+'px,'+((innerHeight-720*s)/2)+'px) scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+/* auto stagger index */
+slides.forEach(function(sl){var i=0;[].forEach.call(sl.querySelectorAll('.r'),function(el){if(!el.style.getPropertyValue('--i')){el.style.setProperty('--i',i)}i++})});
+
+/* Quiz 1: Direct Questions */
+var Q1=[
+  {q:'General Ethics ও Professional Ethics-এর মূল সাদৃশ্য কী?',
+   o:['উভয়েরই শাস্তি প্রদান করে আদালত','উভয়ই Avoiding harm to others (অন্যের ক্ষতি রোধ) মূলনীতির ওপর প্রতিষ্ঠিত','উভয়ই কেবল প্রযুক্তি নিয়ে কাজ করে','কোনো সাদৃশ্য নেই'],
+   a:1,e:'সকল নৈতিক শাখার প্রধান ভিত্তি হলো অন্যের ক্ষতি রোধ এবং ন্যায় প্রতিষ্ঠা করা।'},
+  {q:'Deontological Ethics-এর মূল দৃষ্টিভঙ্গি কোনটি?',
+   o:['ফলাফল ভালো হলেই যে কোনো কাজ সঠিক','নিয়ম ও কর্তব্য অলঙ্ঘনীয়; ফল দিয়ে অন্যায় কাজকে জায়েজ করা যায় না','কোম্পানির মুনাফা বৃদ্ধিই ইঞ্জিনিয়ারের মূল কর্তব্য','সবচেয়ে কম খরচে সফটওয়্যার ডেলিভারি করা'],
+   a:1,e:'Deontology (Kant) কর্তব্যের ওপর জোর দেয়। ভালো ফলাফলের আশায় অনৈতিক বা মিথ্যাচার করা নিষিদ্ধ।'},
+  {q:'Responsibility এবং Liability-র মধ্যে প্রধান পার্থক্য কোনটি?',
+   o:['Responsibility হলো আইনি শাস্তি, Liability হলো আত্মতৃপ্তি','Responsibility নৈতিক/পেশাগত দায়িত্ব, Liability হলো আইনি দায়বদ্ধতা','দুটোই সম্পূর্ণ একই জিনিস','Liability কেবল ম্যানেজারের থাকে, ইঞ্জিনিয়ারের থাকে না'],
+   a:1,e:'Responsibility নির্দেশ করে কী করা উচিত (Ethical); Liability হলো ব্যর্থতার জন্য আইনের কাঠগড়ায় দাঁড়ানো (Legal)।'},
+  {q:'ACM/IEEE Joint Code-এর ৮টি মূলনীতির মধ্যে কোনটি সর্বোচ্চ অগ্রাধিকার পায়?',
+   o:['Principle 2: Client and Employer','Principle 1: Public Interest','Principle 8: Self','Principle 5: Management'],
+   a:1,e:'Principle 1 (PUBLIC): সফটওয়্যার ইঞ্জিনিয়ারদের সকল সিদ্ধান্ত জনগণের নিরাপত্তা ও কল্যাণের অনুগামী হতে হবে।'},
+  {q:'অবহেলাজনিত কারণে সফটওয়্যার ক্র্যাশ করে শারীরিক ক্ষতি হলে কোন Liability প্রযোজ্য?',
+   o:['Tort / Negligence Liability','Strict Criminal Fraud','ব্যক্তিগত ভুল, কোনো দায় নেই','শুধুমাত্র কপিরাইট লঙ্ঘন'],
+   a:0,e:'যথাযথ টেস্ট না করে অবহেলাপূর্ণ সফটওয়্যার ছেড়ে ক্ষতিসাধন করা Tort (Negligence) Liability-র আওতাভুক্ত।'}
+];
+
+var qi1=0,score1=0,ans1=false;
+function renderQ1(){
+  var box=document.getElementById('qbox1'),d=Q1[qi1];
+  document.getElementById('qb1').style.width=(qi1/Q1.length*100)+'%';
+  if(!d){
+    document.getElementById('qb1').style.width='100%';
+    box.innerHTML='<div class="card a" style="text-align:center;padding:34px"><h3 style="font-size:30px;margin-bottom:8px">পার্ট ১ স্কোর: '+score1+' / '+Q1.length+'</h3><p>'+(score1>=4?'চমৎকার! তত্ত্বীয় প্রশ্নে তোমার পূর্ণ দখল তৈরি হয়েছে।':'আরেকবার Week 1 ও 2-এর স্লাইডগুলো চোখ বুলিয়ে নাও।')+'</p><button class="btn" id="qr1" style="margin-top:12px">↻ পুনরায় শুরু করো</button></div>';
+    document.getElementById('qr1').onclick=function(){qi1=0;score1=0;renderQ1()};
+    return;
+  }
+  ans1=false;
+  var h='<h3 style="font-size:24px;margin:4px 0 8px">'+(qi1+1)+'. '+d.q+'</h3>';
+  d.o.forEach(function(t,i){h+='<button class="opt" data-i="'+i+'">'+t+'</button>'});
+  h+='<div id="qe1" class="call t" style="display:none;margin-top:8px;font-size:18px;padding:6px 14px"></div><div style="text-align:right;margin-top:8px"><button class="btn" id="qn1" style="display:none">পরের প্রশ্ন ›</button></div>';
+  box.innerHTML=h;
+  [].forEach.call(box.querySelectorAll('.opt'),function(b){
+    b.onclick=function(){
+      if(ans1)return; ans1=true;
+      var i=+b.getAttribute('data-i');
+      if(i===d.a){b.classList.add('ok');score1++}else{b.classList.add('no');box.querySelectorAll('.opt')[d.a].classList.add('ok')}
+      var e=document.getElementById('qe1');e.style.display='block';e.textContent=d.e;
+      var n=document.getElementById('qn1');n.style.display='inline-block';
+      n.onclick=function(){qi1++;renderQ1()};
+    }
+  });
+}
+
+/* Quiz 2: Scenario Dilemmas */
+var Q2=[
+  {q:'ম্যানেজার সংবেদনশীল রোগীর তথ্য সম্বলিত অ্যাপে বাগ রেখে রিলিজ করতে বলল। Deontology অনুযায়ী ইঞ্জিনিয়ারের কর্তব্য?',
+   o:['রিলিজ করে দেওয়া কারণ ম্যানেজারের চাকরি রক্ষা হবে','অনুমতি ছাড়া রোগীর গোপনীয়তা ঝুঁকিতে ফেলা অনৈতিক, তাই রিলিজ স্থগিত রেখে বাগ ঠিক করা','ইউজারের কাছে গোপন রেখে বোনাস নেওয়া','চাকরি ছেড়ে পালিয়ে যাওয়া'],
+   a:1,e:'Deontology অনুযায়ী রোগীর প্রাইভেসি রক্ষা অলঙ্ঘনীয় কর্তব্য; কোনো আর্থিক সুবিধা বা চাপ এটিকে ভঙ্গ করতে পারে না।'},
+  {q:'AI রিক্রুটিং সিস্টেমে জেন্ডার বায়াস পাওয়া গেলে নৈতিকভাবে কী করা উচিত?',
+   o:['মডেল প্রোডাকশনে চালিয়ে যাওয়া','মডেল অবিলম্বে বন্ধ করে ট্রেনিং ডেটা অডিট ও বায়াস মিটিগেশন নিশ্চিত করা','নারী প্রার্থীদের কোড জমা দেওয়া বন্ধ করা','অ্যালগরিদমের দোষ বলে এড়িয়ে যাওয়া'],
+   a:1,e:'ACM কোড ১.৪ বৈষম্য রোধ করতে নির্দেশ দেয়। বায়াসড সফটওয়্যার সমাজে অবিচার চিরস্থায়ী করে।'},
+  {q:'সিনিয়র ডেভেলপার জুনিয়রের কোডের একক ক্রেডিট নিজে নিয়ে নিল। এটি কোন প্রিন্সিপাল লঙ্ঘন করে?',
+   o:['ACM Principle 7: Colleagues (সহকর্মীর প্রতি ন্যায়সঙ্গত ও সহায়ক হওয়া)','Principle 8: Self','Principle 2: Employer','কোনো নীতি লঙ্ঘন করেনি'],
+   a:0,e:'Principle 7 সহকর্মীদের প্রাপ্য ক্রেডিট প্রদান এবং তাদের পেশাগত বিকাশ সমর্থন করার নির্দেশ দেয়।'},
+  {q:'ভক্সওয়াগনের এমিশন টেস্টে চিট কোড লেখার জন্য ইঞ্জিনিয়াররা কোন অজুহাতে পার পায়নি?',
+   o:['কোড ফ্রি ছিল','তারা কেবল বসের আদেশ পালন করছিল (Superior Orders)','গাড়ি দ্রুত চলত','কোনো আইন ছিল না'],
+   a:1,e:'আইন ও এথিক্সে "Just following orders" কোনো বৈধ প্রতিরক্ষা নয়। অপরাধমূলক কোড লেখার ফৌজদারি দায় ব্যক্তিগত।'},
+  {q:'হাসপাতালের ওষুধের সফটওয়্যারে প্রাণঘাতী ওভারডোজ বাগ দেখে ম্যানেজমেন্ট নীরব থাকতে বললে শেষ পদক্ষেপ কী?',
+   o:['চুপচাপ চাকরি চালিয়ে যাওয়া','সরাসরি রোগীদের ওষুধ খাওয়া বন্ধ করতে ফেসবুকে পোস্ট দেওয়া','সকল প্রমাণ সংরক্ষণ করে বোর্ড ও স্বাস্থ্য নিয়ন্ত্রক সংস্থায় হুইসেলব্লোয়িং করা','বাগ লগ ডিলিট করে দেওয়া'],
+   a:2,e:'পাবলিক সেফটি জীবন বিপন্ন হলে উপযুক্ত প্রমাণসহ নিয়ন্ত্রক সংস্থায় হুইসেলব্লোয়িং করা প্রফেশনাল দায়িত্ব।'}
+];
+
+var qi2=0,score2=0,ans2=false;
+function renderQ2(){
+  var box=document.getElementById('qbox2'),d=Q2[qi2];
+  document.getElementById('qb2').style.width=(qi2/Q2.length*100)+'%';
+  if(!d){
+    document.getElementById('qb2').style.width='100%';
+    box.innerHTML='<div class="card a" style="text-align:center;padding:34px"><h3 style="font-size:30px;margin-bottom:8px">পার্ট ২ স্কোর: '+score2+' / '+Q2.length+'</h3><p>'+(score2>=4?'অসাধারণ! দৃশ্যকল্পভিত্তিক বিশ্লেষণে তুমি পুরো নম্বর পাওয়ার যোগ্য।':'Scenario স্লাইডগুলো আরেকবার রিভিশন দিয়ে নাও।')+'</p><button class="btn" id="qr2" style="margin-top:12px">↻ পুনরায় শুরু করো</button></div>';
+    document.getElementById('qr2').onclick=function(){qi2=0;score2=0;renderQ2()};
+    return;
+  }
+  ans2=false;
+  var h='<h3 style="font-size:24px;margin:4px 0 8px">'+(qi2+1)+'. '+d.q+'</h3>';
+  d.o.forEach(function(t,i){h+='<button class="opt" data-i="'+i+'">'+t+'</button>'});
+  h+='<div id="qe2" class="call t" style="display:none;margin-top:8px;font-size:18px;padding:6px 14px"></div><div style="text-align:right;margin-top:8px"><button class="btn" id="qn2" style="display:none">পরের প্রশ্ন ›</button></div>';
+  box.innerHTML=h;
+  [].forEach.call(box.querySelectorAll('.opt'),function(b){
+    b.onclick=function(){
+      if(ans2)return; ans2=true;
+      var i=+b.getAttribute('data-i');
+      if(i===d.a){b.classList.add('ok');score2++}else{b.classList.add('no');box.querySelectorAll('.opt')[d.a].classList.add('ok')}
+      var e=document.getElementById('qe2');e.style.display='block';e.textContent=d.e;
+      var n=document.getElementById('qn2');n.style.display='inline-block';
+      n.onclick=function(){qi2++;renderQ2()};
+    }
+  });
+}
+
+var hooks={
+  quiz1:function(){qi1=0;score1=0;renderQ1()},
+  quiz2:function(){qi2=0;score2=0;renderQ2()}
+};
+
+function go(n){
+  n=Math.max(0,Math.min(slides.length-1,n));if(n===cur)return;
+  slides.forEach(function(s,i){s.classList.toggle('active',i===n);s.classList.toggle('prev',i<n)});
+  cur=n;var sl=slides[n];var h=sl.getAttribute('data-hook');if(h&&hooks[h])hooks[h]();
+  document.getElementById('ct').textContent=(n+1)+' / '+slides.length;
+  document.getElementById('bar').style.width=((n+1)/slides.length*100)+'%';
+  document.getElementById('toc').textContent=sl.getAttribute('data-t')||'';
+  try{history.replaceState(null,'','#'+(n+1))}catch(e){}
+}
+function next(){go(cur+1)}function prev(){go(cur-1)}
+document.getElementById('nx').onclick=next;document.getElementById('pv').onclick=prev;
+document.getElementById('fs').onclick=function(){if(document.fullscreenElement){document.exitFullscreen()}else{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}};
+
+addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'){e.preventDefault();next()}
+  else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();prev()}
+  else if(k==='Home'){go(0)}
+  else if(k==='End'){go(slides.length-1)}
+  else if(k==='f'||k==='F'){document.getElementById('fs').click()}
+});
+
+var sx=0,sy=0;
+addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev()}},{passive:true});
+
+var start=parseInt((location.hash||'').slice(1),10);
+go(isNaN(start)?0:start-1);
+})();
+</script>
+</body>
+</html>
