@@ -457,7 +457,8 @@ html.fx-off .tile,html.fx-off .item,html.fx-off .step,html.fx-off .dock-card{--r
       <h2 data-reveal style="--rd:140ms">Start with the slides</h2>
       <p data-reveal style="--rd:220ms">Thirty-two slides, a playable trolley problem and a seven-question quiz. Bangla explanations, English answers.</p>
       <div class="hero-actions" data-reveal style="--rd:300ms">
-        <a class="btn btn-primary" href="decks/ethics/">Open the Ethics deck <svg class="i" viewBox="0 0 24 24" style="stroke-width:2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn-primary" href="decks/mid/">Midterm Master Deck <svg class="i" viewBox="0 0 24 24" style="stroke-width:2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn-outline" href="decks/ethics/">Ethics from Zero</a>
         <a class="btn btn-outline" href="#videos" data-go="videos">Browse videos</a>
       </div>
     </div>
@@ -469,8 +470,8 @@ html.fx-off .tile,html.fx-off .item,html.fx-off .step,html.fx-off .dock-card{--r
         <p class="credit">Developed by <a href="https://mehedy.netlify.app" target="_blank" rel="noopener">Mehedyk</a></p>
       </div>
       <div class="footer-cols">
-        <div><h5>Library</h5><a data-go="slides">Slides</a><a data-go="videos">Videos</a><a data-go="notes">Notes</a><a data-go="sirs">Sir's Slides</a></div>
-        <div><h5>Hub</h5><a data-go="path">Study path</a><a data-go="library">All shelves</a><a href="decks/ethics/">Ethics deck</a></div>
+        <div><h5>Library</h5><a data-go="slides">Slides</a><a data-go="videos">Videos</a><a data-go="notes">Notes</a><a data-go="sirs">Sir's Slides</a><a data-go="practice">Practice</a></div>
+        <div><h5>Hub</h5><a data-go="path">Study path</a><a data-go="library">All shelves</a><a href="decks/mid/">Midterm deck</a><a href="decks/ethics/">Ethics deck</a></div>
       </div>
     </footer>
     <p class="copyright">© <span id="yr"></span> SE 441 Study Hub. Built among the stars.</p>
@@ -646,20 +647,23 @@ html.fx-off .tile,html.fx-off .item,html.fx-off .step,html.fx-off .dock-card{--r
       }catch(e){}
       return null;
     }
-    function kind(it){ return it.youtube ? 'video' : it.file ? 'pdf' : 'link'; }
+    function kind(it){ return (it.youtube || (it.file && it.file.endsWith('.mp4'))) ? 'video' : it.file ? 'pdf' : 'link'; }
 
     function cardHTML(cat, it, idx, showBadge){
       var k = kind(it), id = cat.id+':'+cat.items.indexOf(it), cover='', actions='', meta='';
       var dn = isDone(cat,it);
       var chk = '<button class="done-btn'+(dn?' on':'')+'" type="button" data-done="'+id+'" aria-pressed="'+dn+'" aria-label="Mark as studied" title="Mark as studied">'+svg('check','style="stroke-width:2.4"')+'</button>';
       if(k==='video'){
-        var v = ytId(it.youtube);
+        var isYt = !!it.youtube;
+        var v = isYt ? ytId(it.youtube) : null;
+        var isLocal = !isYt && it.file;
         cover = '<div class="cover" data-open="'+id+'">'+(showBadge?'<span class="badge">Video</span>':'')+
-          (v?'<img class="th" loading="lazy" alt="" src="https://i.ytimg.com/vi/'+esc(v)+'/hqdefault.jpg" onerror="this.style.display=\'none\'">':'')+
+          (v?'<img class="th" loading="lazy" alt="" src="https://i.ytimg.com/vi/'+esc(v)+'/hqdefault.jpg" onerror="this.style.display=\'none\'">':'<div class="doc">'+svg('play')+'<span>Video</span></div>')+
           '<span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>'+chk+'</div>';
         actions = '<button class="btn btn-primary" type="button" data-open="'+id+'">Play</button>'+
-                  (v?'<a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(v)+'">YouTube '+svg('ext')+'</a>':'');
-        meta = it.channel ? esc(it.channel) : '';
+                  (v?'<a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(v)+'">YouTube '+svg('ext')+'</a>':
+                   isLocal?'<a class="btn btn-outline" href="'+esc(it.file)+'" download>Download '+svg('dl')+'</a>':'');
+        meta = it.channel ? esc(it.channel) : (isLocal ? 'MP4 Video' : '');
       }else if(k==='pdf'){
         cover = '<div class="cover" data-open="'+id+'">'+(showBadge?'<span class="badge">'+esc(cat.title)+'</span>':'<span class="badge">PDF</span>')+
           '<div class="doc">'+svg(cat.icon||'notes')+'<span>'+(it.pages?it.pages+' pages':'PDF')+'</span></div>'+chk+'</div>';
@@ -865,11 +869,17 @@ html.fx-off .tile,html.fx-off .item,html.fx-off .step,html.fx-off .dock-card{--r
       var s = siblings(), multi = s.list.length>1;
       mPrev.hidden = mNext.hidden = !multi;
       if(k==='video'){
-        var v = ytId(it.youtube); if(!v){ window.open(it.youtube,'_blank'); return; }
-        var start = parseInt(it.start,10) > 0 ? '&start='+parseInt(it.start,10) : '';
-        openModal(it.title,
-          '<iframe class="yt" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v)+'?rel=0&autoplay=1'+start+'" title="'+esc(it.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
-          'https://www.youtube.com/watch?v='+v, null);
+        if(it.youtube){
+          var v = ytId(it.youtube); if(!v){ window.open(it.youtube,'_blank'); return; }
+          var start = parseInt(it.start,10) > 0 ? '&start='+parseInt(it.start,10) : '';
+          openModal(it.title,
+            '<iframe class="yt" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v)+'?rel=0&autoplay=1'+start+'" title="'+esc(it.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
+            'https://www.youtube.com/watch?v='+v, null);
+        } else {
+          openModal(it.title,
+            '<video class="yt" controls autoplay style="width:100%;height:100%;max-height:80vh;background:#000;border-radius:12px;outline:none;display:block;margin:auto" src="'+esc(it.file)+'"></video>',
+            it.file, it.file);
+        }
       }else if(k==='pdf'){
         var canInline = navigator.pdfViewerEnabled !== false;
         openModal(it.title,
@@ -887,7 +897,7 @@ html.fx-off .tile,html.fx-off .item,html.fx-off .step,html.fx-off .dock-card{--r
       var t0=performance.now();
       (function f(n){ var k=Math.min(1,(n-t0)/D), e=1-Math.pow(1-k,3); el.textContent=Math.round(from+(to-from)*e); if(k<1) requestAnimationFrame(f); })(t0);
     }
-    var stats = [['slides','deck','decks'],['videos','video','videos'],['notes','note','notes'],['sirs',"lecturer deck","lecturer decks"]];
+    var stats = [['slides','deck','decks'],['videos','video','videos'],['notes','note','notes'],['sirs',"lecturer deck","lecturer decks"],['practice','practice set','practice sets']];
     $('#heroStats').innerHTML = stats.filter(function(s){return count(s[0])>0;}).map(function(s){
       var n=count(s[0]); return '<span class="chip"><b data-n="'+n+'">0</b> '+(n===1?s[1]:s[2])+'</span>';
     }).join('') +
