@@ -48,11 +48,11 @@ The front page is a dashboard over a WebGL planet scene. It opens behind a passw
 
 | Tile | What it holds |
 |---|---|
-| **Slides** | Interactive decks. The 32-slide *Ethics from Zero* deck is the first; more can be added. |
-| **Videos** | YouTube videos that play in a pop-up on the page. |
-| **Notes** | Lesson-note PDFs, readable in the page or downloadable. |
+| **Slides** | Interactive decks: the 32-slide *Ethics from Zero* deck and the 37-slide *Midterm Master Deck* (Weeks 1–5 direct questions &amp; scenario solutions). |
+| **Videos** | YouTube and offline masterclass lecture videos that play right in a modal pop-up on the page. |
+| **Notes** | Complete lesson-note PDFs across Weeks 1 to 5, readable in the page or downloadable. |
 | **Sir's Slides** | The lecturer's own PDFs. |
-| **Practice, Past Questions** | Placeholders marked "soon". |
+| **Practice & Review** | Midterm review syllabus, blueprint, exam patterns and past questions. |
 
 Search with <kbd>/</kbd>, filter by topic chips, tick the ✓ on a card to track progress, and step through videos with the arrows in the player. The **Effects** button turns the 3D scene off. To add a video, note or deck, follow **[GUIDE.md](GUIDE.md)**.
 
@@ -100,7 +100,7 @@ Each framework asks a different question. The deck shows where they agree and wh
 ## Slide map
 
 <details open>
-<summary><b>32 slides in five parts</b> (click to collapse)</summary>
+<summary><b>Deck 1: Ethics from Zero (32 slides in five parts)</b></summary>
 
 | # | Part | What you learn |
 |---|---|---|
@@ -110,6 +110,26 @@ Each framework asks a different question. The deck shows where they agree and wh
 | 17-23 | **Computer ethics** | Definition and Moor's view; four foundations; core issues; a short history; Bangladesh and international laws; ACM and IEEE codes; flip-card scenarios |
 | 24-30 | **Case study** | The scenario as a flow; sample answers on ethical issues, the two frameworks, and an ICT principle; time and writing strategy |
 | 31-32 | **Check** | Seven-question quiz with explanations; closing slide |
+
+</details>
+
+<details open>
+<summary><b>Deck 2: Midterm Master Deck (37 slides across Week 1 to 5)</b></summary>
+
+| # | Part | What you learn |
+|---|---|---|
+| 1-2 | **Blueprint** | Midterm title and review class exam blueprint (Part A direct questions vs Part B scenario questions) |
+| 3-5 | **Week 1 & 2 Direct** | Exact definitions of ethics and professional ethics; three levels (personal, workplace, societal); similarities and differences matrix ("avoiding harm") |
+| 6-11 | **4 Frameworks & Scoring** | In-depth Deontology (Kant), Utilitarianism (consequences & net utility), Virtue Ethics, Rights-Based Ethics; the Anchor of Justification formula |
+| 12-13 | **Core ICT Issues** | The Big Four table: Privacy, Intellectual Property, Digital Divide, Automation/AI; 4-step scenario-solving template |
+| 14-19 | **Week 3 Scenarios** | Healthcare app privacy leak vs launch delay; Biased AI recruitment screener; Competitor code copying & IP theft (with model exam answers) |
+| 20-23 | **Networked Communications** | Voice assistant surveillance & dark patterns; Digital footprint & cancel culture; Engagement algorithms & fake news; Educational digital divide |
+| 24-26 | **Week 4 Responsibility & Liability** | Responsibility (moral) vs Liability (legal) comparison; 5 dimensions of responsibility; 4 types of liability (Contractual, Tort/Negligence, Product, Criminal) |
+| 27-31 | **Workplace & Disasters** | Unencrypted credential leak analysis; Therac-25 & Boeing 737 MAX disasters; Workplace conduct and 4-step conflict resolution protocol; Credit stealing resolution |
+| 32-34 | **Week 5 Professional Codes** | Components of professional ethics; ACM/IEEE Joint Code 8 principles (P-C-P-J-M-P-C-S); Principle 1 (Public Interest) supremacy |
+| 35-37 | **High-Stakes & Guidelines** | Volkswagen emissions defeat device; Healthcare dosage bug & whistleblowing protocol; Do's and Don'ts of ethical computing |
+| 38-39 | **Interactivity & Strategy** | Scenario flip-cards (tap to reveal); Midterm exam timing and scoring guidelines |
+| 40-42 | **Quizzes & Review** | 5-question direct quiz with instant explanations; 5-question scenario dilemma quiz; Final revision checklist |
 
 </details>
 
@@ -166,10 +186,13 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 │   ├── build-library.mjs       encrypts the library
 │   └── library.src.js          editable source (git-ignored)
 ├── decks/
-│   └── ethics/index.html       the 32-slide deck
+│   ├── ethics/index.html       the 32-slide Quiz 1 deck
+│   └── mid/index.html          the 37-slide Midterm Master Deck
 ├── files/
-│   ├── notes/                  lesson-note PDFs
-│   └── sirs-slides/            lecturer PDFs
+│   ├── notes/                  lesson-note PDFs (Weeks 1 to 5)
+│   ├── sirs-slides/            lecturer PDFs
+│   ├── videos/                 offline masterclass lecture MP4s
+│   └── syllabus/               midterm review syllabus & notes
 ├── 404.html                    friendly not-found page
 ├── favicon.ico                 16, 32, 48, 64 px
 ├── favicon.svg                 vector favicon
