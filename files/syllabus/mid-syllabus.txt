@@ -1,0 +1,66 @@
+# Mid Review Class (Date: 29/10/26)
+
+## Week 1, Lesson 1
+- Definition of ethics, professional ethics
+- Similarities and differences among general ethics, professional ethics and computer/ICT ethics
+- 4 ethical frameworks; the terms: **Deontological**, **Utilitarianism / Consequentialism**
+- Privacy has become a very big concern
+- Privacy-related discussions
+
+## Week 2, Lesson 1a
+- Ethics that involves information and communication technology is called **Computer ethics** or **ICT ethics**.
+- *Boxed note:* ACM Code of Ethics & IEEE Code of Ethics (pg-3)
+- Core ethical issues table: **Privacy, Intellectual property, Digital divide, Automation**
+
+## Week 2, Lesson 2
+- All the branches of ethics deal with the same thing: **avoiding harm to others**.
+- Similarities and differences among general, professional and computer ethics.
+- (Bangla) মূলত ethics একই হলেও, application এর জায়গাতে ভিন্ন: **general ethics → society তে, professional ethics → workplace এ**
+- **Write at least one difference/similarity of these ethics.**
+
+## ★ Week 3, Lesson 1 (boxed: "Week 3 very important!!")
+- Core principles of technical and professional ethics
+- Ethical analysis of the given examples
+- Key areas of social implications table
+- Any image, video or any type of content created by some person/content creator is his **intellectual property**. No one can use that without permission.
+- → Privacy
+- → Intellectual property
+- → Automation, AI
+- → Digital divide
+- These impact our life directly.
+- **Week 1 & 2 থেকে direct question.** Ethics কত প্রকার? Similarities / differences
+- **Week 3, 4, 5 থেকে scenario-based questions আসবে**
+
+## Week 3, Lesson 2
+Social implications of networked communication:
+- → Privacy and surveillance
+- → Digital divide and inequality
+
+## Week 4, Lesson 1
+- **Responsibility** refers to the set/list of things that one should do.
+- **Liability** means one can be held responsible by law for any kind of mishap/bad incident.
+- Types of responsibility → Ethical, Legal, Social, Organizational, Professional development
+- ★ Elements table (included in professional responsibility): **competence, integrity and honesty, confidentiality, respect for intellectual property**
+- → Types of liability
+
+## Week 4, Lesson 2
+- → **Conflict Resolution** (বিরোধ সৃষ্টি হলে তা নিষ্পত্তি কিভাবে করতে হবে)
+- We should deal with any conflict very carefully and strategically. Be respectful to everyone.
+- **Public Interest → highest priority for anyone** [ACM-IEEE Joint Code of Ethics]
+
+## Week 5, Lessons 1 & 2
+- → Components of professional ethics
+- → ACM/IEEE Joint Code of Ethics: **eight principles** (1. Public ... 8. Self)
+- Ethics principles: Honesty, Fairness, Integrity, Accountability, etc.
+- Social issues: Privacy, Surveillance, Confidentiality, Intellectual property, etc.
+
+---
+
+## Spots to double-check
+1. **"4 ethical frameworks" (Week 1):** The first character could be "A" or "4". I read it as **4**, since "A ethical frameworks" doesn't make grammatical sense. Your notes only name two (Deontological, Utilitarianism/Consequentialism), so check your slides for the other two.
+2. **Week 1, "Privacy related discussions ___":** There's a scribbled-over or cramped bit after "discussions" that I couldn't read with confidence, so I left it out rather than guess.
+3. **"8. Self" (Week 5):** This is the **number 8** and the word "Self." The ACM/IEEE code's eighth principle is *Self*, so it matches.
+4. **Bangla lines:** The Week 2 Lesson 2 line is the least clear. I'm fairly confident in "মূলত ethics একই হলেও, application এর জায়গাতে ভিন্ন", but check it against what your teacher said.
+5. **"(pg-3)" in the box:** I read it as page 3. It's small, so verify it.
+
+If you'd like, I can turn this into a Word or PDF file for printing.
