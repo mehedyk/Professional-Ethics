@@ -135,7 +135,7 @@ Add `soon: true` to show it as a greyed-out "coming soon" tile with no items. Re
 | `youtube` | video | URL or 11-character ID |
 | `start` | video | seconds, optional, default 0 |
 | `channel` | video | shown under the title |
-| `file` | PDF | path relative to the site root |
+| `file` | PDF / video | path relative to the site root |
 | `pages` | PDF | shown as "7 pages · PDF" |
 | `href` | deck / link | relative path or full URL |
 | `meta` | any | small grey line, overrides the auto text |
