@@ -19,6 +19,13 @@ window.LIBRARY = {
       blurb: "Interactive decks with animations, flows and quizzes.",
       items: [
         {
+          title: "Final Master Deck",
+          description: "Week 8–11 and the Digital Security Act 2018: computer crime, malware, hacking, piracy, open source, censorship, data protection, privacy, identity theft, CII, investigation, and model answers to the Fall 2025 and Spring 2024 finals.",
+          href: "decks/final/",
+          meta: "51 slides · Bangla × English · Past finals",
+          tags: ["final", "week 8", "week 9", "week 10", "week 11", "DSA 2018", "past questions", "quiz"]
+        },
+        {
           title: "Ethics from Zero",
           description: "Ethics, professional ethics, the four frameworks, computer ethics, laws and a worked case study. Bangla explanations, English answers.",
           href: "decks/ethics/",
@@ -55,6 +62,13 @@ window.LIBRARY = {
           file: "files/videos/software-ethics-masterclass.mp4",
           channel: "Masterclass Video",
           tags: ["masterclass", "software ethics", "codes"]
+        },
+        {
+          title: "Open Source vs. Closed Source Software",
+          description: "Week 9 extra: how open-source and proprietary software differ, in a short explainer. Pair it with the open vs proprietary slide in the Final deck.",
+          youtube: "https://www.youtube.com/watch?v=2q91vTvc7YE",
+          channel: "LearnFree",
+          tags: ["week 9", "open source", "final"]
         },
         {
           title: "Semester Ethics Course condensed into 22mins (Part 1 of 2)",
@@ -219,6 +233,76 @@ window.LIBRARY = {
           file: "files/notes/week-5-lesson-2-code-of-ethics.pdf",
           pages: 4,
           tags: ["week 5", "code of ethics", "ACM-IEEE"]
+        },
+        {
+          title: "Week 8 · Lesson 1: Computer Crime, Types and Prevention",
+          description: "Target, tool or incidental; five characteristics; nine types of cybercrime; ethical and legal implications; technical, organisational and human prevention; WannaCry, Cambridge Analytica and the Bangladesh Bank heist.",
+          file: "files/notes/week-8-lesson-1-computer-crime.pdf",
+          pages: 4,
+          tags: ["week 8", "computer crime", "prevention"]
+        },
+        {
+          title: "Week 8 · Lesson 2: Piracy, Viruses, Hacking and Cybercrime in Bangladesh",
+          description: "Five types of software piracy, common cyber crimes in Bangladesh (MFS fraud, NID misuse), malware types, white vs black hat, phishing, brute force, social engineering, SQL injection, XSS and DDoS.",
+          file: "files/notes/week-8-lesson-2-piracy-malware-hacking.pdf",
+          pages: 7,
+          tags: ["week 8", "piracy", "malware", "hacking"]
+        },
+        {
+          title: "Week 9 · Lesson 1: The Open Source Movement",
+          description: "See, use, change, share; open-source web stacks, languages, databases and operating systems; challenges such as support, forking, Heartbleed and sustainability.",
+          file: "files/notes/week-9-lesson-1-open-source-movement.pdf",
+          pages: 7,
+          tags: ["week 9", "open source"]
+        },
+        {
+          title: "Week 9 · Lesson 2: Open-Source Applications and Internet Censorship",
+          description: "Why open source matters, Linux, Firefox, VLC, WordPress; reasons and methods of internet censorship; how VPNs and Tor get around it.",
+          file: "files/notes/week-9-lesson-2-open-source-and-censorship.pdf",
+          pages: 5,
+          tags: ["week 9", "open source", "censorship"]
+        },
+        {
+          title: "Week 10 · Lesson 1: Censorship, Data Protection and Information Privacy",
+          description: "State, platform and self-censorship; political, security and moral motivations; blocking and takedowns; personal data, six principles, privacy threats and data rights, all with scenarios.",
+          file: "files/notes/week-10-lesson-1-censorship-and-data-protection.pdf",
+          pages: 7,
+          tags: ["week 10", "censorship", "data protection"]
+        },
+        {
+          title: "Week 10 · Lesson 2: Censorship and the Internet; Data Protection Issues",
+          description: "Technical and non-technical censorship methods including DPI, PII, seven data protection principles, privacy threats, and five discussion scenarios.",
+          file: "files/notes/week-10-lesson-2-internet-censorship-and-privacy.pdf",
+          pages: 4,
+          tags: ["week 10", "censorship", "privacy", "scenarios"]
+        },
+        {
+          title: "Week 11 · Lesson 1: Privacy, Identity Theft, CII, Investigation and Trial",
+          description: "Four types of privacy, four types of identity theft, data protection mechanisms, Critical Information Infrastructure, and the five stages from complaint to Cyber Tribunal.",
+          file: "files/notes/week-11-lesson-1-privacy-identity-cii-investigation.pdf",
+          pages: 5,
+          tags: ["week 11", "privacy", "identity theft", "CII"]
+        },
+        {
+          title: "Week 11 · Lesson 2: Censorship and the Legal Landscape in Bangladesh",
+          description: "BTRC blocking, DSA takedowns and self-censorship in Bangladesh; ICT Act 2006, DSA 2018, RTI Act 2009, Telecom Act 2001; GDPR vs Bangladesh; recommendations.",
+          file: "files/notes/week-11-lesson-2-censorship-law-bangladesh.pdf",
+          pages: 6,
+          tags: ["week 11", "censorship", "bangladesh", "law"]
+        },
+        {
+          title: "Digital Security Act 2018 · Key Sections",
+          description: "Sections 8, 21, 25, 28, 29, 31, 32, 43 and more, with punishments. Some section numbers differ from the official English text; the Final deck lists the differences.",
+          file: "files/notes/dsa-2018-key-sections.pdf",
+          pages: 3,
+          tags: ["DSA 2018", "law", "final"]
+        },
+        {
+          title: "Digital Security Act 2018 · Sample Questions and Answers",
+          description: "A scenario about an engineer who publishes a government portal's vulnerabilities: liability for access, CII, whistleblower safeguards and proportionality of arrest.",
+          file: "files/notes/dsa-2018-sample-qa.pdf",
+          pages: 4,
+          tags: ["DSA 2018", "scenarios", "final"]
         }
       ]
     },
@@ -257,14 +341,45 @@ window.LIBRARY = {
       ]
     },
 
-    /* ------------------------ COMING SOON (placeholders) ------------ */
+    /* --------------------------- PAST QUESTIONS --------------------- */
     {
       id: "past",
       title: "Past Questions",
       icon: "paper",
-      blurb: "Previous class tests and model answers.",
-      soon: true,
-      items: []
+      blurb: "Previous final papers. Model answers are in the Final Master Deck.",
+      items: [
+        {
+          title: "SE441 Final Papers: Fall 2025 and Spring 2024",
+          description: "Fall 2025: workplace monitoring, protest censorship, DSA ss.25, 31 and 43. Spring 2024: IP, open vs proprietary, censorship, phishing/Trojan/cyber terrorism, DSA, identity theft, Copyright Act 2023.",
+          file: "files/past/final-previous-questions-fall25-spring24.pdf",
+          pages: 3,
+          tags: ["final", "past questions", "DSA 2018"]
+        }
+      ]
+    },
+
+    /* ---------------------------- EXTRA READING --------------------- */
+    {
+      id: "reading",
+      title: "Extra Reading",
+      icon: "ext",
+      blurb: "Outside articles that add to the lecture notes. They open in a new tab.",
+      items: [
+        {
+          title: "What is Cyber Crime? Types, Examples, and Prevention",
+          description: "Week 8 extra: who cybercriminals are, the main types of cybercrime, real cases such as Stuxnet, Marriott and RockYou, and prevention tips.",
+          href: "https://cybertalents.com/blog/what-is-cyber-crime-types-examples-and-prevention",
+          meta: "CyberTalents · Article",
+          tags: ["week 8", "computer crime"]
+        },
+        {
+          title: "10 Common Types of Cyberattacks and How to Prevent Them",
+          description: "Week 8 extra: malware, phishing, spoofing, backdoor Trojans, ransomware, password and IoT attacks, cryptojacking, drive-by downloads and DoS.",
+          href: "https://www.coursera.org/articles/types-of-cyber-attacks",
+          meta: "Coursera · Article",
+          tags: ["week 8", "cyber attacks"]
+        }
+      ]
     }
   ]
 };
