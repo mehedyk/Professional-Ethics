@@ -9,6 +9,8 @@ node tools/build-library.mjs YOUR_PASSWORD      # needs Node 18+
 
 Then refresh the page. The current password is `ethics441`. To change it, rebuild with a new one.
 
+> `data/library.js` is a plain-text copy of the same library. The hub does not load it, but it is committed, so anyone can read every title and path in it without the password. Delete it from the repo if the password gate matters to you; keep `tools/library.src.js` as your private source instead.
+
 > Keep `tools/library.src.js` safe (it is in `.gitignore`, so it is **not** pushed to GitHub). If you lose it, decrypt-and-copy is not possible, so keep a backup.
 
 - [The password gate](#the-password-gate)
@@ -16,6 +18,8 @@ Then refresh the page. The current password is `ethics441`. To change it, rebuil
 - [Add a YouTube video](#add-a-youtube-video)
 - [Add a PDF note](#add-a-pdf-note)
 - [Add the lecturer's slides](#add-the-lecturers-slides)
+- [Add a past paper](#add-a-past-paper)
+- [Add an outside article](#add-an-outside-article)
 - [Add a new interactive deck](#add-a-new-interactive-deck)
 - [Add or rename a category](#add-or-rename-a-category)
 - [Item fields](#item-fields)
@@ -92,9 +96,29 @@ The PDF opens in the pop-up with an **Open** and a **Download** button. Browsers
 
 Same as notes, but put the file in `files/sirs-slides/` and add the item to the `sirs` category.
 
+## Add a past paper
+
+Put the PDF in `files/past/` and add an item to the `past` category, the same way as a note. Write the model answers in a deck, not in the PDF card, so students can find them by slide number.
+
+## Add an outside article
+
+Add an item with a full `https://` address in `href` to the `reading` category:
+
+```js
+{
+  title: "10 Common Types of Cyberattacks and How to Prevent Them",
+  description: "Week 8 extra: what the article adds to the notes.",
+  href: "https://www.coursera.org/articles/types-of-cyber-attacks",
+  meta: "Coursera · Article",
+  tags: ["week 8"]
+}
+```
+
+Any `href` that starts with `http://` or `https://` gets an **Article** badge and a **Read** button that opens in a new tab. A relative `href` (like `decks/final/`) is treated as an interactive deck and opens in the same tab. If you leave out `meta`, the card shows the site's domain.
+
 ## Add a new interactive deck
 
-1. Copy the folder `decks/ethics/` to `decks/your-topic/` and edit its `index.html`.
+1. Copy the folder `decks/final/` (the newest one, with the most components) to `decks/your-topic/` and edit its `index.html`.
 2. Keep the `⌂ Hub` link and the `../../` icon paths so it still points home.
 3. Add an item to the `slides` category:
 
@@ -118,7 +142,7 @@ Copy an existing category block and change it:
 {
   id: "labs",              // unique, lowercase, no spaces
   title: "Labs",
-  icon: "paper",           // slides | play | notes | present | quiz | paper
+  icon: "paper",           // slides | play | notes | present | quiz | paper | ext
   blurb: "Short line under the title.",
   items: []
 }
@@ -137,7 +161,7 @@ Add `soon: true` to show it as a greyed-out "coming soon" tile with no items. Re
 | `channel` | video | shown under the title |
 | `file` | PDF / video | path relative to the site root |
 | `pages` | PDF | shown as "7 pages · PDF" |
-| `href` | deck / link | relative path or full URL |
+| `href` | deck / link | relative path (deck, same tab) or full `https://` URL (article, new tab) |
 | `meta` | any | small grey line, overrides the auto text |
 | `tags` | all | searchable with the box above the cards |
 
