@@ -305,7 +305,7 @@ b,.hl{color:var(--tx);font-weight:700;box-shadow:inset 0 -.42em 0 var(--ah)}
       <div class="card a r l">
         <h3>মূল দর্শন: The Greatest Happiness Principle</h3>
         <p>যেকোনো সিদ্ধান্তের নৈতিকতা নির্ভর করে তার <b>ফলাফলের (consequences)</b> ওপর।<br>
-        <b>সূত্র:</b> $\text{Net Utility} = (\text{মোট উপকার}) - (\text{মোট ক্ষতি})$।<br>
+        <b>সূত্র:</b> <span class="mono">Net Utility</span> = (মোট উপকার) − (মোট ক্ষতি)।<br>
         যে পদক্ষেপে সার্বিক ক্ষতি সবচেয়ে কম এবং সর্বাধিক মানুষের স্থায়ী কল্যাণ হয়, সেটাই নৈতিক।</p>
       </div>
       <div class="call a r l">
@@ -411,7 +411,7 @@ b,.hl{color:var(--tx);font-weight:700;box-shadow:inset 0 -.42em 0 var(--ah)}
   <div class="chip r">Week 3, 4, 5 স্পেশাল</div>
   <h1 class="r" style="font-size:52px">Week 3, 4 &amp; 5:<br><span>Scenario-Based Mastery</span></h1>
   <p class="r mu" style="font-size:24px;max-width:850px">সিলেবাসে স্পষ্ট বলা হয়েছে: মিডটার্মে এই সপ্তাহগুলো থেকে বাস্তবধর্মী দৃশ্যকল্প (scenarios) আসবে। আসুন প্রতিটি কেস স্টাডি ও তার নিখুঁত মডেল উত্তর দেখে নিই।</p>
-  <div class="call a r" style="font-size:22px"><b>১০টি বাস্তব দৃশ্যকল্প · বিস্তারিত সমাধান · ফুল মার্কস ফরম্যাট</b></div>
+  <div class="call a r" style="font-size:22px"><b>১২টি বাস্তব দৃশ্যকল্প · বিস্তারিত সমাধান · ফুল মার্কস ফরম্যাট</b></div>
 </section>
 
 <!-- 13 SCENARIO 1: HEALTHCARE APP PRIVACY -->
@@ -1172,6 +1172,7 @@ var sx=0,sy=0;
 addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev()}},{passive:true});
 
+addEventListener('hashchange',function(){var n=parseInt((location.hash||'').slice(1),10);if(!isNaN(n))go(n-1)});
 var start=parseInt((location.hash||'').slice(1),10);
 go(isNaN(start)?0:start-1);
 })();
