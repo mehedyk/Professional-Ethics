@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Final Master Deck · SE 441 Study Hub</title>
+<meta name="description" content="Interactive slides for the SE 441 final: Week 8 to 11 (computer crime, piracy, malware, hacking, open source, censorship, data protection, privacy, identity theft, CII, investigation), the Digital Security Act 2018, and solved past final questions.">
+<meta name="theme-color" content="#1d1c18">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#b5391f">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="msapplication-config" content="../../browserconfig.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SE 441 · Final Master Deck">
+<meta property="og:description" content="Week 8–11 and the Digital Security Act 2018, with solved past final questions. Bangla explanations, English answers.">
+<meta property="og:image" content="../../og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f1ebdd;--paper2:#e6dec9;--bg:#f1ebdd;--card:#f8f4ea;--ink:#1d1c18;--tx:#1d1c18;--mu:#6a6455;--ln:rgba(29,28,24,.8);--lnl:rgba(29,28,24,.16);--p:#f8f4ea;--p2:#e8e0cb;
+  --a:#8f5f00;--ah:rgba(232,184,48,.40);--t:#1b6560;--r:#b5391f;--g:#3b6b2a;--b:#204a87}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2a2822;overflow:hidden;font-family:'Hind Siliguri','Noto Sans Bengali','Segoe UI',system-ui,sans-serif;color:var(--tx)}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;border-radius:8px;background:var(--paper)}
+#stage:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,rgba(29,28,24,.08) 35px,rgba(29,28,24,.08) 36px)}
+#stage:after{content:'';position:absolute;left:44px;top:0;bottom:0;width:2px;background:rgba(181,57,31,.42);pointer-events:none}
+#grain{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .11  0 0 0 0 .11  0 0 0 0 .09  0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+.slide{position:absolute;inset:0;padding:36px 64px 48px;display:flex;flex-direction:column;gap:13px;opacity:0;visibility:hidden;transform:translateX(70px);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s;z-index:1}
+.slide.prev{transform:translateX(-70px)}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s}
+
+.r{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.r.l{transform:translateX(-45px)}.r.rt{transform:translateX(45px)}.r.z{transform:scale(.75)}.r.d{transform:translateY(-26px)}
+.slide.active .r{opacity:1;transform:none;transition-delay:calc(var(--i,0)*95ms + 180ms)}
+.slide:not(.active) .r{transition-delay:0s}
+
+.chip{align-self:flex-start;font:700 13px 'JetBrains Mono','Hind Siliguri',monospace;letter-spacing:.05em;color:var(--r);border:1.5px solid var(--r);padding:2px 10px;border-radius:3px;background:var(--paper);transform:rotate(-1deg)}
+.slide.active .chip.r{transform:rotate(-1deg)}
+h2.t{font-size:38px;font-weight:700;line-height:1.2}
+h2.t::after{content:'';display:block;height:4px;width:0;margin-top:6px;background:var(--r);transition:width .85s .3s ease}
+.slide.active h2.t::after{width:105px}
+h3{font-size:22px;font-weight:700}
+p,li{font-size:20px;line-height:1.5}
+b,.hl{color:var(--tx);font-weight:700;box-shadow:inset 0 -.42em 0 var(--ah)}
+.mu{color:var(--mu)}
+.en{font-family:'Hind Siliguri','Segoe UI',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{background:var(--card);border:1.5px solid var(--ln);border-radius:6px;padding:15px 18px;position:relative;box-shadow:3px 3px 0 var(--lnl)}
+.card:hover{border-color:var(--r)}
+.card h3{margin-bottom:5px}
+.card p,.card li{font-size:18px;line-height:1.45}
+.card.a{border-left:7px solid var(--a)}.card.t{border-left:7px solid var(--t)}.card.r2{border-left:7px solid var(--r)}.card.g{border-left:7px solid var(--g)}.card.b{border-left:7px solid var(--b)}
+.call{border-left:5px solid var(--a);background:var(--ah);padding:10px 18px;border-radius:0 6px 6px 0;font-size:20px;line-height:1.5}
+.call b{box-shadow:inset 0 -.42em 0 rgba(29,28,24,.12)}
+.call.t{border-color:var(--t);background:rgba(27,101,96,.12)}
+.call.r2{border-color:var(--r);background:rgba(181,57,31,.10)}
+.call.g{border-color:var(--g);background:rgba(59,107,42,.12)}
+.pill{display:inline-block;padding:3px 12px;border-radius:4px;background:var(--paper2);border:1px solid var(--lnl);font-size:17px;margin:2px 4px 2px 0}
+.tbl{width:100%;border-collapse:collapse;margin-top:4px;font-size:18px}
+.tbl th,.tbl td{border:1px solid var(--ln);padding:7px 11px;text-align:left}
+.tbl th{background:var(--ink);color:var(--paper);font-weight:700}
+.tbl tr:nth-child(even){background:rgba(29,28,24,.03)}
+.tbl tr:hover{background:rgba(232,184,48,.15)}
+
+.title{justify-content:center;align-items:center;text-align:center;gap:16px}
+.title h1{font-family:'Fraunces','Georgia','Hind Siliguri',serif;font-size:62px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.title h1 span{color:var(--r)}
+.kicker{font:700 17px 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--r);text-transform:uppercase}
+.logo-hero{width:130px;height:130px}.logo-hero svg{width:100%;height:100%;display:block}
+.hint{color:var(--mu);font-size:17px;margin-top:6px}
+
+.flip{perspective:900px;height:175px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .65s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;padding:14px;border:1.5px solid var(--ln);background:var(--card);display:flex;flex-direction:column;justify-content:center;gap:5px;font-size:17px;line-height:1.4;box-shadow:3px 3px 0 var(--lnl)}
+.face.bk{transform:rotateY(180deg);border-color:var(--g);background:#e3ebd6}
+.face h3{font-size:19px}
+
+.opt{display:block;width:100%;text-align:left;cursor:pointer;margin:6px 0;padding:10px 16px;border-radius:5px;border:1.5px solid var(--lnl);background:var(--card);color:var(--tx);font:500 18px 'Hind Siliguri',sans-serif;transition:.15s}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{background:rgba(59,107,42,.2);border-color:var(--g)}
+.opt.no{background:rgba(181,57,31,.16);border-color:var(--r)}
+.qbar{height:8px;border-radius:2px;background:var(--paper2);overflow:hidden;border:1px solid var(--lnl)}
+.qbar i{display:block;height:100%;width:0;background:var(--r);transition:width .45s}
+
+.btn{cursor:pointer;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);font:700 17px 'Hind Siliguri',sans-serif;padding:7px 18px;border-radius:5px;transition:.15s;box-shadow:2px 2px 0 var(--lnl)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+
+.pb{height:14px;border-radius:2px;background:var(--paper2);overflow:hidden;border:1px solid var(--lnl)}
+.pb i{display:block;height:100%;width:0;background:var(--t);transition:width 1.2s cubic-bezier(.2,.8,.2,1) .5s}
+.slide.active .pb i{width:var(--w)}
+
+.code{font-family:'JetBrains Mono',monospace;font-size:20px;background:var(--ink);color:var(--paper);border-radius:6px;padding:16px 20px;box-shadow:3px 3px 0 var(--lnl);line-height:1.5}
+.badge{display:inline-block;padding:2px 8px;border-radius:3px;font:700 13px 'JetBrains Mono',monospace;color:#fff;background:var(--r)}
+.badge.g{background:var(--g)}.badge.t{background:var(--t)}.badge.a{background:var(--a)}.badge.b{background:var(--b)}
+
+#bar{position:fixed;left:0;top:0;height:4px;width:0;background:var(--r);z-index:20;transition:width .4s}
+#ui{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:20;font:700 15px 'JetBrains Mono',monospace;color:#b9b19c}
+#ui button{cursor:pointer;width:38px;height:38px;border-radius:50%;border:1.5px solid #b9b19c;background:#2a2822;color:var(--paper);font-size:18px}
+#ui button:hover{border-color:#f0b43a;color:#f0b43a}
+#hub{color:#b9b19c;text-decoration:none;margin-right:6px;padding:7px 12px;border:1.5px solid #b9b19c;border-radius:99px;font:700 14px 'JetBrains Mono',monospace}#hub:hover{color:#f0b43a;border-color:#f0b43a}
+#toc{position:fixed;left:16px;bottom:14px;z-index:20;font:700 14px 'JetBrains Mono','Hind Siliguri',monospace;color:#b9b19c;max-width:55vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---- extra components for the final deck (flows, rows, balance, timeline) ---- */
+.flow{display:flex;align-items:stretch;gap:10px}
+.node{flex:1;text-align:center;padding:12px 10px;border-radius:6px;background:var(--card);border:1.5px solid var(--ln);font-size:18px;line-height:1.4;box-shadow:3px 3px 0 var(--lnl);display:flex;flex-direction:column;justify-content:center}
+.node b{box-shadow:none;display:block;font-size:19px}
+.node.a{background:var(--ah)}.node.r2{background:rgba(181,57,31,.12);border-color:var(--r)}.node.g{background:rgba(59,107,42,.14);border-color:var(--g)}.node.t{background:rgba(27,101,96,.12);border-color:var(--t)}.node.b{background:rgba(32,74,135,.10);border-color:var(--b)}
+.arrow{color:var(--r);font-size:28px;align-self:center;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.down{color:var(--r);text-align:center;font-size:26px;line-height:1;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.slide.active .float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.tbl.sm{font-size:16px}.tbl.sm th,.tbl.sm td{padding:5px 9px}
+.tbl td.c{text-align:center}
+.yy{color:var(--g);font-weight:700}.nn{color:var(--r);font-weight:700}
+ul.tight{padding-left:22px}ul.tight li{font-size:18px;line-height:1.45}
+.card ul.tight li{font-size:17px}
+.small{font-size:16px !important;line-height:1.45 !important}
+.tiny{font-size:14px !important;line-height:1.4 !important}
+.ans{background:#fbf8f0;border:1.5px dashed var(--ln);border-radius:6px;padding:12px 16px;font-size:17px;line-height:1.5}
+.ans p,.ans li{font-size:17px;line-height:1.5}
+.ans .lbl{font:700 13px 'JetBrains Mono',monospace;color:var(--t);letter-spacing:.06em;text-transform:uppercase}
+.marks{font:700 13px 'JetBrains Mono',monospace;color:var(--paper);background:var(--ink);padding:2px 8px;border-radius:3px;margin-left:6px;vertical-align:2px}
+.src{font:500 13px 'JetBrains Mono',monospace;color:var(--mu)}
+.src a{color:var(--t)}
+a.lk{color:var(--t);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tl{display:flex;align-items:stretch;gap:0;position:relative}
+.tl .ev{flex:1;position:relative;padding:34px 10px 0;text-align:center;font-size:16px;line-height:1.4}
+.tl .ev:before{content:'';position:absolute;left:0;right:0;top:14px;height:3px;background:var(--ink)}
+.tl .ev:after{content:'';position:absolute;left:50%;top:6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--paper);border:3px solid var(--r)}
+.tl .ev.now:after{background:var(--g);border-color:var(--g)}
+.tl .ev b{display:block;font-size:18px;box-shadow:none}
+.balance{position:relative;width:520px;height:260px;margin:auto}
+.balance .post{position:absolute;left:50%;bottom:0;width:12px;height:190px;margin-left:-6px;background:var(--ink);border-radius:4px}
+.balance .base{position:absolute;left:50%;bottom:0;width:140px;height:12px;margin-left:-70px;background:var(--ink);border-radius:4px}
+.balance .beam{--ang:0deg;position:absolute;left:50%;top:48px;width:340px;height:9px;margin-left:-170px;background:var(--ink);border-radius:4px;transform:rotate(var(--ang));transition:transform 2s cubic-bezier(.3,1.5,.5,1) .8s}
+.slide.active .balance .beam{--ang:var(--tilt,0deg)}
+.balance .pan{position:absolute;top:8px;width:190px;transform:translateX(-50%);text-align:center}
+.balance .pan.l{left:100px;top:34px}.balance .pan.rr{left:420px;top:-12px}
+.balance .pan:before{content:'';position:absolute;left:50%;top:0;width:2px;height:46px;background:var(--ink)}
+.balance .cup{margin-top:46px;padding:8px;border-radius:0 0 36px 36px;border:2px solid var(--t);border-top:4px solid var(--t);font-size:16px;line-height:1.35;background:rgba(27,101,96,.12)}
+.balance .pan.rr .cup{border-color:var(--r);background:rgba(181,57,31,.12)}
+.balance .pin{position:absolute;left:50%;top:42px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#e0a526;border:2px solid var(--ink)}
+.layer{padding:10px 18px;border-radius:6px;text-align:center;background:var(--card);border:1.5px solid var(--ln);font-size:17px;line-height:1.35;box-shadow:3px 3px 0 var(--lnl)}
+.layer b{display:block;font-size:19px;box-shadow:none}
+.face p{font-size:16px;line-height:1.4}
+.flip.tall{height:200px}
+.kbd{font:700 13px 'JetBrains Mono',monospace;border:1px solid var(--ln);border-radius:3px;padding:0 5px;background:var(--card)}
+.face .badge{align-self:flex-start}
+.ans p.small,.ans li.small{font-size:17px!important;line-height:1.48!important}
+.roomy .small{font-size:18px!important;line-height:1.5!important}
+.roomy .tiny{font-size:16px!important}
+.tbl.sm td,.tbl.sm th{padding:4px 9px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide title" data-t="ফাইনাল মাস্টার ডেক শুরু">
+  <div class="logo-hero r z">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Ethics balance logo">
+      <rect width="120" height="120" rx="26" fill="#1d1c18"/>
+      <rect x="57" y="32" width="6" height="58" fill="#f1ebdd"/>
+      <rect x="34" y="88" width="52" height="7" rx="3.5" fill="#f1ebdd"/>
+      <rect x="18" y="34" width="84" height="6" rx="3" fill="#f1ebdd"/>
+      <circle cx="60" cy="37" r="4.5" fill="#e0a526"/>
+      <path d="M26 40 L16 66 M26 40 L36 66" stroke="#f1ebdd" stroke-width="2" fill="none"/>
+      <path d="M14 66 H38 A12 9 0 0 1 14 66 Z" fill="#e8603f"/>
+      <path d="M94 40 L84 66 M94 40 L104 66" stroke="#f1ebdd" stroke-width="2" fill="none"/>
+      <path d="M82 66 H106 A12 9 0 0 1 82 66 Z" fill="#4cb5aa"/>
+    </svg>
+  </div>
+  <div class="kicker r">SE 441 · Final Complete Guide</div>
+  <h1 class="r">Professional Ethics<br><span>Final Master Deck</span></h1>
+  <p class="r mu" style="font-size:24px">Week 8 থেকে Week 11 · Digital Security Act 2018 · আগের ফাইনালের প্রশ্নের সমাধান</p>
+  <div class="hint r">→ / Space চাপো বা swipe করো · F = fullscreen · ⌂ Hub = ড্যাশবোর্ড · URL-এ #12 দিলে ১২ নম্বর স্লাইড</div>
+</section>
+
+<!-- 2 ROADMAP -->
+<section class="slide" data-t="আমরা কী কী শিখব">
+  <div class="chip r">Roadmap</div>
+  <h2 class="t r">ফাইনালে কী কী আছে: ছয়টা পর্ব</h2>
+  <div class="grid3" style="flex:1">
+    <div class="card r2 r d"><h3><span class="badge">পর্ব ১</span> Week 8</h3><p>Computer crime-এর সংজ্ঞা, ধরন, malware, hacking কৌশল, software piracy, বাংলাদেশের cyber crime, প্রতিরোধ।</p></div>
+    <div class="card a r d"><h3><span class="badge a">পর্ব ২</span> Week 9</h3><p>Open source movement, open-source ভাষা/ডাটাবেজ/OS, চ্যালেঞ্জ, open vs proprietary, internet censorship-এর পদ্ধতি।</p></div>
+    <div class="card t r d"><h3><span class="badge t">পর্ব ৩</span> Week 10</h3><p>Censorship-এর ৩ প্রকার, উদ্দেশ্য ও কৌশল; personal data, data protection-এর ৭ নীতি, privacy threats, তোমার অধিকার।</p></div>
+    <div class="card g r d"><h3><span class="badge g">পর্ব ৪</span> Week 11</h3><p>Privacy-র ৪ ধরন, identity theft, data protection mechanism, Critical Information Infrastructure, তদন্ত ও বিচার, বাংলাদেশের আইন।</p></div>
+    <div class="card b r d"><h3><span class="badge b">পর্ব ৫</span> DSA 2018</h3><p>Section 8, 17, 18, 21, 25, 28, 29, 31, 32, 43; CII; whistleblower কেস; আইনের সর্বশেষ অবস্থা।</p></div>
+    <div class="card r d"><h3><span class="badge">পর্ব ৬</span> Past Questions</h3><p>Fall 2025 ও Spring 2024 ফাইনালের প্রতিটি প্রশ্নের model answer, flip-card, দুটো quiz।</p></div>
+  </div>
+  <div class="call r">ক্লাসের নোট পড়ার পরে এই ডেক চালাও। প্রতিটি স্লাইডের নিচে <b>Exam Tip</b> বা <b>Model Answer</b> আছে, ইংরেজিতে, খাতায় সরাসরি লেখার মতো করে।</div>
+</section>
+
+<!-- 3 EXAM BLUEPRINT -->
+<section class="slide" data-t="ফাইনাল প্রশ্নের ব্লু-প্রিন্ট">
+  <div class="chip r">Past Paper বিশ্লেষণ</div>
+  <h2 class="t r">ফাইনাল প্রশ্নের ধাঁচ: ৪০ নম্বর, ২ ঘণ্টা, ৩টা প্রশ্ন</h2>
+  <div class="grid2" style="flex:1;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <table class="tbl sm r l">
+        <thead><tr><th>প্রশ্ন (Fall 2025)</th><th>বিষয়</th><th>CLO · লেভেল</th></tr></thead>
+        <tbody>
+          <tr><td><b>Q1</b> · 6+5+4</td><td>অফিসে মনিটরিং, privacy, well-being</td><td>CLO1 · Level 2 (Explain)</td></tr>
+          <tr><td><b>Q2</b> · 6+5+4</td><td>আন্দোলনের সময় censorship</td><td>CLO3 · Level 4 (Analyze)</td></tr>
+          <tr><td><b>Q3</b> · 4+3+3</td><td>Facebook পোস্ট, DSA s.25, s.31, s.43</td><td>CLO4 · Level 5 (Evaluate)</td></tr>
+        </tbody>
+      </table>
+      <div class="card a r l">
+        <h3>Spring 2024-এ ছিল সরাসরি প্রশ্ন</h3>
+        <p class="small">IP-এর ধরন, open vs proprietary, censorship কখন বৈধ, phishing/Trojan/cyber terrorism, DSA 2018-এর section, identity theft প্রতিরোধ, Copyright Act 2023।</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="layer r rt" style="border-color:var(--g)"><b>Explain / Describe</b>সংজ্ঞা + কাজের ধাপ + scenario থেকে একটা উদাহরণ</div>
+      <div class="down r">↓</div>
+      <div class="layer r rt" style="border-color:var(--a);background:var(--ah)"><b>Analyze</b>ভাগ করো, পার্থক্য দেখাও, কারণ ও ফলাফল (cause → effect) জুড়ে দাও</div>
+      <div class="down r">↓</div>
+      <div class="layer r rt" style="border-color:var(--r);background:rgba(181,57,31,.1)"><b>Evaluate / Assess</b>আইনের section + দুই পক্ষের যুক্তি + proportionality + স্পষ্ট রায়</div>
+    </div>
+  </div>
+  <div class="call r2 r"><b>মূল কথা:</b> প্রশ্নের verb দেখে উত্তরের গভীরতা ঠিক করো। "Evaluate" প্রশ্নে শুধু সংজ্ঞা লিখলে অর্ধেক নম্বরও আসবে না; শেষে <b>"Therefore, …"</b> দিয়ে রায় দিতেই হবে।</div>
+</section>
+
+<!-- ============ PART 1: WEEK 8 ============ -->
+<section class="slide title" data-t="পর্ব ১: Week 8 · Computer Crime">
+  <div class="kicker r">পর্ব ১ · Week 8</div>
+  <h1 class="r">Computer Crime,<br><span>Malware ও Hacking</span></h1>
+  <p class="r mu" style="font-size:22px">Lesson 1: সংজ্ঞা, ধরন, প্রতিরোধ · Lesson 2: Piracy, Virus, Hacking, বাংলাদেশ</p>
+</section>
+
+<!-- 5 DEFINITION -->
+<section class="slide" data-t="Week 8: Computer Crime কী?">
+  <div class="chip r">Week 8 · Lesson 1</div>
+  <h2 class="t r">Computer Crime (Cybercrime) কী?</h2>
+  <div class="call t r"><b>Definition:</b> Computer crime is any unlawful act involving a computer system, network or digital data. কম্পিউটার এখানে তিনভাবে আসতে পারে:</div>
+  <div class="flow" style="margin-top:4px">
+    <div class="node r2 r z"><b>🎯 Target</b>কম্পিউটারটাই আক্রমণের লক্ষ্য<br><span class="mu small">উদাহরণ: সার্ভার hack করা, DDoS</span></div>
+    <div class="node a r z"><b>🛠 Tool</b>অপরাধের হাতিয়ার কম্পিউটার<br><span class="mu small">উদাহরণ: malware ছড়ানো, phishing, fraud</span></div>
+    <div class="node t r z"><b>📁 Incidental</b>অপরাধে পার্শ্ব-ভূমিকা<br><span class="mu small">উদাহরণ: ল্যাপটপে অবৈধ ফাইল রাখা</span></div>
+  </div>
+  <div class="grid2" style="margin-top:4px">
+    <div class="card g r l">
+      <h3>Software engineer-কে কেন এটা জানতে হবে?</h3>
+      <ul class="tight">
+        <li>আমরাই সিস্টেম বানাই, তাই সেটা <b>secure ও resilient</b> রাখা আমাদের কাজ।</li>
+        <li>ACM/IEEE code অনুযায়ী user-এর privacy রক্ষা নৈতিক দায়িত্ব।</li>
+        <li>নিরাপত্তায় অবহেলায় অপরাধ ঘটলে <b>legal liability</b> আসতে পারে।</li>
+        <li>জানলে প্রতিরোধ ও incident response ডিজাইন করা যায়।</li>
+      </ul>
+    </div>
+    <div class="card r2 r rt">
+      <h3>Lesson 2-এর সহজ ভাগ (২ প্রকার)</h3>
+      <p><b>১. Computer as target:</b> hacking, DoS, malware distribution।</p>
+      <p><b>২. Computer as tool:</b> cyber fraud, identity theft, cyberstalking, phishing।</p>
+      <p class="mu small" style="margin-top:6px">প্রশ্নে "categories" চাইলে Lesson 1-এর তিনটাই লেখো; এটা বেশি পূর্ণ।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 CHARACTERISTICS + TYPES -->
+<section class="slide" data-t="Week 8: বৈশিষ্ট্য ও ৯ প্রকার Cybercrime">
+  <div class="chip r">Week 8 · Lesson 1</div>
+  <h2 class="t r">Cybercrime-এর ৫ বৈশিষ্ট্য ও ৯টি প্রধান ধরন</h2>
+  <div class="grid5">
+    <div class="card r2 r d"><h3 style="font-size:18px">🌍 Borderless</h3><p class="small">দেশের সীমানা মানে না</p></div>
+    <div class="card a r d"><h3 style="font-size:18px">🕶 Low visibility</h3><p class="small">anonymization-এ পরিচয় লুকানো</p></div>
+    <div class="card t r d"><h3 style="font-size:18px">💥 High impact</h3><p class="small">ডাটা, টাকা, জাতীয় নিরাপত্তা</p></div>
+    <div class="card g r d"><h3 style="font-size:18px">⚡ Rapid evolution</h3><p class="small">কৌশল দ্রুত বদলায়</p></div>
+    <div class="card b r d"><h3 style="font-size:18px">🤖 Automation</h3><p class="small">bot, script, AI দিয়ে বড় পরিসরে</p></div>
+  </div>
+  <table class="tbl sm r">
+    <thead><tr><th>#</th><th>ধরন</th><th>কী হয় (সংক্ষেপে)</th><th>#</th><th>ধরন</th><th>কী হয় (সংক্ষেপে)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Hacking / unauthorized access</b></td><td>অনুমতি ছাড়া ঢোকা, password crack</td><td>6</td><td><b>IP theft</b></td><td>piracy, trade secret চুরি, reverse engineering</td></tr>
+      <tr><td>2</td><td><b>Malware crimes</b></td><td>virus, worm, Trojan, ransomware…</td><td>7</td><td><b>Cyber terrorism / state attacks</b></td><td>পাওয়ার গ্রিড, গুপ্তচরবৃত্তি, disinformation</td></tr>
+      <tr><td>3</td><td><b>Financial crimes</b></td><td>banking fraud, card theft, crypto theft</td><td>8</td><td><b>DDoS</b></td><td>botnet দিয়ে ট্রাফিকের বন্যা</td></tr>
+      <tr><td>4</td><td><b>Identity theft</b></td><td>NID, পাসওয়ার্ড চুরি করে ছদ্মবেশ</td><td>9</td><td><b>Forgery &amp; fraud</b></td><td>ভুয়া certificate, digital signature জাল</td></tr>
+      <tr><td>5</td><td><b>Harassment / bullying</b></td><td>stalking, defamation, doxxing</td><td colspan="3" class="mu">Extra (CyberTalents): cyber extortion, online recruitment fraud, social-media fraud, electronic money laundering</td></tr>
+    </tbody>
+  </table>
+  <div class="call r"><b>Exam Tip:</b> "Types of computer crime" প্রশ্নে অন্তত ৫টা নাম + প্রতিটার এক লাইনের উদাহরণ দাও। বাংলাদেশি উদাহরণ (bKash OTP scam) দিলে নম্বর বাড়ে।</div>
+</section>
+
+<!-- 7 MALWARE -->
+<section class="slide" data-t="Week 8: Malware পরিবার">
+  <div class="chip r">Week 8 · Lesson 1 &amp; 2</div>
+  <h2 class="t r">Malware পরিবার: কে নিজে ছড়ায়, কে ধোঁকা দেয়?</h2>
+  <table class="tbl sm r">
+    <thead><tr><th>Malware</th><th>Self-replicate?</th><th>User action লাগে?</th><th>মূল কাজ</th><th>উদাহরণ</th></tr></thead>
+    <tbody>
+      <tr><td><b>Virus</b></td><td class="c yy">হ্যাঁ</td><td class="c nn">হ্যাঁ (ফাইল চালাতে হয়)</td><td>অন্য প্রোগ্রাম/ফাইলের সাথে জুড়ে বসে</td><td>ডাউনলোড করা গেমের সাথে virus</td></tr>
+      <tr><td><b>Worm</b></td><td class="c yy">হ্যাঁ</td><td class="c yy">না, নেটওয়ার্কে নিজেই ছড়ায়</td><td>host ফাইল লাগে না</td><td>WannaCry (2017)</td></tr>
+      <tr><td><b>Trojan Horse</b></td><td class="c nn">না</td><td class="c nn">হ্যাঁ, user-কে ঠকিয়ে install</td><td>backdoor, ডাটা চুরি, remote access</td><td>"ফ্রি" টুলের ভেতরে keylogger</td></tr>
+      <tr><td><b>Ransomware</b></td><td class="c mu">ধরন অনুযায়ী</td><td class="c mu">সাধারণত</td><td>ফাইল encrypt করে মুক্তিপণ চায়</td><td>"Pay $500 in Bitcoin"</td></tr>
+      <tr><td><b>Spyware</b></td><td class="c nn">না</td><td class="c mu">গোপনে বসে</td><td>keystroke, ব্রাউজিং, ইমেইল চুরি</td><td>অজান্তে ইনস্টল হওয়া মনিটর</td></tr>
+      <tr><td><b>Adware</b></td><td class="c nn">না</td><td class="c mu">ফ্রি সফটওয়্যারের সাথে</td><td>অনাকাঙ্ক্ষিত বিজ্ঞাপন, homepage বদল</td><td>pop-up-এর বন্যা</td></tr>
+      <tr><td><b>Rootkit</b></td><td class="c nn">না</td><td class="c mu">আগে প্রবেশ লাগে</td><td>malicious process লুকিয়ে রাখে</td><td>দীর্ঘমেয়াদি গোপন access</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="call t r l"><b>Virus vs Worm:</b> virus-এর host লাগে ও user চালালে ছড়ায়; worm একা একা নেটওয়ার্কে ছড়ায়।</div>
+    <div class="call r2 r rt"><b>Virus vs Trojan:</b> Trojan নিজে কপি হয় না; সে <b>ছদ্মবেশ</b> নিয়ে user-কে দিয়ে নিজেকে install করায়।</div>
+  </div>
+</section>
+
+<!-- 8 HACKING -->
+<section class="slide" data-t="Week 8: Hacking ও কৌশল">
+  <div class="chip r">Week 8 · Lesson 2</div>
+  <h2 class="t r">Hacking: White Hat vs Black Hat, আর ৬টি কৌশল</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1.6fr">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card g r l"><h3>🤍 White Hat (Ethical)</h3><p class="small"><b>মালিকের অনুমতি নিয়ে</b> দুর্বলতা খুঁজে নিরাপত্তা বাড়ায় (penetration testing)।</p></div>
+      <div class="card r2 r l"><h3>🖤 Black Hat (Unethical)</h3><p class="small">ক্ষতির উদ্দেশ্যে: ডাটা চুরি, সার্ভিস বন্ধ, ধ্বংস।</p></div>
+      <div class="call a r l small"><b>পার্থক্যের চাবি:</b> একই টুল, কিন্তু <b>authorization</b> আর <b>intent</b> আলাদা। এটাকেই বলে <b>dual-use tool</b>।</div>
+    </div>
+    <div class="grid2" style="gap:10px">
+      <div class="card a r rt"><h3 style="font-size:19px">🎣 Phishing</h3><p class="small">বিশ্বস্ত প্রতিষ্ঠান সেজে ইমেইল/SMS; ভুয়া লিংকে লগইন চুরি।</p></div>
+      <div class="card a r rt"><h3 style="font-size:19px">🔨 Brute Force</h3><p class="small">সফটওয়্যার দিয়ে লাখো password একে একে চেষ্টা।</p></div>
+      <div class="card t r rt"><h3 style="font-size:19px">🗣 Social Engineering</h3><p class="small">মানুষকে ঠকানো: "আমি IT support, পাসওয়ার্ডটা বলুন।"</p></div>
+      <div class="card t r rt"><h3 style="font-size:19px">💉 SQL Injection</h3><p class="small">ইনপুট ফিল্ডে SQL ঢুকিয়ে লগইন বাইপাস বা ডাটাবেজ ফাঁস।</p></div>
+      <div class="card r2 r rt"><h3 style="font-size:19px">📜 XSS</h3><p class="small">কমেন্টে script; অন্য user দেখলে তার session cookie চুরি।</p></div>
+      <div class="card r2 r rt"><h3 style="font-size:19px">🌊 DoS / DDoS</h3><p class="small">হাজারো compromised কম্পিউটার থেকে request; সাইট ডাউন।</p></div>
+    </div>
+  </div>
+  <div class="call r"><b>Impact (৬টি):</b> data loss · financial loss · identity theft · privacy breach · system damage · reputational damage</div>
+</section>
+
+<!-- 9 EXTRA READING -->
+<section class="slide" data-t="Week 8 Extra: আরও আক্রমণের ধরন">
+  <div class="chip r">Week 8 · Extra Reading</div>
+  <h2 class="t r">ক্লাস নোটের বাইরে: আরও ৬টি আক্রমণ যা জানা ভালো</h2>
+  <div class="grid3">
+    <div class="card a r"><h3>🎭 Spoofing</h3><p class="small">ভুয়া caller ID, ভুয়া ওয়েবসাইট বা domain দিয়ে কারো রূপ ধরা।</p></div>
+    <div class="card a r"><h3>🔑 Password attacks</h3><p class="small">অনুমান, keylogging, বা phishing দিয়ে credential হাতানো।</p></div>
+    <div class="card t r"><h3>📡 IoT attacks</h3><p class="small">দুর্বল নিরাপত্তার smart device বা তার যোগাযোগ চ্যানেল দখল।</p></div>
+    <div class="card t r"><h3>⛏ Cryptojacking</h3><p class="small">অন্যের কম্পিউটার গোপনে ব্যবহার করে cryptocurrency mining।</p></div>
+    <div class="card r2 r"><h3>🕳 Drive-by download</h3><p class="small">দুর্বল সাইটে শুধু ঢুকলেই malware নেমে যায়, user কিছু না করলেও।</p></div>
+    <div class="card r2 r"><h3>💰 Cyber extortion</h3><p class="small">আক্রমণ থামাতে বা চুরি করা ডাটা ফেরাতে টাকা দাবি।</p></div>
+  </div>
+  <div class="grid2">
+    <div class="call g r"><b>বাস্তব কেস (CyberTalents):</b> Stuxnet 2010 (USB দিয়ে ছড়ানো worm, শিল্প-নিয়ন্ত্রণ ব্যবস্থা লক্ষ্য) · Marriott 2018 (৫০ কোটির বেশি অতিথির ডাটা) · RockYou 2009 (পাসওয়ার্ড encrypt না করে রাখা, SQL দুর্বলতা)।</div>
+    <div class="call t r"><b>সূত্র:</b><br><a class="lk" href="https://cybertalents.com/blog/what-is-cyber-crime-types-examples-and-prevention" target="_blank" rel="noopener">CyberTalents: What is Cyber Crime?</a><br><a class="lk" href="https://www.coursera.org/articles/types-of-cyber-attacks" target="_blank" rel="noopener">Coursera: 10 Common Types of Cyberattacks</a></div>
+  </div>
+</section>
+
+<!-- 10 PIRACY -->
+<section class="slide" data-t="Week 8: Software Piracy-র ৫ প্রকার">
+  <div class="chip r">Week 8 · Lesson 2</div>
+  <h2 class="t r">Software Piracy: কিনেছো লাইসেন্স, মালিকানা নয়</h2>
+  <div class="call t r"><b>Definition:</b> Software piracy is the unauthorized copying, distribution or use of copyrighted software. It is intellectual-property theft because it breaks the licence agreement.</div>
+  <div class="grid5">
+    <div class="card r2 r d"><h3 style="font-size:18px">1. End-User</h3><p class="small">এক লাইসেন্স কিনে ৫ পিসিতে। ছাত্র cracked editor নামায়।</p></div>
+    <div class="card a r d"><h3 style="font-size:18px">2. Client-Server Overuse</h3><p class="small">৫০ user-এর network licence, অথচ ৭০ জন একসাথে চালায়।</p></div>
+    <div class="card t r d"><h3 style="font-size:18px">3. Hard-Disk Loading</h3><p class="small">দোকান নতুন ল্যাপটপে বৈধ key ছাড়া Windows/Office দিয়ে বেচে।</p></div>
+    <div class="card g r d"><h3 style="font-size:18px">4. Counterfeiting</h3><p class="small">আসল দেখতে ভুয়া Photoshop DVD, প্যাকেট আর serial-সহ।</p></div>
+    <div class="card b r d"><h3 style="font-size:18px">5. Online Piracy</h3><p class="small">torrent, Facebook গ্রুপে "ফ্রি" premium সফটওয়্যার/গেম।</p></div>
+  </div>
+  <div class="grid4">
+    <div class="node r2 r z"><b>💸 Economic loss</b>R&amp;D-তে টাকা কমে</div>
+    <div class="node a r z"><b>🦠 Security risk</b>crack-এর সাথে malware</div>
+    <div class="node t r z"><b>🚫 No updates</b>patch নেই, support নেই</div>
+    <div class="node g r z"><b>⚖ Legal risk</b>জরিমানা ও মামলা</div>
+  </div>
+  <div class="call r"><b>Ethics link:</b> Deontology বলে, অন্যের শ্রম চুরি করা নিজেই অন্যায়। Utilitarianism বলে, সবাই pirate করলে software বানানোই বন্ধ হবে। ACM Code 1.5: Respect the work required to produce new ideas.</div>
+</section>
+
+<!-- 11 BANGLADESH -->
+<section class="slide roomy" data-t="Week 8: বাংলাদেশে Computer Crime">
+  <div class="chip r">Week 8 · Lesson 2 · 🇧🇩</div>
+  <h2 class="t r">বাংলাদেশে সবচেয়ে বেশি যে ৬টি cyber crime ঘটে</h2>
+  <div class="grid3">
+    <div class="card r2 r"><h3>1. Online fraud / scam</h3><p class="small">ব্যাংক, bKash, Nagad বা সরকারি অফিস সেজে PIN/OTP চাওয়া; ভুয়া e-commerce পেজে টাকা নিয়ে পণ্য না দেওয়া।</p></div>
+    <div class="card r2 r"><h3>2. Identity theft</h3><p class="small">চুরি করা NID দিয়ে ভুয়া SIM, ব্যাংক অ্যাকাউন্ট বা লোন।</p></div>
+    <div class="card a r"><h3>3. Data theft / breach</h3><p class="small">সরকারি ডাটাবেজ বা কোম্পানির সার্ভার থেকে নাগরিকের তথ্য ফাঁস।</p></div>
+    <div class="card a r"><h3>4. Cyberstalking / harassment</h3><p class="small">বারবার হুমকি, গুজব, bullying; তরুণদের মধ্যে বড় সমস্যা।</p></div>
+    <div class="card t r"><h3>5. Website defacement</h3><p class="small">সরকারি বা কর্পোরেট সাইটের চেহারা বদলে নিজেদের বার্তা।</p></div>
+    <div class="card t r"><h3>6. Mobile banking (MFS) fraud</h3><p class="small">"এজেন্ট" সেজে ফোন: "লটারি জিতেছেন, এই কোড ডায়াল করুন"; আসলে টাকা চলে যায়।</p></div>
+  </div>
+  <div class="call g r"><b>Legal framework:</b> Digital Security Act 2018 → Cyber Security Act 2023 → Cyber Security Ordinance 2025 → Cyber Security Act 2026। নোটে DSA-র নাম আছে, তাই পরীক্ষায় DSA 2018 লেখো; শেষে এক লাইনে বর্তমান আইনের নাম দিলে বাড়তি নম্বর পেতে পারো। <span class="src">(বিস্তারিত পর্ব ৫-এ)</span></div>
+</section>
+
+<!-- 12 ETHICS + RESPONSIBILITIES -->
+<section class="slide" data-t="Week 8: নৈতিক দিক ও ইঞ্জিনিয়ারের দায়িত্ব">
+  <div class="chip r">Week 8 · Lesson 1 §3</div>
+  <h2 class="t r">Virus ও Hacking-এর নৈতিক দিক: ইঞ্জিনিয়ারের ৫ দায়িত্ব</h2>
+  <div class="grid2" style="flex:1">
+    <div class="card r2 r l">
+      <h3>Ethical concerns</h3>
+      <ul class="tight">
+        <li>Malware বানানো বা ছড়ানো professional code-এর সরাসরি লঙ্ঘন।</li>
+        <li>Unauthorized access মানে confidentiality ও trust ভাঙা।</li>
+        <li>যে সফটওয়্যার ক্ষতির জন্য ব্যবহার হতে পারে, তা না বানানো।</li>
+        <li>Pen-testing টুলের মতো <b>dual-use tool</b> দায়িত্ব নিয়ে ব্যবহার।</li>
+      </ul>
+      <h3 style="margin-top:8px">Legal frameworks</h3>
+      <p class="small">Computer misuse law · Data protection law (GDPR) · Electronic transactions act · Cybersecurity law (Bangladesh DSA)। শাস্তি: জেল, জরিমানা, পেশাগত নিষেধাজ্ঞা।</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="node g r rt"><b>1. Develop secure software</b></div>
+      <div class="node g r rt"><b>2. Follow secure coding standards</b></div>
+      <div class="node t r rt"><b>3. Report vulnerabilities responsibly</b></div>
+      <div class="node a r rt"><b>4. Avoid unethical hacking</b></div>
+      <div class="node r2 r rt"><b>5. Promote a cybersecurity culture</b></div>
+    </div>
+  </div>
+  <div class="call r"><b>Model line:</b> <i>"As a software engineer, I am bound by ACM/IEEE Principle 1 (Public) to build secure systems and to disclose vulnerabilities responsibly, never to exploit them."</i></div>
+</section>
+
+<!-- 13 PREVENTION -->
+<section class="slide" data-t="Week 8: প্রতিরোধের ৩ স্তর">
+  <div class="chip r">Week 8 · Lesson 1 §4 · Lesson 2</div>
+  <h2 class="t r">Computer Crime প্রতিরোধ: Technical + Organizational + Human</h2>
+  <div class="grid3" style="flex:1">
+    <div class="card t r d">
+      <h3>🛡 Technical</h3>
+      <ul class="tight">
+        <li><b>Access control:</b> MFA, RBAC, least privilege</li>
+        <li><b>Encryption:</b> ফাইল, ডাটাবেজ, নেটওয়ার্ক</li>
+        <li><b>Firewall + IDS:</b> ট্রাফিক ফিল্টার ও সন্দেহজনক কাজ ধরা</li>
+        <li><b>Patch management:</b> নিয়মিত আপডেট</li>
+        <li><b>Secure coding:</b> input validation, hardcoded password নয়, code review, pen-test</li>
+      </ul>
+    </div>
+    <div class="card a r d">
+      <h3>🏢 Organizational</h3>
+      <ul class="tight">
+        <li>Cybersecurity policy</li>
+        <li>Logging ও monitoring</li>
+        <li>Incident response plan</li>
+        <li>Backup ও disaster recovery</li>
+        <li>আইন ও নৈতিক মান মেনে চলা</li>
+      </ul>
+    </div>
+    <div class="card g r d">
+      <h3>🧑 Human &amp; Ethical</h3>
+      <ul class="tight">
+        <li>Phishing, social engineering, password hygiene নিয়ে training</li>
+        <li>দায়িত্বশীল ডিজিটাল আচরণ</li>
+        <li>অনিয়ম দেখলে whistleblowing-কে উৎসাহ</li>
+      </ul>
+      <h3 style="margin-top:8px;font-size:19px">ব্যক্তিগত checklist (Lesson 2)</h3>
+      <p class="small">শক্ত ও আলাদা password · 2FA · আপডেট · antivirus · সন্দেহজনক লিংকে ক্লিক নয় · backup · firewall · public Wi-Fi-তে লেনদেন নয়</p>
+    </div>
+  </div>
+  <div class="call r"><b>Exam Tip:</b> "How can computer crime be prevented?" প্রশ্নে এই তিনটা <b>heading</b> বানিয়ে প্রতিটার নিচে ২-৩টা বুলেট দাও। গোছানো উত্তরেই পুরো নম্বর আসে।</div>
+</section>
+
+<!-- 14 CASE STUDIES -->
+<section class="slide roomy" data-t="Week 8: তিনটি বাস্তব কেস">
+  <div class="chip r">Week 8 · Lesson 1 §5</div>
+  <h2 class="t r">তিনটি কেস যা উত্তরে উদাহরণ হিসেবে বসাতে পারো</h2>
+  <div class="grid3" style="flex:1">
+    <div class="card r2 r">
+      <span class="badge">2017</span>
+      <h3 style="margin-top:6px">WannaCry Ransomware</h3>
+      <p class="small">Windows-এর একটা দুর্বলতা কাজে লাগিয়ে <b>worm</b>-এর মতো ছড়িয়েছিল। বিশ্বজুড়ে হাসপাতাল, ব্যবসা, সরকারি অফিস আক্রান্ত।</p>
+      <div class="call r2 small" style="margin-top:8px"><b>শিক্ষা:</b> Patch management না করা মানেই ঝুঁকি।</div>
+    </div>
+    <div class="card a r">
+      <span class="badge a">2018</span>
+      <h3 style="margin-top:6px">Facebook–Cambridge Analytica</h3>
+      <p class="small">User-এর personal data তাদের অনুমতির বাইরে <b>রাজনৈতিক profiling</b>-এ ব্যবহার।</p>
+      <div class="call small" style="margin-top:8px"><b>শিক্ষা:</b> Purpose limitation আর consent ভাঙলে কী হয়।</div>
+    </div>
+    <div class="card t r">
+      <span class="badge t">2016 · 🇧🇩</span>
+      <h3 style="margin-top:6px">Bangladesh Bank Heist</h3>
+      <p class="small">হ্যাকাররা <b>SWIFT</b> নেটওয়ার্ক দিয়ে <b>$951M</b> সরানোর চেষ্টা করে; শেষ পর্যন্ত <b>$81M</b> চুরি হয়।</p>
+      <div class="call t small" style="margin-top:8px"><b>শিক্ষা:</b> Financial system = Critical Information Infrastructure।</div>
+    </div>
+  </div>
+  <div class="call g r"><b>কোথায় লাগাবে:</b> Ransomware প্রশ্নে WannaCry · Privacy/consent প্রশ্নে Cambridge Analytica · CII বা financial crime প্রশ্নে Bangladesh Bank।</div>
+</section>
+
+<!-- 15 PAST Q: PHISHING TROJAN CYBER TERRORISM -->
+<section class="slide" data-t="Past Q: Phishing, Trojan, Cyber Terrorism">
+  <div class="chip r">Spring 2024 · Q2(a) · 5 marks</div>
+  <h2 class="t r">"Define with proper examples: Phishing, Trojan horse, Cyber terrorism"</h2>
+  <div class="grid3" style="flex:1">
+    <div class="ans r">
+      <div class="lbl">Model answer · a</div>
+      <p><b>Phishing</b> is a social-engineering attack in which the attacker poses as a trusted organisation in an email, SMS or call to trick the victim into revealing passwords, PINs or OTPs.</p>
+      <p style="margin-top:6px"><i>Example:</i> An SMS that looks like it is from bKash asks the user to "verify" the account on a fake link, and the attacker empties the wallet.</p>
+    </div>
+    <div class="ans r">
+      <div class="lbl">Model answer · b</div>
+      <p>A <b>Trojan horse</b> is malware disguised as legitimate software. It does not replicate itself; the user is tricked into installing it, after which it opens a backdoor, steals data or gives remote control.</p>
+      <p style="margin-top:6px"><i>Example:</i> A "free" PDF converter from an unofficial site installs a keylogger that records banking passwords.</p>
+    </div>
+    <div class="ans r">
+      <div class="lbl">Model answer · c</div>
+      <p><b>Cyber terrorism</b> is the use of computer attacks against government or critical infrastructure to cause fear, disruption or physical harm for political or ideological ends.</p>
+      <p style="margin-top:6px"><i>Example:</i> An attack on a national power-grid control centre that blacks out hospitals and transport. In Bangladesh it is punishable under DSA 2018 s.27.</p>
+    </div>
+  </div>
+  <div class="call r"><b>নম্বরের হিসাব:</b> প্রতিটা ~১.৬৭ নম্বর = ১ লাইন সংজ্ঞা + কীভাবে কাজ করে + ১টা বাস্তব উদাহরণ। তিনটা অংশই লিখবে।</div>
+</section>
+
+<!-- ============ PART 2: WEEK 9 ============ -->
+<section class="slide title" data-t="পর্ব ২: Week 9 · Open Source">
+  <div class="kicker r">পর্ব ২ · Week 9</div>
+  <h1 class="r">Open Source<br><span>ও Internet Censorship</span></h1>
+  <p class="r mu" style="font-size:22px">Lesson 1: The Open Source Movement · Lesson 2: Open-Source Applications and Internet Censorship</p>
+</section>
+
+<!-- 17 WHAT IS OPEN SOURCE -->
+<section class="slide" data-t="Week 9: Open Source কী?">
+  <div class="chip r">Week 9 · Lesson 1</div>
+  <h2 class="t r">Open Source মানে রান্নার রেসিপি সবার জন্য খোলা</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1.15fr">
+    <div class="card r2 r l">
+      <h3>🔒 Closed source (proprietary)</h3>
+      <p class="small">গোপন রেসিপি: শুধু এক কোম্পানি বানায়, তুমি কিনে খাও, কিছু বদলাতে পারো না।</p>
+      <h3 style="margin-top:10px">🔓 Open source</h3>
+      <p class="small">রেসিপি সবার সামনে: নিজে রাঁধো, ঝাল বাড়াও, বন্ধুদের দাও, নতুন পদ বানাও।</p>
+    </div>
+    <div class="call t r rt"><b>Formal definition:</b> Open source means that the <b>source code</b> (the instructions that make a program work) is freely available to the public, so anyone can study, use, modify and share it.</div>
+  </div>
+  <div class="flow">
+    <div class="node g r z"><b>👀 See</b>কোড কীভাবে বানানো, দেখো</div>
+    <div class="arrow r">➜</div>
+    <div class="node a r z"><b>▶ Use</b>বিনামূল্যে চালাও</div>
+    <div class="arrow r">➜</div>
+    <div class="node t r z"><b>✏ Change</b>নিজের দরকারে বদলাও</div>
+    <div class="arrow r">➜</div>
+    <div class="node r2 r z"><b>🤝 Share</b>পরিবর্তনসহ বিলাও</div>
+  </div>
+  <div class="grid4">
+    <div class="card g r"><h3 style="font-size:18px">Transparency</h3><p class="small">লুকানো ডাটা-সংগ্রহ নেই। ভোটিং মেশিনের কোড বিশেষজ্ঞরা যাচাই করতে পারেন।</p></div>
+    <div class="card a r"><h3 style="font-size:18px">Collaboration</h3><p class="small">সারা দুনিয়ার ডেভেলপার মিলে bug ঠিক করে, যেমন Wikipedia।</p></div>
+    <div class="card t r"><h3 style="font-size:18px">Cost-effective</h3><p class="small">প্রায়ই বিনামূল্যে; স্কুল ও ব্যবসার খরচ বাঁচে।</p></div>
+    <div class="card r2 r"><h3 style="font-size:18px">Security</h3><p class="small">"More eyes, fewer bugs": অনেক পাহারাদার একসাথে।</p></div>
+  </div>
+</section>
+
+<!-- 18 WHERE -->
+<section class="slide roomy" data-t="Week 9: কোথায় কোথায় Open Source">
+  <div class="chip r">Week 9 · Lesson 1 &amp; 2</div>
+  <h2 class="t r">তুমি এখনই open source ব্যবহার করছো: কোথায়?</h2>
+  <div class="grid4" style="flex:1">
+    <div class="card t r d">
+      <h3>🌐 Web &amp; Infra</h3>
+      <p class="small"><b>Apache, Nginx</b> সার্ভার · <b>WordPress</b> (৪০%+ সাইট, PHP-তে লেখা) · Django, Ruby on Rails</p>
+      <h3 style="margin-top:8px">🖥 Desktop</h3>
+      <p class="small">LibreOffice, GIMP, Blender, Firefox, VLC</p>
+    </div>
+    <div class="card a r d">
+      <h3>💬 Languages</h3>
+      <p class="small"><b>Python</b> (interpreter) · <b>JavaScript</b> (V8, Node.js) · <b>PHP</b> · <b>Java</b> (OpenJDK) · <b>C/C++</b> (GNU GCC)</p>
+      <h3 style="margin-top:8px">🤖 Big Data &amp; AI</h3>
+      <p class="small">TensorFlow (Google), PyTorch (Meta)</p>
+    </div>
+    <div class="card g r d">
+      <h3>🗄 Databases</h3>
+      <p class="small"><b>MySQL</b> (table, web app) · <b>PostgreSQL</b> (জটিল, GIS, finance) · <b>MongoDB</b> (NoSQL, flexible) · <b>SQLite</b> (একটা ফাইল; WhatsApp, Chrome history)</p>
+    </div>
+    <div class="card r2 r d">
+      <h3>⚙ Operating Systems</h3>
+      <p class="small"><b>Linux</b> (Ubuntu, Fedora, Debian; প্রায় সব supercomputer ও বেশিরভাগ server) · <b>Android</b> (Linux kernel-এর ওপর) · <b>FreeBSD</b> (firewall, server; macOS-এর কিছু অংশের শিকড়)</p>
+    </div>
+  </div>
+  <div class="call r"><b>Why it matters to YOU:</b> শেখার জন্য আসল কোড পড়া যায়, চাকরির বাজারে open-source দক্ষতা দামি, আর নিজের টুল নিজের মতো বানানোর স্বাধীনতা পাওয়া যায়।</div>
+</section>
+
+<!-- 19 CHALLENGES -->
+<section class="slide roomy" data-t="Week 9: Open Source-এর ৫ চ্যালেঞ্জ">
+  <div class="chip r">Week 9 · Lesson 1 §5</div>
+  <h2 class="t r">Open Source নিখুঁত নয়: ৫টা চ্যালেঞ্জ</h2>
+  <div class="grid3" style="flex:1">
+    <div class="card r2 r"><h3>📞 No support number</h3><p class="small">ফোন করার কোম্পানি নেই; forum, documentation বা paid third-party support-ই ভরসা।</p></div>
+    <div class="card r2 r"><h3>🧩 Complex setup</h3><p class="small">বেশি flexibility মানে বেশি জটিলতা; কাস্টম Linux server নতুনদের জন্য কঠিন।</p></div>
+    <div class="card a r"><h3>🍴 Forking</h3><p class="small">মতবিরোধে প্রজেক্ট দুই ভাগ। Oracle MySQL কেনার পর <b>MariaDB</b> fork; user বিভ্রান্ত।</p></div>
+    <div class="card a r"><h3>🔓 Security paradox</h3><p class="small">অনেক চোখ bug দ্রুত ধরে, কিন্তু দুর্বলতা প্রকাশ্য হয়ে যায়। উদাহরণ: OpenSSL-এর <b>Heartbleed</b>।</p></div>
+    <div class="card t r"><h3>💵 Sustainability</h3><p class="small">ফ্রি হলে টাকা আসবে কোথা থেকে? Donation, sponsorship, support/training। <b>Red Hat</b> লাইসেন্স না বেচে service বেচে কোটিপতি।</p></div>
+    <div class="card g r"><h3>✅ তবুও লাভ</h3><p class="small">Innovation · Transparency · Collaboration · Cost-effectiveness: Lesson 1-এর উপসংহারের চারটা শব্দ।</p></div>
+  </div>
+  <div class="call r"><b>Exam Tip:</b> "Advantages and challenges" প্রশ্নে দুই কলামের টেবিল বানাও: বাঁদিকে ৪টা সুবিধা, ডানদিকে ৫টা চ্যালেঞ্জ, প্রতিটায় একটা বাস্তব উদাহরণ।</div>
+</section>
+
+<!-- 20 OPEN VS PROPRIETARY -->
+<section class="slide" data-t="Past Q: Open vs Proprietary">
+  <div class="chip r">Spring 2024 · Q1(b) · 5 marks · CLO3</div>
+  <h2 class="t r">Open source নাকি proprietary: কোনটা বেশি reliable ও secure?</h2>
+  <div class="grid2" style="grid-template-columns:1.05fr 1fr">
+    <table class="tbl sm r l">
+      <thead><tr><th>দিক</th><th>Open source</th><th>Proprietary</th></tr></thead>
+      <tbody>
+        <tr><td><b>Source code</b></td><td>সবার জন্য খোলা</td><td>গোপন, শুধু vendor দেখে</td></tr>
+        <tr><td><b>Security review</b></td><td>হাজারো স্বাধীন reviewer</td><td>vendor-এর নিজস্ব টিম</td></tr>
+        <tr><td><b>Patch speed</b></td><td>কমিউনিটি সক্রিয় হলে খুব দ্রুত</td><td>vendor-এর সময়সূচি অনুযায়ী</td></tr>
+        <tr><td><b>Support</b></td><td>forum বা paid partner</td><td>অফিসিয়াল SLA, হেল্পলাইন</td></tr>
+        <tr><td><b>Cost</b></td><td>সাধারণত ফ্রি</td><td>লাইসেন্স ফি</td></tr>
+        <tr><td><b>Lock-in</b></td><td>নেই, fork করা যায়</td><td>vendor-এর ওপর নির্ভরশীল</td></tr>
+        <tr><td><b>Weak spot</b></td><td>দুর্বলতা প্রকাশ্য (Heartbleed)</td><td>"security by obscurity"</td></tr>
+      </tbody>
+    </table>
+    <div class="ans r rt">
+      <div class="lbl">Model answer (confirm a position)</div>
+      <p>Neither model is automatically more secure; security depends on <b>how actively the code is reviewed and patched</b>. On balance, I would argue that <b>well-maintained open-source software is more reliable and secure</b>:</p>
+      <ul class="tight">
+        <li>Many independent reviewers ("more eyes") find flaws faster, and fixes cannot be hidden.</li>
+        <li>Linux runs most servers and nearly every supercomputer, showing long-term reliability.</li>
+        <li>No vendor lock-in: if a vendor disappears, the code survives.</li>
+      </ul>
+      <p style="margin-top:4px">However, an abandoned open-source project can be <b>less</b> secure (Heartbleed in OpenSSL), so organisations should pick projects with an active community or paid support.</p>
+    </div>
+  </div>
+  <div class="call t r"><b>🎬 Extra video:</b> <a class="lk" href="https://www.youtube.com/watch?v=2q91vTvc7YE" target="_blank" rel="noopener">Open Source vs. Closed Source Software (LearnFree)</a>. Hub-এর Videos তাকেও যোগ করা আছে।</div>
+</section>
+
+<!-- 21 INTERNET CENSORSHIP -->
+<section class="slide roomy" data-t="Week 9: Internet Censorship কীভাবে কাজ করে">
+  <div class="chip r">Week 9 · Lesson 2 · Part 2</div>
+  <h2 class="t r">Internet Censorship: কেন হয়, কীভাবে হয়</h2>
+  <div class="call t r"><b>Definition:</b> Internet censorship is when a government, company or organisation controls or suppresses what can be accessed, published or viewed online.</div>
+  <div class="grid2" style="grid-template-columns:.8fr 1.2fr">
+    <div class="card a r l">
+      <h3>৪ কারণ</h3>
+      <ul class="tight">
+        <li><b>Political:</b> সমালোচনা ও আন্দোলন থামানো</li>
+        <li><b>Social / moral:</b> hate speech, pornography, সহিংসতা আটকানো</li>
+        <li><b>Economic:</b> প্রতিযোগী সার্ভিস আটকানো</li>
+        <li><b>Security:</b> সংকটে গুজব, উগ্রবাদ, cybercrime থামানো</li>
+      </ul>
+      <p class="small mu" style="margin-top:4px">Week 10 L2 যোগ করে: <b>copyright infringement</b> (pirated content সরানো)।</p>
+    </div>
+    <table class="tbl sm r rt">
+      <thead><tr><th>পদ্ধতি</th><th>সহজ উপমা</th></tr></thead>
+      <tbody>
+        <tr><td><b>IP / website blocking</b></td><td>ক্লাবের দারোয়ানের কাছে নিষিদ্ধ তালিকা</td></tr>
+        <tr><td><b>DNS filtering</b></td><td>ফোনবুক থেকে নম্বর কেটে দেওয়া</td></tr>
+        <tr><td><b>Keyword filtering</b></td><td>"নিষিদ্ধ" শব্দ থাকলে বই সরিয়ে ফেলা লাইব্রেরিয়ান</td></tr>
+        <tr><td><b>Content removal</b></td><td>ছাপার আগে খবর কেটে দেওয়া সম্পাদক</td></tr>
+        <tr><td><b>Throttling</b></td><td>রাস্তায় ইচ্ছে করে যানজট বানানো</td></tr>
+        <tr><td><b>Deep Packet Inspection</b> <span class="mu">(W10)</span></td><td>প্রতিটা চিঠি খুলে পড়া ডাকপিয়ন</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call r2 r"><b>বাস্তব উদাহরণ:</b> চীনের <b>Great Firewall</b> (Google, Facebook, YouTube বন্ধ) · জুয়া/প্রাপ্তবয়স্ক সাইট ব্লক · platform moderation · নির্বাচন বা আন্দোলনে পুরো <b>internet shutdown</b>।</div>
+</section>
+
+<!-- 22 OPEN SOURCE VS CENSORSHIP -->
+<section class="slide roomy" data-t="Week 9: Open Source বনাম Censorship">
+  <div class="chip r">Week 9 · Lesson 2 · Part 3</div>
+  <h2 class="t r">ইঁদুর-বিড়াল খেলা: open-source টুল বনাম censor</h2>
+  <div class="flow" style="flex:1">
+    <div class="node r2 r z"><b>🚧 Censor</b>সাইট ব্লক, DNS ফিল্টার, DPI</div>
+    <div class="arrow r">➜</div>
+    <div class="node t r z"><b>🔐 VPN</b>এনক্রিপ্টেড "টানেল"; মনে হয় তুমি অন্য দেশ থেকে ব্রাউজ করছো। অনেক VPN open-source অংশে তৈরি।</div>
+    <div class="arrow r">➜</div>
+    <div class="node g r z"><b>🧅 Tor Browser</b>open-source; স্বেচ্ছাসেবকদের অনেক সার্ভার ঘুরিয়ে ট্রাফিক পাঠায়, তাই anonymous।</div>
+    <div class="arrow r">➜</div>
+    <div class="node a r z"><b>🔁 আবার ব্লক</b>censor এবার VPN/Tor-ও ধরতে চায়; ডেভেলপাররা নতুন পথ খোঁজে।</div>
+  </div>
+  <div class="grid2">
+    <div class="card g r l"><h3>কারা ব্যবহার করে?</h3><p class="small">কঠোর censorship-এর দেশে সাংবাদিক, অ্যাক্টিভিস্ট ও সাধারণ নাগরিক ব্লক হওয়া তথ্য পড়তে আর নিরাপদে কথা বলতে।</p></div>
+    <div class="card r2 r rt"><h3>নৈতিক প্রশ্ন</h3><p class="small">একই টুল অপরাধীও ব্যবহার করতে পারে। আবার এই টুলই মানুষের <b>তথ্য জানার অধিকার</b> রক্ষা করে। এটাও dual-use।</p></div>
+  </div>
+  <div class="call r"><b>উপসংহারের লাইন:</b> <i>"Open source empowers users through transparency and collaboration, while censorship restricts access to knowledge; tools like Tor show how the two collide."</i></div>
+</section>
+
+<!-- ============ PART 3: WEEK 10 ============ -->
+<section class="slide title" data-t="পর্ব ৩: Week 10 · Censorship ও Data Protection">
+  <div class="kicker r">পর্ব ৩ · Week 10</div>
+  <h1 class="r">Censorship,<br><span>Data Protection ও Privacy</span></h1>
+  <p class="r mu" style="font-size:22px">সেন্সরশিপের ধরন, উদ্দেশ্য, কৌশল · Personal data · ৭ নীতি · Threats · Rights · ৫টি scenario</p>
+</section>
+
+<!-- 24 THREE TYPES -->
+<section class="slide roomy" data-t="Week 10: Censorship-এর ৩ প্রকার">
+  <div class="chip r">Week 10 · Lesson 1 · Fall 2025 Q2(a)</div>
+  <h2 class="t r">Censorship-এর ৩ প্রকার: কে চেপে ধরছে?</h2>
+  <div class="grid3" style="flex:1">
+    <div class="card r2 r d">
+      <h3>🏛 Government / State</h3>
+      <p class="small"><b>কে:</b> রাষ্ট্র। <b>লক্ষ্য:</b> রাজনৈতিক বয়ান নিয়ন্ত্রণ, ভিন্নমত দমন।</p>
+      <div class="call r2 small" style="margin-top:8px"><b>Xylandia:</b> আন্দোলনের সময় সরকার ISP-দের দিয়ে social media আর বিদেশি সংবাদ সাইট বন্ধ করায়। Anya লগইন করতে পারে না; "Connection Timed Out"।</div>
+    </div>
+    <div class="card a r d">
+      <h3>🏢 Corporate / Platform</h3>
+      <p class="small"><b>কে:</b> Facebook, YouTube, Google। <b>ভিত্তি:</b> community guidelines বা ব্যবসায়িক স্বার্থ। প্রায়ই বেআইনি নয়।</p>
+      <div class="call small" style="margin-top:8px"><b>ClipStream:</b> বড় বিজ্ঞাপনদাতার শ্রমিক-নির্যাতন নিয়ে ভিডিও "harmful commercial activities"-এর অজুহাতে মুছে দেওয়া হয়।</div>
+    </div>
+    <div class="card t r d">
+      <h3>🤐 Self-Censorship</h3>
+      <p class="small"><b>কে:</b> মানুষ নিজেই। <b>চালিকা:</b> আইনি, পেশাগত বা সামাজিক প্রতিক্রিয়ার <b>ভয়</b>।</p>
+      <div class="call t small" style="margin-top:8px"><b>সাংবাদিক:</b> দুর্নীতির প্রমাণ হাতে, কিন্তু সহকর্মীদের মামলা আর জেল দেখে প্রকাশই করেন না।</div>
+    </div>
+  </div>
+  <div class="call r"><b>Distinguish করার সূত্র:</b> <b>State</b> = আইনের ক্ষমতা দিয়ে · <b>Platform</b> = Terms of Service দিয়ে · <b>Self</b> = ভয় থেকে, কেউ সরাসরি না বললেও।</div>
+</section>
+
+<!-- 25 MOTIVATIONS + MECHANISMS -->
+<section class="slide" data-t="Week 10: উদ্দেশ্য ও কৌশল">
+  <div class="chip r">Week 10 · Lesson 1 · Fall 2025 Q2(b)</div>
+  <h2 class="t r">Censorship-এর উদ্দেশ্য (Motivation) ও কৌশল (Mechanism)</h2>
+  <div class="grid2" style="flex:1">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="card r2 r l"><h3 style="font-size:19px">1. Political control</h3><p class="small">বিরোধী মত চুপ করানো। <b>Veritas:</b> নির্বাচনের আগে বিরোধী দলের সাইট throttle; ক্ষমতাসীনদের সাইট দ্রুত।</p></div>
+      <div class="card a r l"><h3 style="font-size:19px">2. National security</h3><p class="small">সন্ত্রাস ও গুপ্তচরবৃত্তি ঠেকানো। হামলার পর encrypted app-এ <b>backdoor</b> বাধ্যতামূলক; অ্যাক্টিভিস্ট Ben-এর বৈধ আলাপও নজরে।</p></div>
+      <div class="card t r l"><h3 style="font-size:19px">3. Social / moral order</h3><p class="small">ঐতিহ্য বা ধর্মীয় মূল্যবোধ রক্ষা। <b>Culturia:</b> পারিবারিক মূল্যবোধ-বিরোধী বলে আন্তর্জাতিক সিনেমা নিষিদ্ধ।</p></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="card g r rt"><h3 style="font-size:19px">Mechanism A: Blocking &amp; filtering</h3><p class="small">ছাত্রী Maria ঐতিহাসিক ঘটনা খুঁজতে গিয়ে সীমিত ফল পায়; বিদেশি লাইব্রেরির URL-এ "Access Denied by Network Policy"।</p></div>
+      <div class="card b r rt"><h3 style="font-size:19px">Mechanism B: Content removal (takedown)</h3><p class="small">রেস্তোরাঁর নেতিবাচক রিভিউ লেখা ব্লগারের হোস্টিং কোম্পানিতে "defamation" নোটিস; মামলার ভয়ে পোস্ট সরাতে বলা হয়।</p></div>
+      <div class="call r2 r rt small"><b>Interconnection (Q2b-এর চাবি):</b> সরকার প্রায়ই <b>political</b> উদ্দেশ্যকে <b>national security</b> বা <b>public order</b>-এর পোশাক পরিয়ে দেয়, কারণ নিরাপত্তার যুক্তি জনগণ সহজে মেনে নেয় আর আদালতে টেকে।</div>
+    </div>
+  </div>
+</section>
+
+<!-- 26 CORE DILEMMA -->
+<section class="slide" data-t="Week 10: স্বাধীনতা বনাম নিরাপত্তা বনাম গোপনীয়তা">
+  <div class="chip r">Week 10 · Lesson 1 §4</div>
+  <h2 class="t r">মূল দ্বিধা: Freedom, Security ও Privacy-র ভারসাম্য</h2>
+  <div class="grid2" style="flex:1;align-items:center">
+    <div class="balance r z" style="--tilt:-8deg">
+      <div class="post"></div><div class="base"></div><div class="beam"></div><div class="pin"></div>
+      <div class="pan l"><div class="cup"><b style="box-shadow:none">Security</b><br>অপরাধ কমেছে</div></div>
+      <div class="pan rr"><div class="cup"><b style="box-shadow:none">Freedom + Privacy</b><br>সবার চলাফেরা ট্র্যাক</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card r rt">
+        <h3>Scenario: Facial-recognition শহর</h3>
+        <p class="small">শহরে ক্যামেরা বসানোর পর অপরাধ কমেছে। কিন্তু নির্দোষ সবার চলাফেরাও রেকর্ড হচ্ছে। মানুষ মিছিলে যেতে বা নির্দিষ্ট কারো সাথে দেখা করতে ভয় পাচ্ছে: একে বলে <b>chilling effect</b>।</p>
+      </div>
+      <div class="call t r rt small"><b>দুই framework:</b> Utilitarian হিসাব বলতে পারে অপরাধ কমায় লাভ বেশি। Rights-based ethics বলে, নির্দোষ নাগরিকের privacy ও মত প্রকাশের অধিকার শুধু "লাভ" দেখিয়ে কেড়ে নেওয়া যায় না।</div>
+      <div class="call r rt small"><b>উত্তরে ভারসাম্যের ৩ শর্ত:</b> আইনে স্পষ্ট ভিত্তি · দরকারের চেয়ে বেশি নয় (proportionate) · স্বাধীন তদারকি (court/oversight)।</div>
+    </div>
+  </div>
+</section>
+
+<!-- 27 PERSONAL DATA + PRINCIPLES -->
+<section class="slide" data-t="Week 10: Personal Data ও Data Protection-এর ৭ নীতি">
+  <div class="chip r">Week 10 · Lesson 1 &amp; 2</div>
+  <h2 class="t r">Personal data কী, আর সেটা রক্ষার ৭টা "সোনালি নিয়ম"</h2>
+  <div class="grid2" style="grid-template-columns:.85fr 1.15fr">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="card t r l">
+        <h3 style="font-size:19px">Data Protection vs Information Privacy</h3>
+        <p class="small"><b>Data protection</b> = তথ্য রক্ষার আইনি ও প্রযুক্তিগত ব্যবস্থা (সিস্টেম)।<br><b>Information privacy</b> = নিজের তথ্য কে, কীভাবে ব্যবহার করবে তা নিয়ন্ত্রণের <b>অধিকার</b>।</p>
+      </div>
+      <div class="card a r l">
+        <h3 style="font-size:19px">PII: ধাঁধার টুকরো</h3>
+        <p class="small"><b>Direct identifiers:</b> নাম, ইমেইল, ফোন, মুখের ছবি, NID<br><b>Indirect identifiers:</b> student ID, IP address, location, device ID, লেখার ধরন</p>
+        <p class="small mu" style="margin-top:4px">মোবাইল গেম: নাম + ইমেইল + লোকেশন মিলে পরিষ্কার "তুমি"।</p>
+      </div>
+    </div>
+    <table class="tbl sm r rt">
+      <thead><tr><th>নীতি</th><th>সহজ মানে</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. Consent</b> <span class="mu">(L2)</span></td><td>স্পষ্ট অনুমতি নিয়ে সংগ্রহ</td></tr>
+        <tr><td><b>2. Lawfulness, fairness, transparency</b></td><td>আইনসম্মত, আর জানাতে হবে কেন নিচ্ছো</td></tr>
+        <tr><td><b>3. Purpose limitation</b></td><td>যে কাজের জন্য নিয়েছো, শুধু সেটাতেই</td></tr>
+        <tr><td><b>4. Data minimisation</b></td><td>দরকারের বাইরে একটুও না</td></tr>
+        <tr><td><b>5. Accuracy</b></td><td>সঠিক ও হালনাগাদ রাখো</td></tr>
+        <tr><td><b>6. Storage limitation</b></td><td>দরকার ফুরালে মুছে ফেলো</td></tr>
+        <tr><td><b>7. Integrity &amp; confidentiality</b></td><td>হ্যাকার ও অননুমোদিত প্রবেশ থেকে নিরাপদ</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call r"><b>ক্লাব নিউজলেটার উদাহরণ:</b> আপডেট পাঠাতে ইমেইল নেওয়া (purpose limitation) → গ্র্যাজুয়েশনের পর মুছে ফেলা (storage limitation) → marketing কোম্পানির কাছে বেচা যাবে না (নতুন, অপ্রত্যাশিত উদ্দেশ্য)।</div>
+</section>
+
+<!-- 28 THREATS + RIGHTS -->
+<section class="slide" data-t="Week 10: Privacy Threats ও তোমার অধিকার">
+  <div class="chip r">Week 10 · Lesson 1 &amp; 2</div>
+  <h2 class="t r">Privacy-র ৫টি হুমকি, আর তোমার ৪টি অধিকার</h2>
+  <div class="grid5">
+    <div class="card r2 r d"><h3 style="font-size:17px">👁 Surveillance</h3><p class="tiny">লাইব্রেরির পিসি প্রতিটা সার্চ রেকর্ড করে, তোমার চিন্তার প্রোফাইল বানায়।</p></div>
+    <div class="card r2 r d"><h3 style="font-size:17px">💥 Data breach</h3><p class="tiny">অনলাইন দোকান হ্যাক; লাখো মানুষের নাম, পাসওয়ার্ড, কার্ড ফাঁস।</p></div>
+    <div class="card a r d"><h3 style="font-size:17px">🍪 Tracking / Profiling</h3><p class="tiny">"running shoes" খুঁজলে সব অ্যাপে একই জুতার বিজ্ঞাপন।</p></div>
+    <div class="card a r d"><h3 style="font-size:17px">🔓 Unauthorized access</h3><p class="tiny">hacking, phishing দিয়ে অ্যাকাউন্টে ঢোকা।</p></div>
+    <div class="card t r d"><h3 style="font-size:17px">🙈 Lack of awareness</h3><p class="tiny">না বুঝে বেশি তথ্য শেয়ার করা।</p></div>
+  </div>
+  <div class="flow">
+    <div class="node g r z"><b>Right to Access</b>কোম্পানির কাছে আমার কী ডাটা আছে, জানতে চাওয়া</div>
+    <div class="node g r z"><b>Right to Rectification</b>ভুল তথ্য ঠিক করানো</div>
+    <div class="node t r z"><b>Right to Erasure</b>"to be forgotten": মুছে ফেলতে বলা</div>
+    <div class="node t r z"><b>Right to Object</b>marketing-এর মতো ব্যবহারে আপত্তি</div>
+  </div>
+  <div class="grid2">
+    <div class="call r l small"><b>উদাহরণ:</b> বহু বছর আগের পুরোনো সোশ্যাল প্রোফাইল এখনও পাবলিক। Right to Erasure চাইলে কোম্পানি (GDPR-এর অধীনে) মুছতে আইনত বাধ্য।</div>
+    <div class="call r2 r rt small"><b>বাংলাদেশ বাস্তবতা (W11 L2):</b> নোট লেখার সময় এই অধিকারগুলো আইনে নিশ্চিত ছিল না। এখন Personal Data Protection Ordinance 2025 (গেজেট নভেম্বর ২০২৫) মানুষকেই নিজের ডাটার মালিক হিসেবে স্বীকৃতি দেয়।</div>
+  </div>
+</section>
+
+<!-- 29 FIVE SCENARIOS FLIP -->
+<section class="slide" data-t="Week 10: ৫ Scenario (flip)">
+  <div class="chip r">Week 10 · Lesson 2 · ট্যাপ করে উত্তর দেখো</div>
+  <h2 class="t r">Lesson 2-এর scenario: আলোচনার মূল পয়েন্ট</h2>
+  <div class="grid3" style="gap:12px">
+    <div class="flip r" onclick="this.classList.toggle('on')"><div class="in">
+      <div class="face"><span class="badge">S1 · ট্যাপ</span><h3>সরকার সমালোচক সংবাদ সাইট ব্লক করল</h3><p class="mu">Impact? Justification? Response?</p></div>
+      <div class="face bk"><p>Diverse তথ্য পাওয়া ও press freedom কমে। সরকার "national security" বলবে; প্রমাণ ও আদালতের অনুমোদন ছাড়া তা দুর্বল যুক্তি। নাগরিক VPN/Tor ব্যবহার করবে।</p></div>
+    </div></div>
+    <div class="flip r" onclick="this.classList.toggle('on')"><div class="in">
+      <div class="face"><span class="badge a">S2 · ট্যাপ</span><h3>Platform "hate speech" পোস্ট সরাল</h3><p class="mu">এটা কি সরকারি censorship?</p></div>
+      <div class="face bk"><p>না, এটা private moderation (ToS)। বৈধতা নির্ভর করে নিয়ম স্বচ্ছ, সবার ওপর সমানভাবে প্রয়োগ আর appeal-এর সুযোগ আছে কি না তার ওপর। স্থায়ী deplatforming গুরুতর।</p></div>
+    </div></div>
+    <div class="flip r" onclick="this.classList.toggle('on')"><div class="in">
+      <div class="face"><span class="badge t">S3 · ট্যাপ</span><h3>Social media breach: নাম, ফোন, জন্মতারিখ ফাঁস</h3><p class="mu">কোম্পানির দায়িত্ব?</p></div>
+      <div class="face bk"><p>User-এর ঝুঁকি: identity theft, phishing। কোম্পানির কাজ: দ্রুত জানানো, পাসওয়ার্ড রিসেট, তদন্ত। প্রতিরোধ: encryption, MFA, audit। আইন: GDPR/CCPA-তে জরিমানা।</p></div>
+    </div></div>
+    <div class="flip r" onclick="this.classList.toggle('on')"><div class="in">
+      <div class="face"><span class="badge g">S4 · ট্যাপ</span><h3>Hiking boots খোঁজার পর সব জায়গায় বিজ্ঞাপন</h3><p class="mu">Privacy লঙ্ঘন?</p></div>
+      <div class="face bk"><p>Cookie, browsing history, IP দিয়ে profiling। Informed consent না থাকলে লঙ্ঘন। ব্যবসার লাভ: প্রাসঙ্গিক বিজ্ঞাপন। User-এর হাতিয়ার: ad blocker, privacy setting।</p></div>
+    </div></div>
+    <div class="flip r" onclick="this.classList.toggle('on')"><div class="in">
+      <div class="face"><span class="badge b">S5 · ট্যাপ</span><h3>কোম্পানি ইমেইল, ব্রাউজিং, keystroke মনিটর করে</h3><p class="mu">জানিয়ে দিলেই কি ঠিক?</p></div>
+      <div class="face bk"><p>কোম্পানির ডিভাইসে নিরাপত্তার জন্য কিছু মনিটরিং বৈধ। কিন্তু keystroke লগিং অসমানুপাতিক। শুধু জানানো যথেষ্ট নয়: প্রয়োজনীয়তা, data minimisation আর সীমা লাগবে।</p></div>
+    </div></div>
+    <div class="card g r" style="display:flex;flex-direction:column;justify-content:center"><h3>Takeaway</h3><p class="small">Censorship = মত প্রকাশ বনাম সামাজিক উদ্বেগের ভারসাম্য। Data privacy = নিজের তথ্যের ওপর নিয়ন্ত্রণের মৌলিক অধিকার। তোমার কাজ: অধিকার নিয়ে কথা বলা, জেনে-বুঝে অনলাইন আচরণ, নিজের তথ্য রক্ষা।</p></div>
+  </div>
+</section>
+
+<!-- 30 WHEN IS CENSORSHIP VALID -->
+<section class="slide" data-t="Past Q: Censorship কখন বৈধ?">
+  <div class="chip r">Spring 2024 · Q1(c) · 3 marks</div>
+  <h2 class="t r">"Examine when censorship is valid for considering ethical issues"</h2>
+  <div class="flow">
+    <div class="node t r z"><b>1. Legality</b>স্পষ্ট, প্রকাশিত আইনের ভিত্তি</div>
+    <div class="arrow r">➜</div>
+    <div class="node a r z"><b>2. Legitimate aim</b>সহিংসতায় উসকানি, শিশু নির্যাতন, সন্ত্রাস ঠেকানো</div>
+    <div class="arrow r">➜</div>
+    <div class="node r2 r z"><b>3. Necessity &amp; proportionality</b>সবচেয়ে কম কড়া উপায়; পুরো সাইট নয়, শুধু সেই কনটেন্ট</div>
+    <div class="arrow r">➜</div>
+    <div class="node g r z"><b>4. Accountability</b>স্বচ্ছ, সময়সীমা, appeal, আদালতের তদারকি</div>
+  </div>
+  <div class="grid2" style="flex:1">
+    <div class="ans r l">
+      <div class="lbl">Model answer</div>
+      <p>Censorship is ethically valid only when it <b>prevents serious, concrete harm to others</b>, such as incitement to violence, terrorist propaganda, child-abuse material or a dangerous health hoax, and when it is <b>lawful, necessary, proportionate and open to review</b>. Under utilitarianism it is justified if it clearly prevents more harm than it causes; under rights-based ethics it must not remove a right merely because speech is critical or offensive.</p>
+    </div>
+    <div class="ans r rt">
+      <div class="lbl">When it is NOT valid</div>
+      <p>Blocking content because it <b>criticises the government</b>, shutting the whole internet during protests, or removing posts with <b>no transparent reason or appeal</b> is not ethically valid. These measures silence citizens, cause self-censorship and hide information the public needs.</p>
+      <p style="margin-top:6px"><i>Example:</i> Removing a post that calls for an attack on a minority community is valid; blocking a news site for reporting corruption is not.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 4: WEEK 11 ============ -->
+<section class="slide title" data-t="পর্ব ৪: Week 11 · Privacy থেকে বিচার">
+  <div class="kicker r">পর্ব ৪ · Week 11</div>
+  <h1 class="r">Privacy, Identity Theft,<br><span>CII ও তদন্ত-বিচার</span></h1>
+  <p class="r mu" style="font-size:22px">Lesson 1: পাঁচটি টপিক, পাঁচটি scenario · Lesson 2: বাংলাদেশে censorship ও আইনের মানচিত্র</p>
+</section>
+
+<!-- 32 PRIVACY TYPES -->
+<section class="slide roomy" data-t="Week 11: Privacy-র ৪ প্রকার">
+  <div class="chip r">Week 11 · Lesson 1 §1</div>
+  <h2 class="t r">Privacy: নিজের তথ্য কে দেখবে, সেটা ঠিক করার অধিকার</h2>
+  <div class="call t r"><b>Definition:</b> Privacy is an individual's right to control their personal information (name, address, phone, NID, financial and health data) and to decide who can access or use it.</div>
+  <div class="grid4">
+    <div class="card t r d"><h3 style="font-size:19px">📇 Information</h3><p class="small">NID, ফোন নম্বর, মেডিক্যাল রেকর্ডের সুরক্ষা।</p></div>
+    <div class="card a r d"><h3 style="font-size:19px">🧍 Bodily</h3><p class="small">অনাকাঙ্ক্ষিত শারীরিক পরীক্ষা বা স্পর্শ থেকে সুরক্ষা।</p></div>
+    <div class="card g r d"><h3 style="font-size:19px">✉ Communication</h3><p class="small">ইমেইল, মেসেজ, ফোনকল গোপন রাখা।</p></div>
+    <div class="card r2 r d"><h3 style="font-size:19px">🏠 Territorial</h3><p class="small">বাসা বা অফিসে অনধিকার প্রবেশ থেকে সুরক্ষা।</p></div>
+  </div>
+  <div class="grid2" style="flex:1">
+    <div class="card r l"><h3>Scenario: Nusrat ও beauty app</h3><p class="small">ফ্রি beauty app ছবি, ইমেইল আর পছন্দ-অপছন্দ নিল। পরে Nusrat দেখে তার মুখ অনুমতি ছাড়া অনলাইন বিজ্ঞাপনে। এটা <b>information privacy</b> লঙ্ঘন, কারণ ছবি শেয়ার করার <b>consent</b> নেওয়া হয়নি (purpose limitation-ও ভেঙেছে)।</p></div>
+    <div class="card g r rt"><h3>বাংলাদেশের আইন</h3><p class="small">নোট অনুযায়ী: <b>ICT Act 2006 s.63</b> (গোপনীয়তা ফাঁসের শাস্তি) ও <b>DSA 2018</b>। DSA-র <b>s.26</b> অনুমতি ছাড়া পরিচয়-তথ্য সংগ্রহ ও ব্যবহারকে অপরাধ বলে।</p></div>
+  </div>
+</section>
+
+<!-- 33 IDENTITY THEFT -->
+<section class="slide" data-t="Week 11: Identity Theft ও প্রতিরোধ">
+  <div class="chip r">Week 11 · Lesson 1 §2 · Spring 2024 Q2(c)</div>
+  <h2 class="t r">Identity Theft: চার ধরন, আর ঠেকানোর ধাপ</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1fr;flex:1">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="call t r l small"><b>Definition:</b> Identity theft occurs when someone steals another person's personal information (NID, bank details, phone number, OTP) and uses it to commit fraud or other crimes.</div>
+      <div class="grid2" style="gap:8px">
+        <div class="card r2 r l"><h3 style="font-size:17px">💳 Financial</h3><p class="tiny">অন্যের তথ্যে ব্যাংক বা কার্ড ব্যবহার</p></div>
+        <div class="card a r l"><h3 style="font-size:17px">🚔 Criminal</h3><p class="tiny">অন্যের নামে অপরাধ করা</p></div>
+        <div class="card t r l"><h3 style="font-size:17px">🏥 Medical</h3><p class="tiny">অন্যের পরিচয়ে চিকিৎসা নেওয়া</p></div>
+        <div class="card g r l"><h3 style="font-size:17px">👤 Social media</h3><p class="tiny">ভুয়া প্রোফাইলে ছদ্মবেশ</p></div>
+      </div>
+      <div class="card r l"><h3 style="font-size:18px">Scenario: Rahim</h3><p class="small">"ব্যাংক থেকে বলছি, OTP-টা দিন।" কয়েক মিনিটে সব সঞ্চয় উধাও: <b>financial identity theft</b>।</p></div>
+    </div>
+    <div class="ans r rt">
+      <div class="lbl">Model answer · steps to prevent identity theft</div>
+      <ol style="padding-left:20px">
+        <li><b>Never share OTP, PIN or password</b>; banks and MFS providers never ask for them.</li>
+        <li><b>Use strong, unique passwords</b> with 2FA on email, bank and social accounts.</li>
+        <li><b>Do not post NID, passport or card photos</b> online; mask numbers when sharing.</li>
+        <li><b>Verify links and callers</b> before acting; check the domain, call the official number back.</li>
+        <li><b>Log out of public computers</b> and avoid banking on public Wi-Fi.</li>
+        <li><b>Monitor statements and SIM registrations</b> regularly to spot misuse early.</li>
+        <li><b>Report immediately</b> to the bank, the platform and the police cyber unit.</li>
+      </ol>
+      <p class="small" style="margin-top:4px"><b>Law:</b> DSA 2018 s.24 (identity fraud or personation) and s.26 (unauthorised use of identity information). The course note also cites ICT Act 2006 ss.66 and 68.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 34 DATA PROTECTION MECHANISMS + CII -->
+<section class="slide" data-t="Week 11: Data Protection Mechanism ও CII">
+  <div class="chip r">Week 11 · Lesson 1 §3–4</div>
+  <h2 class="t r">Data protection-এর ৫ যন্ত্র, আর Critical Information Infrastructure</h2>
+  <div class="grid2" style="flex:1">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="flow" style="gap:6px">
+        <div class="node t r z"><b>🔐</b>Encryption</div>
+        <div class="node t r z"><b>🪪</b>AuthN &amp; AuthZ</div>
+        <div class="node a r z"><b>🧱</b>Firewall &amp; antivirus</div>
+        <div class="node a r z"><b>🚪</b>Access control</div>
+        <div class="node g r z"><b>💾</b>Backup</div>
+      </div>
+      <div class="card g r l"><h3 style="font-size:19px">উদাহরণ: DIU result portal</h3><p class="small">লগইন পাসওয়ার্ড, CAPTCHA আর two-factor authentication, তাই শুধু ছাত্র নিজেই নিজের রেজাল্ট দেখে।</p></div>
+      <div class="call r l small"><b>নোটে:</b> "proposed Personal Data Protection Act 2023"। <b>হালনাগাদ:</b> ২০২৫ সালে Personal Data Protection Ordinance জারি হয়েছে।</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="call r2 r rt small"><b>CII definition:</b> Computer systems or assets so essential to national security, the economy, public health or safety that compromising them causes national-level damage.</div>
+      <div class="grid2" style="gap:6px">
+        <div class="pill r rt">🪪 NID server</div><div class="pill r rt">🏦 Bangladesh Bank systems</div>
+        <div class="pill r rt">✈ Air traffic control</div><div class="pill r rt">⚡ National power grid</div>
+        <div class="pill r rt">🚨 Emergency service 999</div><div class="pill r rt">📡 Telecom backbone</div>
+      </div>
+      <div class="card r2 r rt"><h3 style="font-size:19px">Scenario: গ্রিডে হামলা</h3><p class="small">হ্যাকার পাওয়ার গ্রিডে ঢুকে বড় শহর অন্ধকার করে দিল। হাসপাতাল, যানবাহন, ব্যাংকিং থেমে গেল: CII attack।</p></div>
+      <div class="call g r rt small"><b>আইন:</b> DSA 2018 <b>s.15</b> সরকারকে যেকোনো সিস্টেম CII ঘোষণার ক্ষমতা দেয় (২০২২-এ ২৯টি প্রতিষ্ঠান ঘোষিত)। <b>s.17</b>: CII-তে অবৈধ প্রবেশে ৭ বছর, ক্ষতি করলে ১৪ বছর পর্যন্ত।</div>
+    </div>
+  </div>
+</section>
+
+<!-- 35 INVESTIGATION & TRIAL -->
+<section class="slide" data-t="Week 11: তদন্ত ও বিচার">
+  <div class="chip r">Week 11 · Lesson 1 §5</div>
+  <h2 class="t r">Investigation of Offence and Trial: অভিযোগ থেকে শাস্তি</h2>
+  <div class="flow">
+    <div class="node t r z"><b>1. Complaint</b>ভুক্তভোগী পুলিশ বা cyber unit-এ রিপোর্ট</div>
+    <div class="arrow r">➜</div>
+    <div class="node a r z"><b>2. Digital forensics</b>chat log, ইমেইল, IP address সংগ্রহ</div>
+    <div class="arrow r">➜</div>
+    <div class="node r2 r z"><b>3. Identify &amp; arrest</b>প্রমাণ দিয়ে সন্দেহভাজন শনাক্ত</div>
+    <div class="arrow r">➜</div>
+    <div class="node b r z"><b>4. Cyber Tribunal</b>বিশেষ আদালতে বিচার</div>
+    <div class="arrow r">➜</div>
+    <div class="node g r z"><b>5. Judgment</b>জরিমানা বা কারাদণ্ড</div>
+  </div>
+  <div class="grid2" style="flex:1">
+    <div class="card r l">
+      <h3>Scenario: Sadia-র Facebook</h3>
+      <p class="small">Sadia-র অ্যাকাউন্ট হ্যাক করে ভুয়া পোস্ট। সে পুলিশে যায় → <b>CID cyber unit</b> IP ট্রেস করে একটা লোকাল সাইবার ক্যাফেতে পৌঁছায় → আসামি গ্রেপ্তার → <b>Cyber Tribunal</b>-এ বিচার → জরিমানা ও জেল।</p>
+      <p class="small" style="margin-top:6px"><b>জড়িত সংস্থা:</b> Bangladesh Police Cyber Crime Unit · Digital Security Agency · Cyber Tribunal (নোটে: ঢাকা, চট্টগ্রাম, রাজশাহী)</p>
+    </div>
+    <div class="card t r rt">
+      <h3>DSA 2018-এর সঙ্গে মিলিয়ে নাও</h3>
+      <ul class="tight">
+        <li><b>s.40:</b> তদন্ত ৬০ দিনে; ১৫ দিন বাড়ানো যায়, তারপর Tribunal-এর অনুমতিতে আরও ৩০ দিন।</li>
+        <li><b>s.42 / s.43:</b> warrant নিয়ে বা warrant ছাড়া তল্লাশি, জব্দ, গ্রেপ্তার।</li>
+        <li><b>s.58:</b> digital প্রমাণ আদালতে গ্রহণযোগ্য।</li>
+      </ul>
+      <p class="tiny mu" style="margin-top:6px">Key Sections হ্যান্ডআউট এগুলোকে s.48–50 বলেছে, যা Act-এর অফিসিয়াল ইংরেজি টেক্সটের সাথে মেলে না। পরের স্লাইড দেখো।</p>
+    </div>
+  </div>
+  <div class="call g r"><b>ছাত্রদের জন্য:</b> OTP, পাসওয়ার্ড, NID-এর ছবি কখনো শেয়ার নয় · শক্ত পাসওয়ার্ড · সন্দেহজনক লিংকে ক্লিক নয় · পাবলিক পিসিতে লগআউট · রিপোর্ট: <a class="lk" href="https://www.cybercrime.gov.bd" target="_blank" rel="noopener">cybercrime.gov.bd</a></div>
+</section>
+
+<!-- 36 BD LEGAL LANDSCAPE -->
+<section class="slide" data-t="Week 11 L2: বাংলাদেশে Censorship ও আইন">
+  <div class="chip r">Week 11 · Lesson 2 · 🇧🇩</div>
+  <h2 class="t r">বাংলাদেশে censorship ও data protection-এর আইনি মানচিত্র</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1.1fr">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="card r2 r l"><h3 style="font-size:19px">State</h3><p class="small">২০১৫-তে রাজনৈতিক উত্তেজনায় BTRC Facebook, WhatsApp, Viber বন্ধ করে; ২০২২-এ সমালোচনামূলক কয়েকটি নিউজ সাইট ব্লক। ভিত্তি: DSA ss.25–32, ICT Act s.57 (বাতিল)।</p></div>
+      <div class="card a r l"><h3 style="font-size:19px">Platform</h3><p class="small">mass reporting বা রাষ্ট্রীয় অভিযোগে Facebook পোস্ট সরায়; DSA <b>s.8</b>-এ স্থানীয় takedown অনুরোধ মানতে হয়।</p></div>
+      <div class="card t r l"><h3 style="font-size:19px">Self</h3><p class="small">সাংবাদিক, ব্লগার, শিক্ষক দুর্নীতি ও ধর্মের মতো বিষয় এড়িয়ে চলেন; ছাত্ররা Facebook-এ রাজনৈতিক বিতর্ক এড়ায়। ফল: গণতান্ত্রিক অংশগ্রহণ কমে।</p></div>
+      <div class="call g r l tiny"><b>সুপারিশ (নোট):</b> সরকার: নাগরিক-কেন্দ্রিক Data Protection Act, censorship-এ বিচারিক তদারকি, DSA সংস্কার · নাগরিক: VPN, encrypted email, Brave, RTI request · শিক্ষার্থী: digital rights শিক্ষা।</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <table class="tbl sm r rt">
+        <thead><tr><th>আইন</th><th>কী নিয়ে</th><th>সীমাবদ্ধতা</th></tr></thead>
+        <tbody>
+          <tr><td><b>ICT Act 2006</b></td><td>cybercrime, hacking, ডাটার অপব্যবহার</td><td>s.57-এর অপব্যবহার (বাতিল)</td></tr>
+          <tr><td><b>DSA 2018</b></td><td>digital অপরাধ, নজরদারি</td><td>নাগরিকের ডাটা-অধিকার নেই</td></tr>
+          <tr><td><b>RTI Act 2009</b></td><td>সরকারি তথ্য চাওয়ার অধিকার</td><td>ব্যক্তিগত ডাটা কভার করে না</td></tr>
+          <tr><td><b>Telecom Act 2001</b></td><td>যোগাযোগে সরকারের প্রবেশ</td><td>user-এর সম্মতি লাগে না</td></tr>
+          <tr><td><b>Data Protection</b></td><td>নোটে: প্রস্তাবিত</td><td>এখন: PDPO 2025 জারি</td></tr>
+        </tbody>
+      </table>
+      <table class="tbl sm r rt">
+        <thead><tr><th>নীতি</th><th>GDPR (EU)</th><th>বাংলাদেশ (নোট অনুযায়ী)</th></tr></thead>
+        <tbody>
+          <tr><td>Informed consent</td><td class="c yy">✓</td><td class="c nn">খুব কম</td></tr>
+          <tr><td>Right to be forgotten</td><td class="c yy">✓</td><td class="c nn">✗</td></tr>
+          <tr><td>Data minimisation</td><td class="c yy">✓</td><td class="c nn">বাধ্যবাধকতা নেই</td></tr>
+          <tr><td>Independent oversight</td><td class="c yy">✓ DPA</td><td class="c nn">নেই</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ PART 5: DSA 2018 ============ -->
+<section class="slide title" data-t="পর্ব ৫: Digital Security Act 2018">
+  <div class="kicker r">পর্ব ৫ · Law</div>
+  <h1 class="r">Digital Security Act<br><span>2018</span></h1>
+  <p class="r mu" style="font-size:22px">মূল section · শাস্তি · section নম্বরের গরমিল · আইনের এখনকার অবস্থা · whistleblower কেস</p>
+</section>
+
+<!-- 38 DSA KEY SECTIONS -->
+<section class="slide" data-t="DSA 2018: মূল Section">
+  <div class="chip r">Key Sections হ্যান্ডআউট · Spring 2024 Q2(b)</div>
+  <h2 class="t r">DSA 2018-এর যে section-গুলো প্রশ্নে আসে</h2>
+  <table class="tbl sm r" style="font-size:15px">
+    <thead><tr><th>Sec.</th><th>বিষয়</th><th>সর্বোচ্চ শাস্তি (১ম বার)</th><th>পুনরায়</th></tr></thead>
+    <tbody>
+      <tr><td><b>8</b></td><td>DG-এর অনুরোধে BTRC তথ্য <b>remove/block</b> করে</td><td colspan="2">শাস্তি নয়, ক্ষমতা</td></tr>
+      <tr><td><b>17 / 18</b></td><td>CII-তে (s.17) বা কম্পিউটারে (s.18) <b>অবৈধ প্রবেশ</b>; সীমা ছাড়ানো</td><td>s.17 (CII): ৭ বছর (ক্ষতি: ১৪ বছর / ১ কোটি)<br><span class="mu">s.18: ৬ মাস (অপরাধের উদ্দেশ্যে ৩ বছর / ১০ লাখ)</span></td><td>CII: যাবজ্জীবন / ৫ কোটি<br><span class="mu">s.18: সর্বোচ্চ ৫ বছর</span></td></tr>
+      <tr><td><b>21</b></td><td>মুক্তিযুদ্ধ, জাতির পিতা, জাতীয় সংগীত বা পতাকা নিয়ে প্রোপাগান্ডা</td><td>১০ বছর / ১ কোটি</td><td>যাবজ্জীবন / ৩ কোটি</td></tr>
+      <tr><td><b>25</b></td><td><b>আক্রমণাত্মক, মিথ্যা বা ভীতিকর</b> তথ্য; রাষ্ট্রের ভাবমূর্তি ক্ষুণ্ণ</td><td>হ্যান্ডআউট: ৫ বছর / ১০ লাখ<br><span class="mu">অফিসিয়াল: ৩ বছর / ৩ লাখ</span></td><td>১০ বছর / ২০ লাখ<br><span class="mu">অফিসিয়াল: ৫ বছর / ১০ লাখ</span></td></tr>
+      <tr><td><b>28</b></td><td>ধর্মীয় মূল্যবোধ বা অনুভূতিতে আঘাত</td><td>৫ বছর / ১০ লাখ</td><td>১০ বছর / ২০ লাখ</td></tr>
+      <tr><td><b>29</b></td><td>মানহানি (Penal Code s.499 অনুযায়ী)</td><td>৩ বছর / ৫ লাখ</td><td>৫ বছর / ১০ লাখ</td></tr>
+      <tr><td><b>31</b></td><td><b>আইনশৃঙ্খলার অবনতি:</b> সম্প্রদায়ে শত্রুতা, অস্থিরতা</td><td>৭ বছর / ৫ লাখ</td><td>১০ বছর / ১০ লাখ</td></tr>
+      <tr><td><b>32</b></td><td>Official Secrets Act 1923 ভাঙা (digital মাধ্যমে)</td><td>১৪ বছর / ২৫ লাখ</td><td>যাবজ্জীবন / ১ কোটি</td></tr>
+      <tr><td><b>43</b></td><td>পুলিশের <b>warrant ছাড়া</b> তল্লাশি, জব্দ ও গ্রেপ্তার (যুক্তিসংগত কারণে)</td><td colspan="2">ক্ষমতা; কারণ লিখে রাখতে হয়, Tribunal-এ রিপোর্ট</td></tr>
+    </tbody>
+  </table>
+  <div class="call r tiny"><b>Model opening:</b> <i>"The Digital Security Act 2018 (Act No. 46 of 2018) aims to ensure digital security and to prevent and try offences committed through digital devices. Key provisions: blocking of content (s.8), protection of Critical Information Infrastructure (ss.15–17), false or offensive publication (s.25), harm to law and order (s.31) and warrantless search and arrest (s.43)."</i></div>
+</section>
+
+<!-- 39 SECTION NUMBER WARNING + TIMELINE -->
+<section class="slide" data-t="DSA: Section নম্বরের গরমিল ও আইনের ইতিহাস">
+  <div class="chip r">সতর্কতা · পড়ে নাও</div>
+  <h2 class="t r">হ্যান্ডআউটের section নম্বর বনাম অফিসিয়াল টেক্সট</h2>
+  <div class="grid2" style="grid-template-columns:1.1fr .9fr">
+    <table class="tbl sm r l">
+      <thead><tr><th>বিষয়</th><th>হ্যান্ডআউট / নমুনা উত্তর</th><th>অফিসিয়াল ইংরেজি টেক্সট</th></tr></thead>
+      <tbody>
+        <tr><td>CII ঘোষণা</td><td>s.56 (নমুনা উত্তরে s.21-ও)</td><td><b>s.15</b></td></tr>
+        <tr><td>CII-র ক্ষতির শাস্তি</td><td>s.57</td><td><b>s.17</b></td></tr>
+        <tr><td>সাধারণ অবৈধ প্রবেশ</td><td>s.17</td><td><b>s.18</b></td></tr>
+        <tr><td>তদন্তের সময়সীমা</td><td>s.48 (৯০ + ৩০ দিন)</td><td><b>s.40</b> (৬০ + ১৫ + ৩০)</td></tr>
+        <tr><td>Digital প্রমাণ</td><td>s.50</td><td><b>s.58</b></td></tr>
+        <tr><td>Agency</td><td>s.61–63</td><td><b>s.5</b> থেকে শুরু</td></tr>
+        <tr><td>s.25-এর শাস্তি</td><td>৫ বছর / ১০ লাখ</td><td><b>৩ বছর / ৩ লাখ</b></td></tr>
+      </tbody>
+    </table>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="call r2 r rt small"><b>পরীক্ষায় কী করবে?</b> প্রশ্নে যে section নম্বর দেওয়া থাকে (যেমন "Sections 25 and 31", "Section 43"), সেটাই লেখো। এই নম্বরগুলো দুই টেক্সটেই এক। যেখানে নিজে নম্বর বসাতে হবে, সেখানে আগে <b>বিষয়বস্তু</b> লেখো, তারপর নম্বর।</div>
+      <div class="call t r rt small"><b>নিরাপদ বাক্য:</b> <i>"Under the DSA 2018 provision on Critical Information Infrastructure (s.15 of the official text) …"</i>। বিষয় সঠিক থাকলে নম্বরের গরমিলে নম্বর কাটা কঠিন।</div>
+      <p class="src r rt">অফিসিয়াল টেক্সট: <a href="https://cirt.gov.bd/wp-content/uploads/2020/02/Digital-Security-Act-2020.pdf" target="_blank" rel="noopener">BGD e-GOV CIRT, Authentic English Text (S.R.O. 310, 2019)</a></p>
+    </div>
+  </div>
+  <div class="tl r">
+    <div class="ev"><b>2006</b>ICT Act (s.57 বিতর্ক)</div>
+    <div class="ev"><b>2018</b>Digital Security Act</div>
+    <div class="ev"><b>2023</b>Cyber Security Act</div>
+    <div class="ev"><b>May 2025</b>Cyber Security Ordinance; ৯টি বিতর্কিত ধারা বাদ</div>
+    <div class="ev now"><b>2026</b>সংসদে Cyber Security Act 2026; জুনে সংশোধনী</div>
+  </div>
+</section>
+
+<!-- 40 WHISTLEBLOWER SAMPLE -->
+<section class="slide" data-t="DSA নমুনা কেস: Whistleblower ইঞ্জিনিয়ার">
+  <div class="chip r">Sample Q&amp;A হ্যান্ডআউট</div>
+  <h2 class="t r">সরকারি পোর্টালের দুর্বলতা GitHub-এ প্রকাশ: অপরাধ নাকি whistleblowing?</h2>
+  <div class="call r small"><b>কেস:</b> subcontract-এ কাজ করা ইঞ্জিনিয়ার রুটিন মেইনটেন্যান্সের সময় দুর্বল authentication আর এনক্রিপ্ট না করা নাগরিক-ডাটা পান। কাউকে না জানিয়ে ডাটা কপি করে স্ক্রিনশট, DB structure আর আংশিক মাস্ক করা রেকর্ডসহ রিপোর্ট নিজের সাইট ও GitHub-এ প্রকাশ করেন। সরকার DSA-তে মামলা করে; তিনি বলেন, "public interest"।</div>
+  <div class="grid2" style="flex:1">
+    <div class="ans r l">
+      <div class="lbl">Q1 · s.17/18 liability</div>
+      <p class="small">Access was authorised only for maintenance. Copying data and publishing internal structures <b>exceeds authorised access</b>; no damage or malice is needed. Collecting, storing and publishing the data adds further liability. <b>Prima facie liable.</b></p>
+      <div class="lbl" style="margin-top:6px">Q2 · CII</div>
+      <p class="small">A portal holding citizen data that supports public services can be gazetted as CII. If it is, exposing it attracts the <b>aggravated CII penalty</b> (up to 14 years or Tk 1 crore), whatever the intent.</p>
+    </div>
+    <div class="ans r rt">
+      <div class="lbl">Q3 · whistleblower safeguard?</div>
+      <p class="small">The DSA has <b>no public-interest or good-faith defence</b>; motive only mitigates the sentence. This chills security research. <b>Extra point:</b> Bangladesh's Public Interest Information Disclosure (Provide Protection) Act 2011 protects disclosures made to a <b>competent authority</b>, so reporting to the contracting agency first would have been both ethical and safer.</p>
+      <div class="lbl" style="margin-top:6px">Q4 · proportionality of s.43 powers</div>
+      <p class="small">Lawful on paper, but seizing every device and arresting at once is <b>disproportionate</b> for a non-malicious researcher with no sabotage or gain.</p>
+    </div>
+  </div>
+  <div class="call t r small"><b>Ethics angle:</b> ACM/IEEE Principle 1 (Public) supports disclosure, but Principle 2 (Client &amp; Employer) and responsible-disclosure norms require <b>reporting privately first</b> and never publishing real records.</div>
+</section>
+
+<!-- ============ PART 6: PAST QUESTIONS ============ -->
+<section class="slide title" data-t="পর্ব ৬: Fall 2025 ও Spring 2024 সমাধান">
+  <div class="kicker r">পর্ব ৬ · Past Finals</div>
+  <h1 class="r">আগের ফাইনালের<br><span>Model Answer</span></h1>
+  <p class="r mu" style="font-size:22px">Fall 2025 (FF, KMH) · Spring 2024 (SCS, DAKM) · উত্তর ইংরেজিতে, খাতায় লেখার মতো</p>
+</section>
+
+<!-- 42 FALL25 Q1 -->
+<section class="slide" data-t="Fall 2025 Q1: অফিসে নজরদারি">
+  <div class="chip r">Fall 2025 · Q1 · CLO1 · Level 2</div>
+  <h2 class="t r">Q1: ডাটা-চালিত অফিসে monitoring, privacy ও well-being</h2>
+  <div class="call r tiny"><b>কেস:</b> জুনিয়র IT কর্মী দেখেন, নিরাপত্তার নামে সংগ্রহ করা access log, যোগাযোগ রেকর্ড আর usage pattern ম্যানেজমেন্ট উৎপাদনশীলতা ও আচরণ মাপতে ব্যবহার করছে, কর্মীদের না জানিয়েই। অফিসের পরেও সারাক্ষণ online থাকার চাপ।</div>
+  <div class="grid3" style="flex:1">
+    <div class="ans r">
+      <div class="lbl">(a) Role of technical &amp; professional ethics <span class="marks">6</span></div>
+      <p class="small"><b>Technical ethics</b> governs how the system is built: privacy by design, collecting only needed data, role-based access to logs, encryption and retention limits.</p>
+      <p class="small"><b>Professional ethics</b> governs how it is used: honesty and transparency with staff (ACM 1.3), respect for privacy (ACM 1.6), and putting the public and colleagues before convenience (IEEE Principles 1 and 7).</p>
+      <p class="small"><i>Here:</i> security logs were quietly reused to judge productivity, a failure of both.</p>
+    </div>
+    <div class="ans r">
+      <div class="lbl">(b) Privacy &amp; surveillance concerns <span class="marks">5</span></div>
+      <ul class="tight">
+        <li class="small"><b>Function creep:</b> data collected for security is reused for appraisal, breaking purpose limitation.</li>
+        <li class="small"><b>No transparency or consent:</b> employees were not told.</li>
+        <li class="small"><b>Profiling:</b> communication records reveal relationships and habits.</li>
+        <li class="small"><b>Power imbalance and chilling effect:</b> staff self-censor.</li>
+        <li class="small"><b>Breach risk:</b> a larger data store is a larger target.</li>
+      </ul>
+    </div>
+    <div class="ans r">
+      <div class="lbl">(c) Connectivity, well-being &amp; trust <span class="marks">4</span></div>
+      <ul class="tight">
+        <li class="small">An "always-on" expectation blurs work–life balance, causing <b>stress, anxiety and burnout</b>.</li>
+        <li class="small">Constant monitoring signals distrust, so <b>trust in technology and management falls</b>.</li>
+        <li class="small">Fear of being judged by metrics pushes people to <b>game numbers</b> rather than make sound decisions.</li>
+        <li class="small"><b>Remedy:</b> clear monitoring policy, a right to disconnect, aggregated rather than individual metrics.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 43 FALL25 Q2 -->
+<section class="slide" data-t="Fall 2025 Q2: আন্দোলনে Censorship">
+  <div class="chip r">Fall 2025 · Q2 · CLO3 · Level 4</div>
+  <h2 class="t r">Q2: আন্দোলনের সময় shutdown, ভিডিও মুছে ফেলা, ভয়ে নীরবতা</h2>
+  <div class="call r tiny"><b>কেস:</b> "technical maintenance"-এর নামে কয়েক দিন social media ও স্বাধীন নিউজ সাইট বন্ধ। মানুষ অনলাইন মনিটরিং টের পায়; গ্রেপ্তারের খবরে ব্লগার, সাংবাদিক, ছাত্ররা পোস্ট মুছে ফেলে। ভিডিও প্ল্যাটফর্ম আন্দোলনের ভিডিও সরায় "community guidelines" বলে, অথচ সরকারপন্থী একই রকম কনটেন্ট থেকে যায়।</div>
+  <div class="grid3" style="flex:1">
+    <div class="ans r">
+      <div class="lbl">(a) Forms of censorship <span class="marks">6</span></div>
+      <p class="small"><b>State:</b> blocking platforms and news sites under a vague "maintenance" label, with no timeline. Direct, legal-power based, affects everyone.</p>
+      <p class="small"><b>Platform:</b> removing protest videos under community guidelines while leaving pro-government content; <b>inconsistent enforcement</b> suggests outside pressure.</p>
+      <p class="small"><b>Self:</b> bloggers and students deleting posts after arrests; nobody ordered it, <b>fear</b> did.</p>
+    </div>
+    <div class="ans r">
+      <div class="lbl">(b) Political control ↔ national security <span class="marks">5</span></div>
+      <p class="small">The real aim appears <b>political</b>: weakening the protest and controlling the narrative. It is framed as <b>security and public order</b>, a framing that is easier to defend. The two reinforce each other: the security label legitimises the block, the block suppresses dissent, and the resulting silence is presented as "stability". Monitoring adds a surveillance layer that turns state censorship into self-censorship.</p>
+    </div>
+    <div class="ans r">
+      <div class="lbl">(c) Cause → effect on privacy &amp; access <span class="marks">4</span></div>
+      <ul class="tight">
+        <li class="small">Shutdown → no news or communication → rumours spread, emergencies go unreported.</li>
+        <li class="small">Monitoring → fear → deleted posts → less public debate.</li>
+        <li class="small">Video removal → evidence of events lost → no accountability.</li>
+        <li class="small">Users turn to unknown VPNs → their own data is exposed to new risks.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 44 FALL25 Q3 -->
+<section class="slide" data-t="Fall 2025 Q3: Facebook পোস্ট ও DSA">
+  <div class="chip r">Fall 2025 · Q3 · CLO4 · Level 5</div>
+  <h2 class="t r">Q3: ছাত্রের ব্যঙ্গাত্মক পোস্ট, warrant ছাড়া গ্রেপ্তার, BTRC takedown</h2>
+  <div class="call r tiny"><b>কেস:</b> ছাত্রের পাবলিক পেজে সরকারি সিদ্ধান্তের সমালোচনা, digitally altered ছবি আর কড়া ভাষা; কেউ কেউ বিভ্রান্তিকর বলছে। পোস্ট ভাইরাল, ক্যাম্পাসে বিক্ষোভ। অভিযোগের পর পুলিশ warrant ছাড়া ল্যাপটপ ও ফোন জব্দ করে ছাত্রকে গ্রেপ্তার করে; BTRC-কে কনটেন্ট সরাতে বলা হয়।</div>
+  <div class="grid3" style="flex:1">
+    <div class="ans r">
+      <div class="lbl">(a) Sections 25 &amp; 31 <span class="marks">4</span></div>
+      <p class="small"><b>s.25</b> needs information that is <b>knowingly false</b> or offensive and published <b>with intent</b> to insult or mislead. The altered image could qualify only if presented as real; criticism of a government decision and satire are opinion, not falsehood.</p>
+      <p class="small"><b>s.31</b> needs content that creates <b>enmity between communities</b> or chaos. Campus demonstrations about a policy are political expression, not communal hostility, and the post did not call for violence.</p>
+      <p class="small"><b>Verdict:</b> s.25 is arguable for the doctored image alone; s.31 is a weak fit.</p>
+    </div>
+    <div class="ans r">
+      <div class="lbl">(b) Warrantless arrest under s.43 <span class="marks">3</span></div>
+      <p class="small"><b>Authority:</b> s.43 lets police search, seize and arrest without a warrant on reasonable grounds, with reasons recorded and a report to the Tribunal.</p>
+      <p class="small"><b>Due process:</b> the post was public and preservable, the student was identifiable, and nothing suggested evidence would be destroyed, so there was time to seek a warrant (s.42). Article 33 of the Constitution still requires grounds to be given and production before a magistrate within 24 hours. Warrantless arrest is <b>hard to justify</b>.</p>
+    </div>
+    <div class="ans r">
+      <div class="lbl">(c) Security vs expression <span class="marks">3</span></div>
+      <p class="small">Article 39 protects free expression subject to <b>reasonable restrictions</b> for public order. Maintaining order is a legitimate aim, but the <b>least restrictive means</b> would be a fact-check label or removal of the altered image only.</p>
+      <p class="small">Arrest, seizure of all devices and takedown together create a <b>chilling effect</b> on students. <b>Therefore the state's response is disproportionate</b>, even though some action on the doctored image may be justified.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 45 SPRING 24 IP + COPYRIGHT -->
+<section class="slide" data-t="Spring 2024: IP-এর ধরন ও Copyright Act 2023">
+  <div class="chip r">Spring 2024 · Q1(a) 7 marks · Q3 10 marks</div>
+  <h2 class="t r">Software-এর IP, আর Copyright Act 2023 কী বলে</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1.1fr;flex:1">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div class="card t r l"><h3 style="font-size:18px">© Copyright</h3><p class="tiny">কোডের <b>লিখিত রূপ</b> সুরক্ষিত, আইডিয়া নয়। স্বয়ংক্রিয়, রেজিস্ট্রেশন ঐচ্ছিক। উদাহরণ: Microsoft Office-এর source code।</p></div>
+      <div class="card a r l"><h3 style="font-size:18px">⚙ Patent</h3><p class="tiny">নতুন ও উদ্ভাবনী কারিগরি পদ্ধতি; নির্দিষ্ট মেয়াদের একচেটিয়া অধিকার। উদাহরণ: নতুন compression পদ্ধতি।</p></div>
+      <div class="card r2 r l"><h3 style="font-size:18px">🤫 Trade secret</h3><p class="tiny">গোপন রেখে সুবিধা; NDA দিয়ে রক্ষা। উদাহরণ: সার্চ ইঞ্জিনের ranking algorithm।</p></div>
+      <div class="card g r l"><h3 style="font-size:18px">™ Trademark</h3><p class="tiny">নাম, লোগো, ব্র্যান্ড। উদাহরণ: "Windows" নাম ও লোগো।</p></div>
+      <div class="card b r l"><h3 style="font-size:18px">📜 Licence</h3><p class="tiny">ব্যবহারের শর্ত: proprietary EULA, open-source GPL (copyleft), MIT (permissive)।</p></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="ans r rt">
+        <div class="lbl">Q3 · ethical considerations in copyright</div>
+        <p class="small">Respect for the creator's labour and right to earn from it · attribution and integrity (moral rights) · fair use for education and research · honouring open-source licence terms · not pirating, even when it is easy.</p>
+      </div>
+      <table class="tbl sm r rt">
+        <thead><tr><th>Copyright Act 2023 (Act 34 of 2023)</th><th>বিষয়</th></tr></thead>
+        <tbody>
+          <tr><td><b>s.2(10)</b></td><td>"digital work"-এর সংজ্ঞা: software, data compilation ইত্যাদি</td></tr>
+          <tr><td><b>s.14</b> · <b>s.15(2)(g)</b></td><td>সুরক্ষিত কাজে digital work · কমিশন করা প্রোগ্রামের মালিক</td></tr>
+          <tr><td><b>ss.22–27</b></td><td>digital work: প্রকাশের পর ৬০ বছর</td></tr>
+          <tr><td><b>s.69 · s.70</b></td><td>infringement-এর সংজ্ঞা · ব্যতিক্রম (fair use)</td></tr>
+          <tr><td><b>s.78</b></td><td>moral rights: নাম ও বিকৃতি থেকে সুরক্ষা</td></tr>
+          <tr><td><b>s.82</b></td><td>অনলাইন সার্ভিসের notice-and-takedown দায়িত্ব</td></tr>
+          <tr><td><b>s.100</b></td><td>digital work-এ অপরাধ: ৪ বছর ও ৪ লাখ টাকা পর্যন্ত</td></tr>
+        </tbody>
+      </table>
+      <p class="src r rt">২০০০ সালের আইন বাতিল করে, ১৮ সেপ্টেম্বর ২০২৩ থেকে কার্যকর। section নম্বর দ্বিতীয় সূত্র থেকে; লেখার আগে <a href="https://bdlaws.minlaw.gov.bd/act-1452.html" target="_blank" rel="noopener">bdlaws.minlaw.gov.bd</a>-এ মিলিয়ে নাও।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 46 ANSWER TEMPLATE -->
+<section class="slide" data-t="Evaluate প্রশ্নের উত্তরের ছাঁচ">
+  <div class="chip r">ফাইনাল স্পেশাল</div>
+  <h2 class="t r">Law + Ethics প্রশ্নে ৫ ধাপের উত্তর (I-L-A-E-C)</h2>
+  <div class="flow">
+    <div class="node t r z"><b>I · Issue</b>এক লাইনে মূল সমস্যা</div>
+    <div class="arrow r">➜</div>
+    <div class="node a r z"><b>L · Law</b>Section নম্বর + তার উপাদান (element)</div>
+    <div class="arrow r">➜</div>
+    <div class="node r2 r z"><b>A · Apply</b>কেসের তথ্য একটা একটা করে মেলাও</div>
+    <div class="arrow r">➜</div>
+    <div class="node b r z"><b>E · Ethics</b>Framework + ACM/IEEE principle + proportionality</div>
+    <div class="arrow r">➜</div>
+    <div class="node g r z"><b>C · Conclude</b>"Therefore …" স্পষ্ট রায়</div>
+  </div>
+  <div class="code r" style="font-size:16px;line-height:1.55">
+    <span style="color:#f0b43a">Issue:</span> Whether the warrantless arrest of the student is justified.<br>
+    <span style="color:#f0b43a">Law:</span> DSA 2018 s.43 allows arrest without warrant only on reasonable grounds, with reasons recorded …<br>
+    <span style="color:#f0b43a">Apply:</span> The post was public, the author was known, and there was no risk of evidence loss, so …<br>
+    <span style="color:#f0b43a">Ethics:</span> Rights-based ethics and Article 39 require the least restrictive means …<br>
+    <span style="color:#f0b43a">Conclusion:</span> Therefore, although legally possible, the arrest was not proportionate.
+  </div>
+  <div class="grid3">
+    <div class="card a r"><h3 style="font-size:18px">⏱ সময়</h3><p class="small">১২০ মিনিট ÷ ৪০ নম্বর = প্রতি নম্বরে ৩ মিনিট। ৬ নম্বরের অংশ ≈ ১৮ মিনিট।</p></div>
+    <div class="card t r"><h3 style="font-size:18px">📌 Heading</h3><p class="small">প্রতিটা উপ-প্রশ্নে বোল্ড heading: <b>Forms of censorship:</b>, <b>Applicable law:</b>।</p></div>
+    <div class="card r2 r"><h3 style="font-size:18px">🎯 Scenario-র শব্দ</h3><p class="small">কেসের শব্দ সরাসরি উদ্ধৃত করো ("technical maintenance", "community guidelines")। পরীক্ষক বোঝেন তুমি কেস পড়েছো।</p></div>
+  </div>
+</section>
+
+<!-- 47 FLIP QUICK FIRE -->
+<section class="slide" data-t="Quick-fire ফ্লিপ কার্ড">
+  <div class="chip r">ট্যাপ করে উত্তর দেখো</div>
+  <h2 class="t r">৬টা দ্রুত প্রশ্ন: আগে নিজে ভাবো, তারপর উল্টাও</h2>
+  <div class="grid3" style="gap:12px">
+    <div class="flip r" onclick="this.classList.toggle('on')"><div class="in">
+      <div class="face"><span class="badge">১</span><h3>দোকান নতুন ল্যাপটপে key ছাড়া Windows দিয়ে বিক্রি করল</h3></div>
+      <div class="face bk"><p><b>Hard-disk loading</b> piracy। ক্রেতাও ঝুঁকিতে: আপডেট নেই, malware থাকতে পারে, আইনি দায়।</p></div>
+    </div></div>
+    <div class="flip r" onclick="this.classList.toggle('on')"><div class="in">
+      <div class="face"><span class="badge a">২</span><h3>প্রোগ্রাম নিজে নিজে নেটওয়ার্কে ছড়াচ্ছে, কেউ কিছু না চালালেও</h3></div>
+      <div class="face bk"><p><b>Worm</b> (যেমন WannaCry)। Virus হলে host ফাইল আর user action লাগত।</p></div>
+    </div></div>
+    <div class="flip r" onclick="this.classList.toggle('on')"><div class="in">
+      <div class="face"><span class="badge t">৩</span><h3>ভয়ে সাংবাদিক নিজেই রিপোর্ট প্রকাশ করলেন না</h3></div>
+      <div class="face bk"><p><b>Self-censorship।</b> কেউ নিষেধ করেনি; মামলা আর জেলের ভয় করিয়েছে।</p></div>
+    </div></div>
+    <div class="flip r" onclick="this.classList.toggle('on')"><div class="in">
+      <div class="face"><span class="badge g">৪</span><h3>গ্র্যাজুয়েশনের পরেও ক্লাব তোমার ইমেইল রেখে দিয়েছে</h3></div>
+      <div class="face bk"><p><b>Storage limitation</b> লঙ্ঘন। বিক্রি করলে <b>purpose limitation</b>-ও।</p></div>
+    </div></div>
+    <div class="flip r" onclick="this.classList.toggle('on')"><div class="in">
+      <div class="face"><span class="badge b">৫</span><h3>সরকার NID সার্ভারকে বিশেষ সুরক্ষার আওতায় আনল</h3></div>
+      <div class="face bk"><p><b>Critical Information Infrastructure</b> ঘোষণা (DSA s.15)। সেখানে অবৈধ প্রবেশের শাস্তি সাধারণ hacking-এর চেয়ে কড়া।</p></div>
+    </div></div>
+    <div class="flip r" onclick="this.classList.toggle('on')"><div class="in">
+      <div class="face"><span class="badge">৬</span><h3>Tor কেন censorship এড়াতে পারে?</h3></div>
+      <div class="face bk"><p>Open-source; ট্রাফিক স্বেচ্ছাসেবকদের অনেক সার্ভার ঘুরিয়ে যায়, তাই উৎস আর গন্তব্য লুকানো থাকে।</p></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 48 QUIZ 1 -->
+<section class="slide" data-t="কুইজ ১: Week 8–9" data-hook="quiz1">
+  <div class="chip r">স্ব-মূল্যায়ন পর্ব ১</div>
+  <h2 class="t r">Quiz 1: Computer Crime ও Open Source</h2>
+  <div class="qbar r"><i id="qb1"></i></div>
+  <div id="qbox1" class="r" style="flex:1"></div>
+</section>
+
+<!-- 49 QUIZ 2 -->
+<section class="slide" data-t="কুইজ ২: Week 10–11 ও DSA" data-hook="quiz2">
+  <div class="chip r">স্ব-মূল্যায়ন পর্ব ২</div>
+  <h2 class="t r">Quiz 2: Censorship, Privacy ও DSA 2018</h2>
+  <div class="qbar r"><i id="qb2"></i></div>
+  <div id="qbox2" class="r" style="flex:1"></div>
+</section>
+
+<!-- 50 REFERENCES -->
+<section class="slide roomy" data-t="তথ্যসূত্র">
+  <div class="chip r">References</div>
+  <h2 class="t r">তথ্যসূত্র ও আরও পড়ার লিংক</h2>
+  <div class="grid2" style="flex:1">
+    <div class="card r l">
+      <h3>কোর্সের উপকরণ (Hub-এর Notes তাকে)</h3>
+      <ul class="tight small">
+        <li>Week 8 L1: Introduction to Computer Crime, Types, Prevention</li>
+        <li>Week 8 L2: Computer Crime, Viruses, Hacking, Piracy, Bangladesh</li>
+        <li>Week 9 L1: The Open Source Movement · L2: Open-Source Applications and Internet Censorship</li>
+        <li>Week 10 L1: Data Protection and Information Privacy: Censorship · L2: Censorship and the Internet</li>
+        <li>Week 11 L1: Privacy, Identity Theft, CII, Investigation (Engr. Sheikh Tonmoy) · L2: Censorship and the Legal Landscape in Bangladesh</li>
+        <li>Digital Security Act 2018: Key Sections · Sample Questions and Answers</li>
+        <li>DIU SE441 Final papers: Fall 2025, Spring 2024</li>
+      </ul>
+    </div>
+    <div class="card t r rt">
+      <h3>বাইরের সূত্র</h3>
+      <ul class="tight small">
+        <li><a class="lk" href="https://cybertalents.com/blog/what-is-cyber-crime-types-examples-and-prevention" target="_blank" rel="noopener">CyberTalents: What is Cyber Crime?</a> (Week 8 extra)</li>
+        <li><a class="lk" href="https://www.coursera.org/articles/types-of-cyber-attacks" target="_blank" rel="noopener">Coursera: 10 Common Types of Cyberattacks</a> (Week 8 extra)</li>
+        <li><a class="lk" href="https://www.youtube.com/watch?v=2q91vTvc7YE" target="_blank" rel="noopener">LearnFree: Open Source vs. Closed Source Software</a> (Week 9 extra)</li>
+        <li><a class="lk" href="https://cirt.gov.bd/wp-content/uploads/2020/02/Digital-Security-Act-2020.pdf" target="_blank" rel="noopener">DSA 2018, Authentic English Text (BGD e-GOV CIRT)</a></li>
+        <li><a class="lk" href="https://bdlaws.minlaw.gov.bd/act-1452.html" target="_blank" rel="noopener">Copyright Act 2023 (bdlaws, Bangla)</a></li>
+        <li><a class="lk" href="https://www.thedailystar.net/tech-startup/news/govt-repeals-cyber-security-act-new-cyber-security-ordnance-issued-3900681" target="_blank" rel="noopener">Daily Star: Cyber Security Ordinance 2025</a> · <a class="lk" href="https://digibanglatech.news/173569" target="_blank" rel="noopener">Cyber Security Bill 2026 passed</a></li>
+        <li><a class="lk" href="https://www.tbsnews.net/node/1281356" target="_blank" rel="noopener">TBS: Personal Data Protection Ordinance 2025 gazetted</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="call r small">এটা অনানুষ্ঠানিক study aid। আইন বদলায়; উদ্ধৃত করার আগে অফিসিয়াল টেক্সট মিলিয়ে নাও। পূর্ণ তালিকা রিপোজিটরির <b>REFERENCES.md</b>-এ।</div>
+</section>
+
+<!-- 51 CLOSING -->
+<section class="slide title" data-t="ফাইনাল রিভিশন চেকলিস্ট">
+  <div class="chip r">পরীক্ষার শুভকামনা</div>
+  <h1 class="r" style="font-size:50px">ফাইনালের জন্য তুমি<br><span>প্রস্তুত!</span></h1>
+  <div class="grid4 r" style="max-width:1080px;text-align:left;margin-top:6px">
+    <div class="card r2"><h3>Week 8</h3><p class="small">৩ ভূমিকা, ৯ ধরন, malware টেবিল, ৬ hacking কৌশল, ৫ piracy, BD crimes, ৩ স্তরের প্রতিরোধ।</p></div>
+    <div class="card a"><h3>Week 9</h3><p class="small">see-use-change-share, ৫ চ্যালেঞ্জ, open vs proprietary, censorship-এর ৬ পদ্ধতি, VPN/Tor।</p></div>
+    <div class="card t"><h3>Week 10</h3><p class="small">৩ প্রকার, ৩ উদ্দেশ্য, ৭ নীতি, ৫ হুমকি, ৪ অধিকার, censorship কখন বৈধ।</p></div>
+    <div class="card g"><h3>Week 11 + DSA</h3><p class="small">privacy ৪ ধরন, identity theft প্রতিরোধ, CII, তদন্তের ৫ ধাপ, s.8/25/31/43, proportionality।</p></div>
+  </div>
+  <p class="r mu" style="font-size:20px">প্রশ্ন যেমনই হোক: section + framework + "Therefore…" = পূর্ণ নম্বর।</p>
+  <div class="r" style="margin-top:4px;display:flex;gap:10px;justify-content:center"><a class="btn" href="../../" style="font-size:19px;padding:8px 22px">⌂ মূল ড্যাশবোর্ড</a><a class="btn" href="../mid/" style="font-size:19px;padding:8px 22px">মিডটার্ম ডেক</a></div>
+</section>
+
+<div id="grain"></div>
+</div>
+
+<div id="toc"></div>
+<div id="ui">
+  <a id="hub" href="../../" title="Back to the hub">⌂ Hub</a>
+  <button id="pv" title="Previous">‹</button>
+  <span id="ct">1 / 51</span>
+  <button id="nx" title="Next">›</button>
+  <button id="fs" title="Fullscreen">⛶</button>
+</div>
+
+<script>
+(function(){
+var stage=document.getElementById('stage'),slides=[].slice.call(document.querySelectorAll('.slide')),cur=-1;
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='translate('+((innerWidth-1280*s)/2)+'px,'+((innerHeight-720*s)/2)+'px) scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+/* auto stagger index */
+slides.forEach(function(sl){var i=0;[].forEach.call(sl.querySelectorAll('.r'),function(el){if(!el.style.getPropertyValue('--i')){el.style.setProperty('--i',Math.min(i,10))}i++})});
+
+/* ---------- quiz data (edit here) ---------- */
+var Q1=[
+  {q:'কোন malware নিজে কপি হয় না, বরং user-কে ঠকিয়ে নিজেকে install করায়?',
+   o:['Worm','Trojan horse','Virus','Rootkit'],
+   a:1,e:'Trojan বৈধ সফটওয়্যারের ছদ্মবেশ নেয়; virus বা worm-এর মতো নিজেকে কপি করে না।'},
+  {q:'৫০ user-এর network licence কিনে ৭০ জন একসাথে ব্যবহার করলে কোন ধরনের piracy?',
+   o:['End-user piracy','Counterfeiting','Client-server overuse','Hard-disk loading'],
+   a:2,e:'লাইসেন্সে যত user-এর অনুমতি, তার বেশি মানুষ কেন্দ্রীয় কপি একসাথে চালালে client-server overuse।'},
+  {q:'লগইন ফর্মে malicious query দিয়ে ডাটাবেজের তথ্য বের করা কোন কৌশল?',
+   o:['Cross-site scripting','SQL injection','Brute force','DDoS'],
+   a:1,e:'SQL injection-এ ইনপুট ফিল্ডে SQL statement ঢুকিয়ে লগইন বাইপাস বা ডাটা ফাঁস করা হয়।'},
+  {q:'Bangladesh Bank heist (2016)-এ হ্যাকাররা কোন নেটওয়ার্ক ব্যবহার করেছিল, আর কত চুরি হয়েছিল?',
+   o:['SWIFT, $81M','bKash, $951M','SWIFT, $951M','VISA, $81M'],
+   a:0,e:'SWIFT দিয়ে $951M সরানোর চেষ্টা হয়েছিল; শেষ পর্যন্ত $81M চুরি হয়।'},
+  {q:'Oracle MySQL কেনার পর MariaDB তৈরি হওয়া open source-এর কোন চ্যালেঞ্জের উদাহরণ?',
+   o:['No customer support','Security paradox','Forking','Sustainability'],
+   a:2,e:'কমিউনিটির মতবিরোধে প্রজেক্ট দুই ভাগ হওয়াকে fork বলে; এতে প্রচেষ্টা ভাগ হয় আর user বিভ্রান্ত হয়।'},
+  {q:'DNS filtering-এর সবচেয়ে ভালো উপমা কোনটা?',
+   o:['ক্লাবের দারোয়ান','ফোনবুক থেকে নম্বর কেটে দেওয়া','রাস্তায় ইচ্ছে করে যানজট','ছাপার আগে খবর কাটা সম্পাদক'],
+   a:1,e:'DNS ডোমেইন নামকে IP address-এ রূপান্তর করে; censor সেই "ফোনবুক" থেকে ঠিকানা মুছে দেয়।'}
+];
+var Q2=[
+  {q:'ভয়ে কোনো সাংবাদিক নিজের রিপোর্ট প্রকাশ না করলে সেটা কোন ধরনের censorship?',
+   o:['State censorship','Platform censorship','Self-censorship','Copyright takedown'],
+   a:2,e:'কেউ সরাসরি নিষেধ করেনি; আইনি বা সামাজিক প্রতিক্রিয়ার ভয়ে নিজে চুপ থাকাই self-censorship।'},
+  {q:'নিরাপত্তার জন্য নেওয়া log দিয়ে কর্মীদের productivity মাপা data protection-এর কোন নীতি ভাঙে?',
+   o:['Accuracy','Purpose limitation','Storage limitation','Integrity'],
+   a:1,e:'যে উদ্দেশ্যে ডাটা নেওয়া হয়েছে, শুধু সেই কাজেই ব্যবহার করা যায়; অন্য কাজে ব্যবহার purpose limitation লঙ্ঘন।'},
+  {q:'ব্যাংক সেজে ফোনে OTP নিয়ে অ্যাকাউন্ট খালি করা কোন ধরনের identity theft?',
+   o:['Medical','Criminal','Financial','Social media'],
+   a:2,e:'অন্যের তথ্য দিয়ে ব্যাংক বা কার্ডে প্রবেশ financial identity theft (Rahim-এর scenario)।'},
+  {q:'DSA 2018-এর কোন section পুলিশকে warrant ছাড়া তল্লাশি, জব্দ ও গ্রেপ্তারের ক্ষমতা দেয়?',
+   o:['Section 8','Section 25','Section 31','Section 43'],
+   a:3,e:'s.43: যুক্তিসংগত কারণে warrant ছাড়া তল্লাশি, জব্দ ও গ্রেপ্তার; কারণ লিখে রাখতে হয়।'},
+  {q:'সম্প্রদায়ের মধ্যে শত্রুতা বা অস্থিরতা তৈরি করে এমন প্রকাশনা DSA-র কোন section-এ পড়ে?',
+   o:['Section 29 (defamation)','Section 31 (law and order)','Section 32 (official secrets)','Section 21 (Liberation War)'],
+   a:1,e:'s.31: শ্রেণি বা সম্প্রদায়ে শত্রুতা, সাম্প্রদায়িক সম্প্রীতি নষ্ট বা অস্থিরতা তৈরি।'},
+  {q:'সরকার NID সার্ভার, পাওয়ার গ্রিড বা Bangladesh Bank-এর সিস্টেমকে বিশেষ সুরক্ষায় আনলে তাকে কী বলে?',
+   o:['Critical Information Infrastructure','Digital forensic lab','Emergency response team','Data controller'],
+   a:0,e:'জাতীয় নিরাপত্তা, অর্থনীতি বা জনস্বাস্থ্যের জন্য অপরিহার্য সিস্টেম CII হিসেবে ঘোষণা করা হয় (অফিসিয়াল টেক্সটে s.15)।'}
+];
+
+function makeQuiz(Q,n){
+  var qi=0,score=0,locked=false;
+  function render(){
+    var box=document.getElementById('qbox'+n),bar=document.getElementById('qb'+n),d=Q[qi];
+    bar.style.width=(qi/Q.length*100)+'%';
+    if(!d){
+      bar.style.width='100%';
+      box.innerHTML='<div class="card a" style="text-align:center;padding:34px"><h3 style="font-size:30px;margin-bottom:8px">স্কোর: '+score+' / '+Q.length+'</h3><p>'+(score>=Q.length-1?'চমৎকার! এই অংশে তোমার দখল ভালো।':'সংশ্লিষ্ট স্লাইডগুলো আরেকবার দেখে নাও।')+'</p><button class="btn" id="qr'+n+'" style="margin-top:12px">↻ আবার শুরু</button></div>';
+      document.getElementById('qr'+n).onclick=reset;
+      return;
+    }
+    locked=false;
+    var h='<h3 style="font-size:23px;margin:4px 0 8px">'+(qi+1)+'. '+d.q+'</h3>';
+    d.o.forEach(function(t,i){h+='<button class="opt" data-i="'+i+'">'+t+'</button>'});
+    h+='<div id="qe'+n+'" class="call t" style="display:none;margin-top:8px;font-size:18px;padding:6px 14px"></div><div style="text-align:right;margin-top:8px"><button class="btn" id="qn'+n+'" style="display:none">পরের প্রশ্ন ›</button></div>';
+    box.innerHTML=h;
+    [].forEach.call(box.querySelectorAll('.opt'),function(b){
+      b.onclick=function(){
+        if(locked)return; locked=true;
+        var i=+b.getAttribute('data-i');
+        if(i===d.a){b.classList.add('ok');score++}else{b.classList.add('no');box.querySelectorAll('.opt')[d.a].classList.add('ok')}
+        var e=document.getElementById('qe'+n);e.style.display='block';e.textContent=d.e;
+        var nb=document.getElementById('qn'+n);nb.style.display='inline-block';
+        nb.onclick=function(){qi++;render()};
+      };
+    });
+  }
+  function reset(){qi=0;score=0;render()}
+  return reset;
+}
+var hooks={quiz1:makeQuiz(Q1,1),quiz2:makeQuiz(Q2,2)};
+
+function go(n){
+  n=Math.max(0,Math.min(slides.length-1,n));if(n===cur)return;
+  slides.forEach(function(s,i){s.classList.toggle('active',i===n);s.classList.toggle('prev',i<n)});
+  cur=n;var sl=slides[n];var h=sl.getAttribute('data-hook');if(h&&hooks[h])hooks[h]();
+  document.getElementById('ct').textContent=(n+1)+' / '+slides.length;
+  document.getElementById('bar').style.width=((n+1)/slides.length*100)+'%';
+  document.getElementById('toc').textContent=sl.getAttribute('data-t')||'';
+  try{history.replaceState(null,'','#'+(n+1))}catch(e){}
+}
+function next(){go(cur+1)}function prev(){go(cur-1)}
+document.getElementById('nx').onclick=next;document.getElementById('pv').onclick=prev;
+document.getElementById('fs').onclick=function(){if(document.fullscreenElement){document.exitFullscreen()}else{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}};
+
+addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'){e.preventDefault();next()}
+  else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();prev()}
+  else if(k==='Home'){go(0)}
+  else if(k==='End'){go(slides.length-1)}
+  else if(k==='f'||k==='F'){document.getElementById('fs').click()}
+});
+
+var sx=0,sy=0;
+addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev()}},{passive:true});
+
+addEventListener('hashchange',function(){var n=parseInt((location.hash||'').slice(1),10);if(!isNaN(n))go(n-1)});
+var start=parseInt((location.hash||'').slice(1),10);
+go(isNaN(start)?0:start-1);
+})();
+</script>
+</body>
+</html>
